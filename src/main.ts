@@ -1,3 +1,4 @@
+#!/usr/bin/env bun
 import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { type RenderOpts, renderAst } from "./render/ansi.ts";
@@ -9,10 +10,10 @@ import pkg from "../package.json" with { type: "json" };
 
 const VERSION = pkg.version; // single source of truth; inlined at compile time
 
-const USAGE = `mdview — markdown, rendered honestly in your terminal
+const USAGE = `mdpreview — markdown, rendered honestly in your terminal
 
-usage: mdview [file.md ...]     render file(s)
-       cat file.md | mdview    render stdin
+usage: mdpreview [file.md ...]     render file(s)
+       cat file.md | mdpreview    render stdin
 
   -t, --tui        full-screen pager: j/k scroll, space/b page, g/G ends,
                    / search then n/N, q quit; add --watch to live-reload
@@ -47,7 +48,7 @@ interface Input {
 }
 
 function fail(message: string, code = 1): never {
-  console.error(`mdview: ${message}`);
+  console.error(`mdpreview: ${message}`);
   process.exit(code);
 }
 
@@ -56,7 +57,7 @@ function parseArgs(argv: string[]): Cli {
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i]!;
     if (a === "-v" || a === "--version") {
-      console.log(`mdview ${VERSION}`);
+      console.log(`mdpreview ${VERSION}`);
       process.exit(0);
     } else if (a === "-h" || a === "--help") {
       console.log(USAGE);
@@ -239,7 +240,7 @@ async function main(argv: string[]) {
   // write into a pipe is cut at the 64KB buffer when the process exits early)
   // and NOT Bun.write(Bun.stdout, …) (restarts from offset 0 on a partial
   // pipe write, duplicating output forever; observed on Bun 1.3.14)
-  // EPIPE means the reader closed early (mdview … | head) — end quietly, not a crash
+  // EPIPE means the reader closed early (mdpreview … | head) — end quietly, not a crash
   process.stdout.on("error", (err: NodeJS.ErrnoException) => {
     if (err?.code === "EPIPE") process.exit(0);
     throw err;

@@ -107,7 +107,7 @@ describe("key parsing", () => {
 
 describe("--watch", () => {
   test("re-renders when the file changes", async () => {
-    const dir = mkdtempSync(join(tmpdir(), "mdview-watch-"));
+    const dir = mkdtempSync(join(tmpdir(), "mdpreview-watch-"));
     const file = join(dir, "doc.md");
     writeFileSync(file, "# Title\n\nFIRST-MARKER\n");
     const proc = Bun.spawn(["bun", join(import.meta.dir, "..", "src", "main.ts"), "--watch", file], {

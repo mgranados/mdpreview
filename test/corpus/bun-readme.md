@@ -1,7 +1,7 @@
 # Bun
 
 A shortened adaptation of the [Bun](https://bun.com) README (MIT licensed),
-kept as a real-world corpus sample — mdview itself runs on Bun.
+kept as a real-world corpus sample — mdpreview itself runs on Bun.
 
 ### [Read the docs →](https://bun.com/docs)
 

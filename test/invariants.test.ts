@@ -3,7 +3,7 @@ import { parseDocument } from "../src/parse.ts";
 import { layoutDocument, spansWidth } from "../src/layout.ts";
 import { corpusFiles } from "./golden.ts";
 
-// The soul of mdview, as a test: markdown syntax must never survive into
+// The soul of mdpreview, as a test: markdown syntax must never survive into
 // rendered output — outside code, which reproduces its content verbatim.
 const LEAKS: [string, RegExp][] = [
   ["ATX heading marker", /^\s*#{1,6}\s+\S/],

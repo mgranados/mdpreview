@@ -2,7 +2,7 @@
 [38;5;60m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m
 
 A shortened adaptation of the ]8;;https://bun.com\[4;38;5;75mBun[0m]8;;\ README (MIT licensed), kept as a real-world
-corpus sample — mdview itself runs on Bun.
+corpus sample — mdpreview itself runs on Bun.
 
 ]8;;https://bun.com/docs\[1;4;38;5;75mRead the docs →[0m]8;;\
 

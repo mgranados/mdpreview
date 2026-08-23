@@ -1,6 +1,6 @@
-// Dev tool: convert mdview's ANSI output (stdin) to an HTML page (stdout) so a
+// Dev tool: convert mdpreview's ANSI output (stdin) to an HTML page (stdout) so a
 // render can be screenshotted and reviewed by eye. Handles exactly the escape
-// subset mdview emits: SGR (1,2,3,4,9,38;5;n,48;5;n,0) and OSC 8 hyperlinks.
+// subset mdpreview emits: SGR (1,2,3,4,9,38;5;n,48;5;n,0) and OSC 8 hyperlinks.
 
 const BASIC = [
   "#000000", "#cc0000", "#4e9a06", "#c4a000", "#3465a4", "#75507b", "#06989a", "#d3d7cf",

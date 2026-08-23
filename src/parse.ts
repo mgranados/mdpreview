@@ -9,7 +9,7 @@ export function parseDocument(src: string): Block[] {
   // Trust boundary: a viewer renders untrusted files, so strip C0/C1 control
   // bytes (terminal-escape injection — a malicious .md could rewrite the
   // title, move the cursor, or trigger clipboard/response escapes) before any
-  // parsing. \t and \n are structural and kept; everything mdview emits is
+  // parsing. \t and \n are structural and kept; everything mdpreview emits is
   // added later by the renderer, never carried in source text.
   const lines = src
     .replace(/\r\n?/g, "\n")

@@ -1,5 +1,5 @@
 node_modules/
-mdview
+mdpreview
 *.bun-build
 .DS_Store
 .claude/settings.local.json

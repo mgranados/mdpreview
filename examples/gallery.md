@@ -1,6 +1,6 @@
 # Image gallery
 
-A tour of mdview's image rendering across shapes and subjects — real pixels
+A tour of mdpreview's image rendering across shapes and subjects — real pixels
 in kitty/Ghostty and iTerm2, sextant cell art everywhere else and in the
 pager. Every artwork is public domain or CC0; credits sit under each image
 and at the end.

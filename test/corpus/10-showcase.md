@@ -1,6 +1,6 @@
-# mdview showcase
+# mdpreview showcase
 
-A compact document exercising **everything at once** — the file to eyeball after render changes. It has *emphasis*, ~~strikethrough~~, `inline code`, and a [link to the repo](https://github.com/mgranados/mdview).
+A compact document exercising **everything at once** — the file to eyeball after render changes. It has *emphasis*, ~~strikethrough~~, `inline code`, and a [link to the repo](https://github.com/mgranados/mdpreview).
 
 ## Lists and tasks
 
@@ -29,7 +29,7 @@ const answer: number = 42; // verbatim, syntax kept
 |------|:------:|---------:|
 | glow | no | no |
 | mdcat | yes | no |
-| **mdview** | planned | planned |
+| **mdpreview** | planned | planned |
 
 Final paragraph with a bare url https://example.com and a hard break here  
 to end on.

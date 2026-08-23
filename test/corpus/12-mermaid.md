@@ -1,6 +1,6 @@
 # Diagrams
 
-A flowchart with a decision, drawn by mdview's own layout engine:
+A flowchart with a decision, drawn by mdpreview's own layout engine:
 
 ```mermaid
 graph TD

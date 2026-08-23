@@ -14,7 +14,7 @@
     "children": [
       {
         "type": "text",
-        "text": "A flowchart with a decision, drawn by mdview's own layout engine:"
+        "text": "A flowchart with a decision, drawn by mdpreview's own layout engine:"
       }
     ]
   },

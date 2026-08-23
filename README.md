@@ -1,12 +1,12 @@
-# mdview
+# mdpreview
 
 Markdown, **preview** in your terminal — the way a browser would show
 it, mapped to what a terminal can show. Zero dependencies
 
 ```
-mdview README.md              # render
-mdview --tui doc.md           # full-screen pager: j/k scroll, / search, q quit
-mdview --tui --watch doc.md   # live preview, re-renders on save
+mdpreview README.md              # render
+mdpreview --tui doc.md           # full-screen pager: j/k scroll, / search, q quit
+mdpreview --tui --watch doc.md   # live preview, re-renders on save
 ```
 
 ## What renders
@@ -20,7 +20,7 @@ mdview --tui --watch doc.md   # live preview, re-renders on save
   paragraphs reflow to your width
 - **Mermaid** flowcharts, sequence diagrams (loop/alt frames, notes), pie
   charts, and git graphs draw as diagrams, laid out by
-  mdview's own engine — no headless browser
+  mdpreview's own engine — no headless browser
 
 ## Zero dependencies
 
@@ -31,7 +31,7 @@ untrusted files: terminal-escape bytes are stripped at parse time.
 ## Credits
 
 - **Image rendering**: in kitty/Ghostty and iTerm2/WezTerm the *terminal* draws
-  the real pixels — mdview base64-wraps the bytes in the terminal's graphics
+  the real pixels — mdpreview base64-wraps the bytes in the terminal's graphics
   protocol ([kitty graphics](https://sw.kovidgoyal.net/kitty/graphics-protocol/),
   [iTerm2 inline images](https://iterm2.com/documentation-images.html)) and the
   terminal decodes them. [`Bun.Image`](https://bun.sh/blog/bun-v1.4) (built into

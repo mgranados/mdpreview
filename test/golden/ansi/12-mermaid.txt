@@ -1,7 +1,7 @@
 [1;38;5;117mDiagrams[0m
 [38;5;60m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m
 
-A flowchart with a decision, drawn by mdview's own layout engine:
+A flowchart with a decision, drawn by mdpreview's own layout engine:
 
    [38;5;110m┌───────┐[0m
    [38;5;110m│[0m Start [38;5;110m│[0m

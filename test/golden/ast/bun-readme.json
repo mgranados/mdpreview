@@ -36,7 +36,7 @@
       },
       {
         "type": "text",
-        "text": "kept as a real-world corpus sample — mdview itself runs on Bun."
+        "text": "kept as a real-world corpus sample — mdpreview itself runs on Bun."
       }
     ]
   },
