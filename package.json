@@ -1,6 +1,6 @@
 {
   "name": "@marttinn/mdpreview",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Markdown preview in your terminal — big headings, real images, drawn mermaid diagrams. Zero dependencies, built on Bun.",
   "type": "module",
   "license": "MIT",

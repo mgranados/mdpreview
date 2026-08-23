@@ -9,6 +9,12 @@ mdpreview --tui doc.md           # full-screen pager: j/k scroll, / search, q qu
 mdpreview --tui --watch doc.md   # live preview, re-renders on save
 ```
 
+![mdpreview rendering headings, lists, a quote, code, and a box-drawn table](https://raw.githubusercontent.com/mgranados/mdpreview/main/docs/showcase.png)
+
+![scrolling a document whose images render as real pixels in the terminal](https://raw.githubusercontent.com/mgranados/mdpreview/main/docs/gallery.gif)
+
+*Real pixels, in a terminal — `examples/gallery.md`, artworks via The Met Open Access.*
+
 ## Install
 
 ```
