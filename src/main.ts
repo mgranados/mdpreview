@@ -239,8 +239,16 @@ async function main(argv: string[]) {
   // write into a pipe is cut at the 64KB buffer when the process exits early)
   // and NOT Bun.write(Bun.stdout, …) (restarts from offset 0 on a partial
   // pipe write, duplicating output forever; observed on Bun 1.3.14)
+  // EPIPE means the reader closed early (mdview … | head) — end quietly, not a crash
+  process.stdout.on("error", (err: NodeJS.ErrnoException) => {
+    if (err?.code === "EPIPE") process.exit(0);
+    throw err;
+  });
   await new Promise<void>((resolveWrite, reject) => {
     process.stdout.write(out.join("\n") + "\n", (err) => (err ? reject(err) : resolveWrite()));
+  }).catch((err: NodeJS.ErrnoException) => {
+    if (err?.code === "EPIPE") process.exit(0);
+    throw err;
   });
 }
 
