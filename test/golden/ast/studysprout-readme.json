@@ -1,0 +1,540 @@
+[
+  {
+    "type": "heading",
+    "level": 1,
+    "children": [
+      {
+        "type": "text",
+        "text": "studysprout"
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "Typewell's teaching method, pointed at any topic you can practice from a keyboard."
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "The loop, borrowed from typewell.app: "
+      },
+      {
+        "type": "strong",
+        "children": [
+          {
+            "type": "text",
+            "text": "generate → perform → measure per-atom → regenerate."
+          }
+        ]
+      },
+      {
+        "type": "br",
+        "hard": false
+      },
+      {
+        "type": "text",
+        "text": "A topic decomposes into small concepts, each with its own confidence score built from"
+      },
+      {
+        "type": "br",
+        "hard": false
+      },
+      {
+        "type": "text",
+        "text": "your recent correctness + speed. Every session drills your current weakest concept,"
+      },
+      {
+        "type": "br",
+        "hard": false
+      },
+      {
+        "type": "text",
+        "text": "mixed with ones you already know. New concepts unlock only when everything current is"
+      },
+      {
+        "type": "br",
+        "hard": false
+      },
+      {
+        "type": "text",
+        "text": "green. Progress is a red→gray→green map. The "
+      },
+      {
+        "type": "strong",
+        "children": [
+          {
+            "type": "text",
+            "text": "daily goal"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": " (15/30/45/60/90 min,"
+      },
+      {
+        "type": "br",
+        "hard": false
+      },
+      {
+        "type": "text",
+        "text": "set in /settings) is typewell-style: a barely-there meter that fills with your actual"
+      },
+      {
+        "type": "br",
+        "hard": false
+      },
+      {
+        "type": "text",
+        "text": "answering time (AFK-capped per attempt), toasts when you cross it, and never stops you."
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "Two live topics:"
+      }
+    ]
+  },
+  {
+    "type": "list",
+    "ordered": false,
+    "start": 1,
+    "loose": false,
+    "items": [
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "strong",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "python"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " — predict-the-output and write-the-code items. Grading is ground truth:"
+              },
+              {
+                "type": "br",
+                "hard": false
+              },
+              {
+                "type": "text",
+                "text": "your code (and every pool snippet) runs in a real interpreter."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "strong",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "vim"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " — a real vim process in your browser (xterm.js ↔ WebSocket ↔ node-pty),"
+              },
+              {
+                "type": "br",
+                "hard": false
+              },
+              {
+                "type": "text",
+                "text": "opened on a generated buffer with a task. Graded golf-style: final buffer diff"
+              },
+              {
+                "type": "br",
+                "hard": false
+              },
+              {
+                "type": "text",
+                "text": "against the target, plus keystrokes-used vs par."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "children": [
+      {
+        "type": "text",
+        "text": "Run"
+      }
+    ]
+  },
+  {
+    "type": "code",
+    "lang": "sh",
+    "text": "pnpm install\npnpm start          # http://127.0.0.1:8787/practice"
+  },
+  {
+    "type": "list",
+    "ordered": false,
+    "start": 1,
+    "loose": false,
+    "items": [
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "code",
+                "text": "/practice?topic=python"
+              },
+              {
+                "type": "text",
+                "text": " · "
+              },
+              {
+                "type": "code",
+                "text": "/practice?topic=vim"
+              },
+              {
+                "type": "text",
+                "text": " — today's session"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "code",
+                "text": "/map"
+              },
+              {
+                "type": "text",
+                "text": " — the per-concept confidence grid"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "children": [
+      {
+        "type": "text",
+        "text": "Develop"
+      }
+    ]
+  },
+  {
+    "type": "code",
+    "lang": "sh",
+    "text": "pnpm test           # vitest: engine, session bounds, live python, real-vim PTY harness\npnpm typecheck\npnpm validate-pool  # executes every python item + replays every vim solution through vim"
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "code",
+        "text": "pnpm validate-pool --write"
+      },
+      {
+        "type": "text",
+        "text": " refreshes vim "
+      },
+      {
+        "type": "code",
+        "text": "par"
+      },
+      {
+        "type": "text",
+        "text": " values from the reference solutions."
+      }
+    ]
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "children": [
+      {
+        "type": "text",
+        "text": "Layout"
+      }
+    ]
+  },
+  {
+    "type": "list",
+    "ordered": false,
+    "start": 1,
+    "loose": false,
+    "items": [
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "code",
+                "text": "topics/*.md"
+              },
+              {
+                "type": "text",
+                "text": " — concept lists; order is the unlock order"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "code",
+                "text": "pool/*.json"
+              },
+              {
+                "type": "text",
+                "text": " — exercises; every item is validated against ground truth before use"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "code",
+                "text": "src/core/"
+              },
+              {
+                "type": "text",
+                "text": " — deterministic engine: grading, confidence, scheduler, unlocking, session"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "code",
+                "text": "src/exec/"
+              },
+              {
+                "type": "text",
+                "text": " — the live harnesses: python subprocess executor, vim PTY session"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "code",
+                "text": "vim/studysprout.vimrc"
+              },
+              {
+                "type": "text",
+                "text": " — controlled vim environment (no persistence, no terminal probes)"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "code",
+                "text": "data/studysprout.db"
+              },
+              {
+                "type": "text",
+                "text": " — your attempts (SQLite, local only)"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "children": [
+      {
+        "type": "text",
+        "text": "Design notes"
+      }
+    ]
+  },
+  {
+    "type": "list",
+    "ordered": false,
+    "start": 1,
+    "loose": false,
+    "items": [
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "The trust core (confidence math, scheduler, grading, session bounds) is deterministic"
+              },
+              {
+                "type": "br",
+                "hard": false
+              },
+              {
+                "type": "text",
+                "text": "and never calls a model."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "Execution sits behind an "
+              },
+              {
+                "type": "code",
+                "text": "Executor"
+              },
+              {
+                "type": "text",
+                "text": " interface and SQL is portable to a hosted SQLite — the"
+              },
+              {
+                "type": "br",
+                "hard": false
+              },
+              {
+                "type": "text",
+                "text": "eventual serverless edge path (edge functions + hosted SQLite + durable socket objects + a"
+              },
+              {
+                "type": "br",
+                "hard": false
+              },
+              {
+                "type": "text",
+                "text": "sandbox runtime) is an adapter swap."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "Next: the coach ("
+              },
+              {
+                "type": "code",
+                "text": "pnpm coach"
+              },
+              {
+                "type": "text",
+                "text": ") — a batch job over the local "
+              },
+              {
+                "type": "code",
+                "text": "llm"
+              },
+              {
+                "type": "text",
+                "text": " CLI that"
+              },
+              {
+                "type": "br",
+                "hard": false
+              },
+              {
+                "type": "text",
+                "text": "decomposes topic sources, generates pool items (validated by execution/replay before"
+              },
+              {
+                "type": "br",
+                "hard": false
+              },
+              {
+                "type": "text",
+                "text": "admission), and writes a daily focus note. Then streaks."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

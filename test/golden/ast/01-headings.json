@@ -1,0 +1,123 @@
+[
+  {
+    "type": "heading",
+    "level": 1,
+    "children": [
+      {
+        "type": "text",
+        "text": "Top level heading"
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "Intro paragraph under the big one."
+      }
+    ]
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "children": [
+      {
+        "type": "text",
+        "text": "Second level with "
+      },
+      {
+        "type": "strong",
+        "children": [
+          {
+            "type": "text",
+            "text": "bold"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": " inside"
+      }
+    ]
+  },
+  {
+    "type": "heading",
+    "level": 3,
+    "children": [
+      {
+        "type": "text",
+        "text": "Third level"
+      }
+    ]
+  },
+  {
+    "type": "heading",
+    "level": 4,
+    "children": [
+      {
+        "type": "text",
+        "text": "Fourth level"
+      }
+    ]
+  },
+  {
+    "type": "heading",
+    "level": 5,
+    "children": [
+      {
+        "type": "text",
+        "text": "Fifth level"
+      }
+    ]
+  },
+  {
+    "type": "heading",
+    "level": 6,
+    "children": [
+      {
+        "type": "text",
+        "text": "Sixth level"
+      }
+    ]
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "children": [
+      {
+        "type": "text",
+        "text": "Closed style heading"
+      }
+    ]
+  },
+  {
+    "type": "heading",
+    "level": 1,
+    "children": [
+      {
+        "type": "text",
+        "text": "Setext One"
+      }
+    ]
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "children": [
+      {
+        "type": "text",
+        "text": "Setext Two"
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "Not a heading: #hashtag mid-sentence, and # "
+      }
+    ]
+  }
+]

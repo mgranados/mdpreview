@@ -1,0 +1,211 @@
+[1;38;5;117mLoomdeck Module Reference[0m
+[38;5;60m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m
+
+[1;38;5;153mOverview[0m
+[38;5;240m────────────────────────────────────────────────────────────────────────────────[0m
+
+Loomdeck is a [1mcollaborative knowledge-base[0m product built as a single monorepo.
+This handbook lists every published package under the [38;5;210;48;5;236m@loomdeck/[0m namespace, with
+a short description and a small set of tags for each.
+
+Modules are grouped by the layer they belong to. For deeper detail on any
+package, open its [38;5;210;48;5;236mREADME.md[0m or the generated ]8;;https://example.com/loomdeck/api\[4;38;5;75mAPI reference[0m]8;;\.
+
+A few things worth knowing up front:
+
+[38;5;75m• [0mEvery package is versioned together and published from the [38;5;210;48;5;236mpackages/[0m
+  directory.
+[38;5;75m• [0mNames follow the [38;5;210;48;5;236m@loomdeck/<name>[0m scheme, and the folder matches the unscoped
+  name.
+[38;5;75m• [0mTags are informal [3mkeywords[0m used by the internal package browser, separated by
+  middots.
+[38;5;75m• [0mWhen in doubt about where new code belongs, prefer the [1mlowest layer[0m that still
+  makes sense.
+
+See the ]8;;https://example.com/loomdeck/contributing\[4;38;5;75mcontributor guide[0m]8;;\ for setup and the ]8;;https://example.com/loomdeck/style\[4;38;5;75mstyle notes[0m]8;;\ before opening a change.
+
+[38;5;240m────────────────────────────────────────────────────────────────────────────────[0m
+
+[1;38;5;153mFoundation Libraries[0m
+[38;5;240m────────────────────────────────────────────────────────────────────────────────[0m
+
+The lowest layer: small, dependency-light packages that almost everything else
+imports.
+
+]8;;https://example.com/loomdeck/core\[1;4;38;5;75m@loomdeck/core[0m]8;;\
+
+Shared [1mtypes[0m, result helpers, and tiny utilities used across the whole codebase.
+Deliberately kept [3mfree of side effects[0m so it can be imported anywhere; exposes
+[38;5;210;48;5;236mResult[0m, [38;5;210;48;5;236mOption[0m, and a handful of [38;5;210;48;5;236massert[0m helpers. [38;5;210;48;5;236mlibrary[0m · [38;5;210;48;5;236mtypes[0m · [38;5;210;48;5;236mutils[0m ·
+[38;5;210;48;5;236mzero-config[0m
+
+]8;;https://example.com/loomdeck/errors\[1;4;38;5;75m@loomdeck/errors[0m]8;;\
+
+A common set of [1merror classes[0m with stable codes, so services can map failures to
+responses consistently. Includes [38;5;210;48;5;236mNotFoundError[0m, [38;5;210;48;5;236mValidationError[0m, and a
+[38;5;210;48;5;236mtoResponse()[0m serializer that the API layer relies on. [38;5;210;48;5;236mlibrary[0m · [38;5;210;48;5;236merrors[0m · [38;5;210;48;5;236mhttp[0m
+
+]8;;https://example.com/loomdeck/config\[1;4;38;5;75m@loomdeck/config[0m]8;;\
+
+A small [1mconfiguration loader[0m that reads layered settings from files and
+environment variables, validates them against a schema, and returns a typed,
+[3mimmutable[0m object. Fails fast with a readable message when a required key is
+missing. [38;5;210;48;5;236mlibrary[0m · [38;5;210;48;5;236mconfig[0m · [38;5;210;48;5;236mvalidation[0m · [38;5;210;48;5;236menv[0m
+
+]8;;https://example.com/loomdeck/auth\[1;4;38;5;75m@loomdeck/auth[0m]8;;\
+
+The [1mauthentication and session[0m library: password hashing, token issue and
+verify, and middleware that attaches the current user to a request. Storage is
+pluggable through a simple [38;5;210;48;5;236mSessionStore[0m interface. [38;5;210;48;5;236mlibrary[0m · [38;5;210;48;5;236mauth[0m · [38;5;210;48;5;236msessions[0m ·
+[38;5;210;48;5;236msecurity[0m
+
+]8;;https://example.com/loomdeck/logger\[1;4;38;5;75m@loomdeck/logger[0m]8;;\
+
+Structured, [1mleveled logging[0m with request correlation ids and redaction of
+known-sensitive fields. Emits plain lines in development and [3mnewline-delimited[0m
+[3mJSON[0m in production; call [38;5;210;48;5;236mlogger.child()[0m to add scoped context. [38;5;210;48;5;236mlibrary[0m · [38;5;210;48;5;236mlogging[0m
+· [38;5;210;48;5;236mobservability[0m
+
+[38;5;240m────────────────────────────────────────────────────────────────────────────────[0m
+
+[1;38;5;153mInterface Kit[0m
+[38;5;240m────────────────────────────────────────────────────────────────────────────────[0m
+
+Everything the web client renders: components, tokens, and the editing surface.
+
+]8;;https://example.com/loomdeck/ui\[1;4;38;5;75m@loomdeck/ui[0m]8;;\
+
+The shared [1mcomponent library[0m — buttons, menus, dialogs, tabs, and layout
+primitives. Components are [3munstyled by default[0m and pick up appearance from the
+theme package, so product teams compose rather than restyle. [38;5;210;48;5;236mui-kit[0m · [38;5;210;48;5;236mcomponents[0m
+· [38;5;210;48;5;236maccessible[0m · [38;5;210;48;5;236mfrontend[0m
+
+]8;;https://example.com/loomdeck/icons\[1;4;38;5;75m@loomdeck/icons[0m]8;;\
+
+A tree-shakeable [1micon set[0m exported as individual components. Icons inherit
+[38;5;210;48;5;236mcurrentColor[0m and size from their container, and a [38;5;210;48;5;236msprite[0m build is provided for
+pages that prefer a single request. [38;5;210;48;5;236mui-kit[0m · [38;5;210;48;5;236micons[0m · [38;5;210;48;5;236massets[0m
+
+]8;;https://example.com/loomdeck/theme\[1;4;38;5;75m@loomdeck/theme[0m]8;;\
+
+Design [1mtokens[0m — colors, spacing, radii, and type scales — exposed as CSS
+variables and a typed object. Ships [1mlight[0m and [1mdark[0m palettes out of the box and a
+helper for defining [3mcustom[0m brand themes. [38;5;210;48;5;236mui-kit[0m · [38;5;210;48;5;236mtheming[0m · [38;5;210;48;5;236mtokens[0m · [38;5;210;48;5;236mcss[0m
+
+]8;;https://example.com/loomdeck/editor\[1;4;38;5;75m@loomdeck/editor[0m]8;;\
+
+The [1mrich-text editor[0m behind every Loomdeck page: headings, lists, links, and
+inline formatting, with a clean document model. Content is stored as a portable
+tree and rendered read-only by the same package via [38;5;210;48;5;236mrenderDocument()[0m. [38;5;210;48;5;236mui-kit[0m ·
+[38;5;210;48;5;236meditor[0m · [38;5;210;48;5;236mrichtext[0m · [38;5;210;48;5;236mfrontend[0m
+
+]8;;https://example.com/loomdeck/forms\[1;4;38;5;75m@loomdeck/forms[0m]8;;\
+
+[1mForm[0m state, field binding, and validation built on the core schema helpers.
+Handles dirty tracking, async validators, and [3mfield-level[0m error display so
+screens stay declarative. [38;5;210;48;5;236mui-kit[0m · [38;5;210;48;5;236mforms[0m · [38;5;210;48;5;236mvalidation[0m
+
+[38;5;240m────────────────────────────────────────────────────────────────────────────────[0m
+
+[1;38;5;153mData and Search[0m
+[38;5;240m────────────────────────────────────────────────────────────────────────────────[0m
+
+Persistence, indexing, and the pieces that keep clients in sync.
+
+]8;;https://example.com/loomdeck/db\[1;4;38;5;75m@loomdeck/db[0m]8;;\
+
+The [1mdatabase access layer[0m: a thin, typed query builder over the connection pool
+with helpers for transactions and pagination. Intentionally [3mnot[0m a full ORM — it
+favors explicit queries and readable SQL. [38;5;210;48;5;236mdata[0m · [38;5;210;48;5;236mdatabase[0m · [38;5;210;48;5;236msql[0m · [38;5;210;48;5;236mlibrary[0m
+
+]8;;https://example.com/loomdeck/search\[1;4;38;5;75m@loomdeck/search[0m]8;;\
+
+The [1mfull-text search index[0m for pages and comments. Tokenizes content, maintains
+an inverted index, and supports prefix and phrase queries; results carry
+highlighted snippets via [38;5;210;48;5;236mhighlight()[0m. [38;5;210;48;5;236mdata[0m · [38;5;210;48;5;236msearch[0m · [38;5;210;48;5;236mindex[0m · [38;5;210;48;5;236mfulltext[0m
+
+]8;;https://example.com/loomdeck/cache\[1;4;38;5;75m@loomdeck/cache[0m]8;;\
+
+A small [1mcaching layer[0m with a unified interface over in-memory and shared
+backends. Supports [1mTTL[0m expiry, tag-based invalidation, and a [38;5;210;48;5;236mgetOrCompute()[0m
+helper that collapses duplicate concurrent loads. [38;5;210;48;5;236mdata[0m · [38;5;210;48;5;236mcache[0m · [38;5;210;48;5;236mperformance[0m
+
+]8;;https://example.com/loomdeck/sync\[1;4;38;5;75m@loomdeck/sync[0m]8;;\
+
+The [1moffline sync engine[0m that reconciles local edits with the server. Queues
+changes while disconnected, replays them in order, and resolves conflicts with a
+[3mlast-writer-wins[0m default that callers can override. [38;5;210;48;5;236mdata[0m · [38;5;210;48;5;236msync[0m · [38;5;210;48;5;236moffline[0m ·
+[38;5;210;48;5;236mrealtime[0m
+
+]8;;https://example.com/loomdeck/blob\[1;4;38;5;75m@loomdeck/blob[0m]8;;\
+
+[1mFile and attachment[0m storage: uploads, content-addressed keys, and signed URLs
+for download. The backend is pluggable, so local disk in development and object
+storage in production share one [38;5;210;48;5;236mBlobStore[0m interface. [38;5;210;48;5;236mdata[0m · [38;5;210;48;5;236mstorage[0m · [38;5;210;48;5;236mfiles[0m
+
+]8;;https://example.com/loomdeck/migrations\[1;4;38;5;75m@loomdeck/migrations[0m]8;;\
+
+Ordered, reversible [1mschema migrations[0m with an [38;5;210;48;5;236mup[0m and [38;5;210;48;5;236mdown[0m per step. Tracks
+applied versions in a metadata table and refuses to run out of order; the same
+runner powers the CLI's [38;5;210;48;5;236mmigrate[0m command. [38;5;210;48;5;236mdata[0m · [38;5;210;48;5;236mdatabase[0m · [38;5;210;48;5;236mmigrations[0m · [38;5;210;48;5;236mtooling[0m
+
+[38;5;240m────────────────────────────────────────────────────────────────────────────────[0m
+
+[1;38;5;153mTooling and CLI[0m
+[38;5;240m────────────────────────────────────────────────────────────────────────────────[0m
+
+Developer-facing packages: the command line, checks, and build helpers.
+
+]8;;https://example.com/loomdeck/cli\[1;4;38;5;75m@loomdeck/cli[0m]8;;\
+
+The [1mcommand-line interface[0m for day-to-day work — scaffold a package, run
+migrations, and start the local stack. Subcommands are discovered from a
+registry, so adding one is [3ma single file[0m, and [38;5;210;48;5;236mloom --help[0m lists them all.
+[38;5;210;48;5;236mtooling[0m · [38;5;210;48;5;236mcli[0m · [38;5;210;48;5;236mdevtools[0m
+
+]8;;https://example.com/loomdeck/lint\[1;4;38;5;75m@loomdeck/lint[0m]8;;\
+
+The shared [1mlinting rules[0m and formatting config applied across every package.
+Bundles the rule set, an ignore list, and a [38;5;210;48;5;236mloom lint --fix[0m entry point so the
+whole repo stays [3mconsistent[0m. [38;5;210;48;5;236mtooling[0m · [38;5;210;48;5;236mlint[0m · [38;5;210;48;5;236mquality[0m
+
+]8;;https://example.com/loomdeck/testkit\[1;4;38;5;75m@loomdeck/testkit[0m]8;;\
+
+[1mTesting utilities[0m — fixtures, a request helper, and matchers for the common
+shapes. Spins up an isolated database per suite and tears it down after, keeping
+tests [1mindependent[0m and repeatable. [38;5;210;48;5;236mtooling[0m · [38;5;210;48;5;236mtesting[0m · [38;5;210;48;5;236mfixtures[0m
+
+]8;;https://example.com/loomdeck/build\[1;4;38;5;75m@loomdeck/build[0m]8;;\
+
+[1mBuild orchestration[0m across the monorepo: it resolves the dependency graph,
+builds packages in order, and caches unchanged outputs. Wraps the underlying
+bundler behind a single [38;5;210;48;5;236mloom build[0m command. [38;5;210;48;5;236mtooling[0m · [38;5;210;48;5;236mbuild[0m · [38;5;210;48;5;236mbundler[0m
+
+]8;;https://example.com/loomdeck/docs\[1;4;38;5;75m@loomdeck/docs[0m]8;;\
+
+The [1mdocumentation generator[0m that turns source comments and package [38;5;210;48;5;236mREADME[0m files
+into the browsable ]8;;https://example.com/loomdeck/docs\[4;38;5;75mdocs site[0m]8;;\. Produces static HTML and a search manifest the
+site loads on demand. [38;5;210;48;5;236mtooling[0m · [38;5;210;48;5;236mdocs[0m · [38;5;210;48;5;236mgenerator[0m
+
+]8;;https://example.com/loomdeck/mock\[1;4;38;5;75m@loomdeck/mock[0m]8;;\
+
+A [1mmock data generator[0m for local development and tests: deterministic [3mseeded[0m
+fixtures for users, pages, and comments. Handy for populating an empty database
+with [38;5;210;48;5;236mloom seed[0m before a demo. [38;5;210;48;5;236mtooling[0m · [38;5;210;48;5;236mmock[0m · [38;5;210;48;5;236mfixtures[0m · [38;5;210;48;5;236mdevtools[0m
+
+[38;5;240m────────────────────────────────────────────────────────────────────────────────[0m
+
+[1;38;5;153mConventions[0m
+[38;5;240m────────────────────────────────────────────────────────────────────────────────[0m
+
+A short list of habits that keep the monorepo predictable:
+
+[38;5;75m• [0mKeep each package [1mfocused[0m — one clear responsibility, a small public surface.
+[38;5;75m• [0mDepend [3mdownward[0m only: interface packages may use foundation ones, never the
+  reverse.
+[38;5;75m• [0mExport types alongside values so consumers get a single, coherent import.
+[38;5;75m• [0mWrite the package [38;5;210;48;5;236mREADME[0m first; the ]8;;https://example.com/loomdeck/docs\[4;38;5;75mdocs site[0m]8;;\ is generated from it.
+[38;5;75m• [0mPrefer explicit code over clever abstractions, and leave a note when a
+  shortcut is intentional.
+
+For anything not covered here, the ]8;;https://example.com/loomdeck/contributing\[4;38;5;75mcontributor guide[0m]8;;\ is the source of truth.

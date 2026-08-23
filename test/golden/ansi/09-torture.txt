@@ -1,0 +1,48 @@
+[1;38;5;117mMixed torture file[0m
+[38;5;60m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m
+
+[38;5;242m│ [0mA quote containing a list:
+[38;5;242m│[0m
+[38;5;242m│ [0m[38;5;75m1. [0mfirst
+[38;5;242m│ [0m[38;5;75m2. [0msecond with [1mbold[0m
+[38;5;242m│[0m
+[38;5;242m│ [0mand a fence:
+[38;5;242m│[0m
+[38;5;242m│ [0m[38;5;252;48;5;235m quoted code                                                                  [0m
+
+[38;5;75m• [0mA list item containing a quote:
+  [38;5;242m│ [0minner quote line
+[38;5;75m• [0mAnd one containing a fence:
+  [38;5;252;48;5;235m const inList = true;                                                         [0m
+[38;5;75m• [0mAnd one containing a table:
+  [38;5;240m┌─────┬─────┐[0m
+  [38;5;240m│ [0m[1ma[0m  [38;5;240m │ [0m[1mb[0m  [38;5;240m │[0m
+  [38;5;240m├─────┼─────┤[0m
+  [38;5;240m│ [0m1  [38;5;240m │ [0m2  [38;5;240m │[0m
+  [38;5;240m└─────┴─────┘[0m
+
+[1;38;5;153mUnclosed things must not crash[0m
+[38;5;240m────────────────────────────────────────────────────────────────────────────────[0m
+
+An *unclosed emphasis, a **dangling strong, a `dangling backtick, and a
+[dangling bracket.
+
+An unclosed fence at the end of a section:
+
+[1;38;5;153mAfter the chaos[0m
+[38;5;240m────────────────────────────────────────────────────────────────────────────────[0m
+
+[38;5;240m┌───────────────────┬────────┐[0m
+[38;5;240m│ [0m[1mheader only table[0m[38;5;240m │ [0m[1msecond[0m[38;5;240m │[0m
+[38;5;240m├───────────────────┼────────┤[0m
+[38;5;240m└───────────────────┴────────┘[0m
+
+Empty list items:
+
+[38;5;75m•[0m
+[38;5;75m• [0mcontent
+[38;5;75m•[0m
+
+####### Seven hashes is not a heading.
+
+[1;3mbold em at line start[0m and text after.

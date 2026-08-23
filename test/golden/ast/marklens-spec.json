@@ -1,0 +1,1121 @@
+[
+  {
+    "type": "heading",
+    "level": 1,
+    "children": [
+      {
+        "type": "text",
+        "text": "Marklens"
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "strong",
+        "children": [
+          {
+            "type": "text",
+            "text": "Marklens"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": " renders a markdown file "
+      },
+      {
+        "type": "em",
+        "children": [
+          {
+            "type": "text",
+            "text": "as a document"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": " in your terminal — the way a browser"
+      },
+      {
+        "type": "br",
+        "hard": false
+      },
+      {
+        "type": "text",
+        "text": "would, mapped to what a terminal can actually do — rather than printing colorized source."
+      },
+      {
+        "type": "br",
+        "hard": false
+      },
+      {
+        "type": "text",
+        "text": "Headings become weighted, spaced titles; tables become box-drawn grids; images become pixels;"
+      },
+      {
+        "type": "br",
+        "hard": false
+      },
+      {
+        "type": "text",
+        "text": "diagrams get drawn. It prints to stdout by default, with a pager and a live-reload mode on top."
+      }
+    ]
+  },
+  {
+    "type": "blockquote",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "children": [
+          {
+            "type": "text",
+            "text": "Marklens is for "
+          },
+          {
+            "type": "em",
+            "children": [
+              {
+                "type": "text",
+                "text": "reading"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": ", not editing. Point it at a "
+          },
+          {
+            "type": "code",
+            "text": "README.md"
+          },
+          {
+            "type": "text",
+            "text": ", a changelog, or any"
+          },
+          {
+            "type": "br",
+            "hard": false
+          },
+          {
+            "type": "text",
+            "text": "document you would open in a browser, and read it where you already are — over SSH or in tmux."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "children": [
+      {
+        "type": "text",
+        "text": "What it does"
+      }
+    ]
+  },
+  {
+    "type": "list",
+    "ordered": false,
+    "start": 1,
+    "loose": false,
+    "items": [
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "Renders headings, lists, blockquotes, code blocks, and rules with real terminal styling —"
+              },
+              {
+                "type": "br",
+                "hard": false
+              },
+              {
+                "type": "text",
+                "text": "no stray "
+              },
+              {
+                "type": "code",
+                "text": "#"
+              },
+              {
+                "type": "text",
+                "text": " or "
+              },
+              {
+                "type": "code",
+                "text": "**"
+              },
+              {
+                "type": "text",
+                "text": " in the output."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "Draws GFM tables as aligned, content-measured grids."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "Displays inline images via terminal graphics protocols, with an ASCII-cell fallback when"
+              },
+              {
+                "type": "br",
+                "hard": false
+              },
+              {
+                "type": "text",
+                "text": "the terminal cannot show pixels."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "Draws simple diagrams from fenced blocks instead of showing their source."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "Follows "
+              },
+              {
+                "type": "link",
+                "href": "https://example.com/docs/hyperlinks",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "OSC 8 hyperlinks"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " so link text is clickable"
+              },
+              {
+                "type": "br",
+                "hard": false
+              },
+              {
+                "type": "text",
+                "text": "and the URL stays hidden, as in a browser."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "children": [
+      {
+        "type": "text",
+        "text": "Install"
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "Marklens ships as a single self-contained binary with no runtime dependencies."
+      }
+    ]
+  },
+  {
+    "type": "code",
+    "lang": "bash",
+    "text": "brew install marklens                                  # Homebrew\ncurl -fsSL https://example.com/marklens/install.sh | sh  # or a release binary\nmarklens --version                                     # verify"
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "children": [
+      {
+        "type": "text",
+        "text": "Usage"
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "The common case is a single argument:"
+      }
+    ]
+  },
+  {
+    "type": "code",
+    "lang": "bash",
+    "text": "marklens README.md"
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "You can also pipe markdown in, open the pager, or watch a file:"
+      }
+    ]
+  },
+  {
+    "type": "list",
+    "ordered": false,
+    "start": 1,
+    "loose": false,
+    "items": [
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "code",
+                "text": "cat notes.md | marklens"
+              },
+              {
+                "type": "text",
+                "text": " — read from standard input."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "code",
+                "text": "marklens --tui CHANGELOG.md"
+              },
+              {
+                "type": "text",
+                "text": " — scrollable pager with search and "
+              },
+              {
+                "type": "code",
+                "text": "q"
+              },
+              {
+                "type": "text",
+                "text": " to quit."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "code",
+                "text": "marklens --watch draft.md"
+              },
+              {
+                "type": "text",
+                "text": " — re-render on every save while you edit elsewhere."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "Most editors can shell out too: in Vim, "
+              },
+              {
+                "type": "code",
+                "text": ":!marklens %"
+              },
+              {
+                "type": "text",
+                "text": " renders the buffer."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "children": [
+      {
+        "type": "text",
+        "text": "Rendering"
+      }
+    ]
+  },
+  {
+    "type": "table",
+    "align": [
+      "left",
+      "left",
+      "right"
+    ],
+    "header": [
+      [
+        {
+          "type": "text",
+          "text": "Element"
+        }
+      ],
+      [
+        {
+          "type": "text",
+          "text": "Source form"
+        }
+      ],
+      [
+        {
+          "type": "text",
+          "text": "Rendered as"
+        }
+      ]
+    ],
+    "rows": [
+      [
+        [
+          {
+            "type": "text",
+            "text": "Heading"
+          }
+        ],
+        [
+          {
+            "type": "code",
+            "text": "# Title"
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "bold, spaced, underlined — no "
+          },
+          {
+            "type": "code",
+            "text": "#"
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "type": "text",
+            "text": "Emphasis"
+          }
+        ],
+        [
+          {
+            "type": "code",
+            "text": "**bold** *em*"
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "real ANSI bold and italic"
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "type": "text",
+            "text": "Link"
+          }
+        ],
+        [
+          {
+            "type": "code",
+            "text": "[text](url)"
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "clickable hyperlink, text only"
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "type": "text",
+            "text": "Table"
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "pipe-delimited"
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "box-drawn grid, columns aligned"
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "type": "text",
+            "text": "Blockquote"
+          }
+        ],
+        [
+          {
+            "type": "code",
+            "text": "> quote"
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "gutter bar with dimmed text"
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "type": "text",
+            "text": "Image"
+          }
+        ],
+        [
+          {
+            "type": "code",
+            "text": "![alt](file)"
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "inline pixels, or ASCII cells"
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "type": "text",
+            "text": "Code block"
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "fenced "
+          },
+          {
+            "type": "code",
+            "text": " "
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "tinted block, content verbatim"
+          }
+        ]
+      ]
+    ]
+  },
+  {
+    "type": "heading",
+    "level": 3,
+    "children": [
+      {
+        "type": "text",
+        "text": "Images"
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "When the terminal advertises a graphics protocol, Marklens sends the image inline; otherwise"
+      },
+      {
+        "type": "br",
+        "hard": false
+      },
+      {
+        "type": "text",
+        "text": "it falls back to shaded cells. Force a mode with "
+      },
+      {
+        "type": "code",
+        "text": "--images=pixels"
+      },
+      {
+        "type": "text",
+        "text": ", "
+      },
+      {
+        "type": "code",
+        "text": "--images=ascii"
+      },
+      {
+        "type": "text",
+        "text": ", or "
+      },
+      {
+        "type": "code",
+        "text": "off"
+      },
+      {
+        "type": "text",
+        "text": "."
+      }
+    ]
+  },
+  {
+    "type": "heading",
+    "level": 3,
+    "children": [
+      {
+        "type": "text",
+        "text": "Diagrams"
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "Fenced diagram blocks are laid out and drawn with box-drawing characters rather than"
+      },
+      {
+        "type": "br",
+        "hard": false
+      },
+      {
+        "type": "text",
+        "text": "printed as code. Anything Marklens cannot parse degrades to a styled code block, never an error."
+      }
+    ]
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "children": [
+      {
+        "type": "text",
+        "text": "Configuration"
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "Marklens reads an optional config file and also accepts flags. Precedence is:"
+      }
+    ]
+  },
+  {
+    "type": "list",
+    "ordered": true,
+    "start": 1,
+    "loose": false,
+    "items": [
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "Command-line flags (highest)."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "Environment variables such as "
+              },
+              {
+                "type": "code",
+                "text": "NO_COLOR"
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "code",
+                "text": "COLUMNS"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "The config file at "
+              },
+              {
+                "type": "code",
+                "text": "~/.config/marklens/config.toml"
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "Built-in defaults (lowest)."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "Useful flags include "
+      },
+      {
+        "type": "code",
+        "text": "--width <n>"
+      },
+      {
+        "type": "text",
+        "text": ", "
+      },
+      {
+        "type": "code",
+        "text": "--no-color"
+      },
+      {
+        "type": "text",
+        "text": ", and "
+      },
+      {
+        "type": "code",
+        "text": "--theme <name>"
+      },
+      {
+        "type": "text",
+        "text": " — see the"
+      },
+      {
+        "type": "br",
+        "hard": false
+      },
+      {
+        "type": "link",
+        "href": "https://example.com/marklens/config",
+        "children": [
+          {
+            "type": "text",
+            "text": "configuration reference"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": "."
+      }
+    ]
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "children": [
+      {
+        "type": "text",
+        "text": "Design notes"
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "Marklens is a small pipeline: "
+      },
+      {
+        "type": "strong",
+        "children": [
+          {
+            "type": "text",
+            "text": "parse → layout → render"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": "."
+      }
+    ]
+  },
+  {
+    "type": "list",
+    "ordered": false,
+    "start": 1,
+    "loose": false,
+    "items": [
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "strong",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "Parse."
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " A hand-written parser turns the source into an abstract syntax tree covering"
+              },
+              {
+                "type": "br",
+                "hard": false
+              },
+              {
+                "type": "text",
+                "text": "a pragmatic CommonMark subset plus GFM tables, task lists, and strikethrough."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "strong",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "Layout."
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " The tree plus a target width produce styled line spans: wrapping, hanging"
+              },
+              {
+                "type": "br",
+                "hard": false
+              },
+              {
+                "type": "text",
+                "text": "indents, column measurement, and the blank-line spacing that stands in for margins."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "strong",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "Render."
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " A backend turns spans into escape sequences — ANSI color, image protocols"
+              },
+              {
+                "type": "br",
+                "hard": false
+              },
+              {
+                "type": "text",
+                "text": "chosen by terminal capability, and box-drawn diagrams. Keeping this stage separate lets"
+              },
+              {
+                "type": "br",
+                "hard": false
+              },
+              {
+                "type": "text",
+                "text": "one document target different terminals without re-parsing."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "heading",
+    "level": 3,
+    "children": [
+      {
+        "type": "text",
+        "text": "Not yet supported"
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "The following are on the roadmap but not in this release:"
+      }
+    ]
+  },
+  {
+    "type": "list",
+    "ordered": false,
+    "start": 1,
+    "loose": false,
+    "items": [
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "Syntax highlighting inside code fences"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "Sixel image output"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "Reference-style and footnote links"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "Additional diagram types"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "Native Windows console support"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "children": [
+      {
+        "type": "text",
+        "text": "Contributing"
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "Issues and pull requests are welcome — read the"
+      },
+      {
+        "type": "br",
+        "hard": false
+      },
+      {
+        "type": "link",
+        "href": "https://example.com/marklens/contributing",
+        "children": [
+          {
+            "type": "text",
+            "text": "contributor guide"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": " and run the test suite"
+      },
+      {
+        "type": "br",
+        "hard": false
+      },
+      {
+        "type": "text",
+        "text": "before opening a change. Marklens is released under the "
+      },
+      {
+        "type": "strong",
+        "children": [
+          {
+            "type": "text",
+            "text": "MIT license"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": "."
+      }
+    ]
+  }
+]

@@ -1,0 +1,427 @@
+[
+  {
+    "type": "table",
+    "align": [
+      null,
+      null,
+      null
+    ],
+    "header": [
+      [
+        {
+          "type": "text",
+          "text": "Name"
+        }
+      ],
+      [
+        {
+          "type": "text",
+          "text": "Role"
+        }
+      ],
+      [
+        {
+          "type": "text",
+          "text": "Years"
+        }
+      ]
+    ],
+    "rows": [
+      [
+        [
+          {
+            "type": "text",
+            "text": "Ada"
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "Engineer"
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "12"
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "type": "text",
+            "text": "Grace"
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "Admiral"
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "40"
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "type": "text",
+            "text": "Linus"
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "Maintainer"
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "30"
+          }
+        ]
+      ]
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "Alignment:"
+      }
+    ]
+  },
+  {
+    "type": "table",
+    "align": [
+      "left",
+      "center",
+      "right"
+    ],
+    "header": [
+      [
+        {
+          "type": "text",
+          "text": "Left"
+        }
+      ],
+      [
+        {
+          "type": "text",
+          "text": "Center"
+        }
+      ],
+      [
+        {
+          "type": "text",
+          "text": "Right"
+        }
+      ]
+    ],
+    "rows": [
+      [
+        [
+          {
+            "type": "text",
+            "text": "a"
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "b"
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "c"
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "type": "text",
+            "text": "longer cell"
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "mid"
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "42"
+          }
+        ]
+      ]
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "No outer pipes:"
+      }
+    ]
+  },
+  {
+    "type": "table",
+    "align": [
+      null,
+      null
+    ],
+    "header": [
+      [
+        {
+          "type": "text",
+          "text": "Name"
+        }
+      ],
+      [
+        {
+          "type": "text",
+          "text": "Value"
+        }
+      ]
+    ],
+    "rows": [
+      [
+        [
+          {
+            "type": "text",
+            "text": "one"
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "1"
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "type": "text",
+            "text": "two"
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "2"
+          }
+        ]
+      ]
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "Inline styles in cells:"
+      }
+    ]
+  },
+  {
+    "type": "table",
+    "align": [
+      null,
+      null
+    ],
+    "header": [
+      [
+        {
+          "type": "text",
+          "text": "Feature"
+        }
+      ],
+      [
+        {
+          "type": "text",
+          "text": "Status"
+        }
+      ]
+    ],
+    "rows": [
+      [
+        [
+          {
+            "type": "strong",
+            "children": [
+              {
+                "type": "text",
+                "text": "bold"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": " in a cell"
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "done"
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "type": "code",
+            "text": "code"
+          },
+          {
+            "type": "text",
+            "text": " in a cell"
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "done"
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "type": "link",
+            "href": "https://example.com",
+            "children": [
+              {
+                "type": "text",
+                "text": "link"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": " in a cell"
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "done"
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "type": "text",
+            "text": "escaped | pipe"
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "done"
+          }
+        ]
+      ]
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "A wide table to exercise the overflow policy:"
+      }
+    ]
+  },
+  {
+    "type": "table",
+    "align": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "header": [
+      [
+        {
+          "type": "text",
+          "text": "Column one is long"
+        }
+      ],
+      [
+        {
+          "type": "text",
+          "text": "Column two is also rather long"
+        }
+      ],
+      [
+        {
+          "type": "text",
+          "text": "Column three keeps going"
+        }
+      ],
+      [
+        {
+          "type": "text",
+          "text": "Four"
+        }
+      ],
+      [
+        {
+          "type": "text",
+          "text": "Column five is the longest of them all by some distance"
+        }
+      ]
+    ],
+    "rows": [
+      [
+        [
+          {
+            "type": "text",
+            "text": "some content here"
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "more content in this cell"
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "further content"
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "x"
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "the final cell with a lot of text in it"
+          }
+        ]
+      ]
+    ]
+  }
+]

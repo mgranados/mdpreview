@@ -1,0 +1,19 @@
+[38;5;242m│ [0mA single-line quote.
+
+[38;5;242m│ [0mA quote that spans several source lines and reflows as one paragraph.
+
+[38;5;242m│ [0mLazy continuation: this second line has no marker but still belongs.
+
+[38;5;242m│ [0mOuter quote
+[38;5;242m│[0m
+[38;5;242m│ │ [0mNested quote inside with two lines Back to outer.
+
+[38;5;242m│ [0m[1;38;5;153mA heading inside a quote[0m
+[38;5;242m│ [0m[38;5;240m──────────────────────────────────────────────────────────────────────────────[0m
+[38;5;242m│[0m
+[38;5;242m│ [0mA paragraph after it, and a list:
+[38;5;242m│[0m
+[38;5;242m│ [0m[38;5;75m• [0mone
+[38;5;242m│ [0m[38;5;75m• [0mtwo
+
+[38;5;242m│ [0mThe final quote with [38;5;210;48;5;236mcode[0m and [1mbold[0m inside.

@@ -1,0 +1,564 @@
+[
+  {
+    "type": "heading",
+    "level": 1,
+    "children": [
+      {
+        "type": "text",
+        "text": "Paperweave"
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "Turn a PDF into clean Markdown in ~10 milliseconds."
+      }
+    ]
+  },
+  {
+    "type": "code",
+    "lang": "bash",
+    "text": "git clone https://github.com/loomtype/paperweave && cd paperweave\nscripts/fetch-pagefire.sh && cargo build --release\n\n./target/release/paperweave report.pdf"
+  },
+  {
+    "type": "code",
+    "lang": "markdown",
+    "text": "# Tier Overview\n\nThe tiers differ in quota and price.\n\n| Tier | Users | Quota | Price |\n| --- | --- | --- | --- |\n| Starter | 1 | 5 GB | $0 |\n| Studio | 10 | 100 GB | $49 |"
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "Headings, lists, real tables (even ruled grids), two-column papers in reading"
+      },
+      {
+        "type": "br",
+        "hard": false
+      },
+      {
+        "type": "text",
+        "text": "order — with page numbers, running headers, and bibliographies already"
+      },
+      {
+        "type": "br",
+        "hard": false
+      },
+      {
+        "type": "text",
+        "text": "stripped, and hyphenated line breaks healed. One small native binary (Rust +"
+      },
+      {
+        "type": "br",
+        "hard": false
+      },
+      {
+        "type": "text",
+        "text": "pagefire). No Python, no ML models, no network, no accounts. MIT, free forever."
+      }
+    ]
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "children": [
+      {
+        "type": "text",
+        "text": "Why this one?"
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "Every claim is benchmarked and gated against "
+      },
+      {
+        "type": "code",
+        "text": "quillpdf"
+      },
+      {
+        "type": "text",
+        "text": ", "
+      },
+      {
+        "type": "code",
+        "text": "docsnap"
+      },
+      {
+        "type": "text",
+        "text": ","
+      },
+      {
+        "type": "br",
+        "hard": false
+      },
+      {
+        "type": "text",
+        "text": "and "
+      },
+      {
+        "type": "code",
+        "text": "pdfstrip"
+      },
+      {
+        "type": "text",
+        "text": " ("
+      },
+      {
+        "type": "code",
+        "text": "pnpm eval"
+      },
+      {
+        "type": "text",
+        "text": " fails if paperweave loses its lead) — on judged quality, hand-labelled tables, noise, text"
+      },
+      {
+        "type": "br",
+        "hard": false
+      },
+      {
+        "type": "text",
+        "text": "fidelity, and an external test set we didn't author:"
+      }
+    ]
+  },
+  {
+    "type": "table",
+    "align": [
+      null,
+      null,
+      null
+    ],
+    "header": [
+      [],
+      [
+        {
+          "type": "text",
+          "text": "paperweave"
+        }
+      ],
+      [
+        {
+          "type": "text",
+          "text": "next best"
+        }
+      ]
+    ],
+    "rows": [
+      [
+        [
+          {
+            "type": "text",
+            "text": "typical document"
+          }
+        ],
+        [
+          {
+            "type": "strong",
+            "children": [
+              {
+                "type": "text",
+                "text": "~9 ms"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "~90 ms (pdfstrip)"
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "type": "text",
+            "text": "judged quality, 20 real docs"
+          }
+        ],
+        [
+          {
+            "type": "strong",
+            "children": [
+              {
+                "type": "text",
+                "text": "5.8 / 10"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "5.7 (quillpdf)"
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "type": "text",
+            "text": "table reconstruction (content F1)"
+          }
+        ],
+        [
+          {
+            "type": "strong",
+            "children": [
+              {
+                "type": "text",
+                "text": "0.94"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "0.14 (docsnap)"
+          }
+        ]
+      ]
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "Numbers, methodology, and how to reproduce them: "
+      },
+      {
+        "type": "strong",
+        "children": [
+          {
+            "type": "link",
+            "href": "docs/benchmarks.md",
+            "children": [
+              {
+                "type": "text",
+                "text": "docs/benchmarks.md"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": "."
+      }
+    ]
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "children": [
+      {
+        "type": "text",
+        "text": "🤖 Using an AI agent? Start here"
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "Paperweave was built so agents never load a PDF into context — convert first,"
+      },
+      {
+        "type": "br",
+        "hard": false
+      },
+      {
+        "type": "text",
+        "text": "read the Markdown, spend ~10× fewer tokens than reading pages as images."
+      },
+      {
+        "type": "br",
+        "hard": false
+      },
+      {
+        "type": "strong",
+        "children": [
+          {
+            "type": "link",
+            "href": "docs/agents.md",
+            "children": [
+              {
+                "type": "text",
+                "text": "docs/agents.md"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": " explains the benefits and setup for all"
+      },
+      {
+        "type": "br",
+        "hard": false
+      },
+      {
+        "type": "text",
+        "text": "three shapes:"
+      }
+    ]
+  },
+  {
+    "type": "list",
+    "ordered": false,
+    "start": 1,
+    "loose": false,
+    "items": [
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "strong",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "Editor plugin"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " — "
+              },
+              {
+                "type": "code",
+                "text": "scripts/install-plugin.sh"
+              },
+              {
+                "type": "text",
+                "text": " (one command; converts the"
+              },
+              {
+                "type": "br",
+                "hard": false
+              },
+              {
+                "type": "text",
+                "text": "PDF under the cursor in place)"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "strong",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "HTTP server"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " — "
+              },
+              {
+                "type": "code",
+                "text": "paperweave --serve"
+              },
+              {
+                "type": "text",
+                "text": " exposes a small REST endpoint; warm"
+              },
+              {
+                "type": "br",
+                "hard": false
+              },
+              {
+                "type": "text",
+                "text": "engine, low-millisecond conversions"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "strong",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "Plain CLI"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " — "
+              },
+              {
+                "type": "code",
+                "text": "paperweave a.pdf b.pdf --stats"
+              },
+              {
+                "type": "text",
+                "text": " batches files and reports the"
+              },
+              {
+                "type": "br",
+                "hard": false
+              },
+              {
+                "type": "text",
+                "text": "exact tokens saved"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "There's also an "
+      },
+      {
+        "type": "link",
+        "href": "llms.txt",
+        "children": [
+          {
+            "type": "code",
+            "text": "llms.txt"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": " index if you "
+      },
+      {
+        "type": "em",
+        "children": [
+          {
+            "type": "text",
+            "text": "are"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": " an agent reading"
+      },
+      {
+        "type": "br",
+        "hard": false
+      },
+      {
+        "type": "text",
+        "text": "this right now."
+      }
+    ]
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "children": [
+      {
+        "type": "text",
+        "text": "Scope"
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "Born-digital PDFs (anything with a text layer): papers, reports, forms,"
+      },
+      {
+        "type": "br",
+        "hard": false
+      },
+      {
+        "type": "text",
+        "text": "invoices, contracts, datasheets, legal opinions. It deliberately does not"
+      },
+      {
+        "type": "br",
+        "hard": false
+      },
+      {
+        "type": "text",
+        "text": "OCR — for scanned documents, use a vision model."
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "MIT. Character decoding by "
+      },
+      {
+        "type": "link",
+        "href": "https://example.com/pagefire",
+        "children": [
+          {
+            "type": "text",
+            "text": "pagefire"
+          }
+        ]
+      },
+      {
+        "type": "br",
+        "hard": false
+      },
+      {
+        "type": "text",
+        "text": "(Meridian's PDF engine — the same foundation slateaid and docforge build on); every"
+      },
+      {
+        "type": "br",
+        "hard": false
+      },
+      {
+        "type": "text",
+        "text": "layer above the raw glyphs — words, columns, reading order, tables, headings,"
+      },
+      {
+        "type": "br",
+        "hard": false
+      },
+      {
+        "type": "text",
+        "text": "noise stripping — is paperweave's own."
+      }
+    ]
+  }
+]

@@ -1,0 +1,16 @@
+An inline ]8;;https://example.com\[4;38;5;75mlink with text[0m]8;;\ mid-sentence.
+
+A ]8;;https://example.com/bold\[4;38;5;75mlink with [0m]8;;\]8;;https://example.com/bold\[1;4;38;5;75mbold[0m]8;;\]8;;https://example.com/bold\[4;38;5;75m inside[0m]8;;\ and a ]8;;https://example.com/code\[4;38;5;75mlink with [0m]8;;\]8;;https://example.com/code\[4;38;5;210;48;5;236mcode[0m]8;;\.
+
+Autolink: ]8;;https://example.com/auto\[4;38;5;75mhttps://example.com/auto[0m]8;;\ and mail ]8;;mailto:someone@example.com\[4;38;5;75msomeone@example.com[0m]8;;\.
+
+Bare URL: ]8;;https://example.com/bare\[4;38;5;75mhttps://example.com/bare[0m]8;;\ works, with trailing punctuation stripped:
+]8;;https://example.com/dot\[4;38;5;75mhttps://example.com/dot[0m]8;;\.
+
+A link with a title: ]8;;https://example.com/t\[4;38;5;75mtitled[0m]8;;\.
+
+An image: [2;3m[image: a small cat][0m inline, and alone:
+
+[2;3m[image: diagram of the pipeline][0m
+
+Relative ]8;;../other/file.md\[4;38;5;75mlink[0m]8;;\ and anchor ]8;;#section\[4;38;5;75mlink[0m]8;;\.

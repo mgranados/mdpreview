@@ -1,0 +1,560 @@
+[
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "Simple bullets:"
+      }
+    ]
+  },
+  {
+    "type": "list",
+    "ordered": false,
+    "start": 1,
+    "loose": false,
+    "items": [
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "first bullet"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "second bullet with a much longer line of text that will certainly need to wrap when rendered at narrow widths"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "third bullet"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "An ordered list:"
+      }
+    ]
+  },
+  {
+    "type": "list",
+    "ordered": true,
+    "start": 1,
+    "loose": false,
+    "items": [
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "one"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "two"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "three"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "One that starts at five:"
+      }
+    ]
+  },
+  {
+    "type": "list",
+    "ordered": true,
+    "start": 5,
+    "loose": false,
+    "items": [
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "starts at five"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "continues"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "Nesting:"
+      }
+    ]
+  },
+  {
+    "type": "list",
+    "ordered": false,
+    "start": 1,
+    "loose": false,
+    "items": [
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "outer one"
+              }
+            ]
+          },
+          {
+            "type": "list",
+            "ordered": false,
+            "start": 1,
+            "loose": false,
+            "items": [
+              {
+                "checked": null,
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "children": [
+                      {
+                        "type": "text",
+                        "text": "inner one"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "checked": null,
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "children": [
+                      {
+                        "type": "text",
+                        "text": "inner two"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "list",
+                    "ordered": false,
+                    "start": 1,
+                    "loose": false,
+                    "items": [
+                      {
+                        "checked": null,
+                        "blocks": [
+                          {
+                            "type": "paragraph",
+                            "children": [
+                              {
+                                "type": "text",
+                                "text": "deepest, with "
+                              },
+                              {
+                                "type": "strong",
+                                "children": [
+                                  {
+                                    "type": "text",
+                                    "text": "bold"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "outer two"
+              }
+            ]
+          },
+          {
+            "type": "list",
+            "ordered": true,
+            "start": 1,
+            "loose": false,
+            "items": [
+              {
+                "checked": null,
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "children": [
+                      {
+                        "type": "text",
+                        "text": "ordered inside bullets"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "checked": null,
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "children": [
+                      {
+                        "type": "text",
+                        "text": "second"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "Tasks:"
+      }
+    ]
+  },
+  {
+    "type": "list",
+    "ordered": false,
+    "start": 1,
+    "loose": false,
+    "items": [
+      {
+        "checked": false,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "unchecked task"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checked": true,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "checked task"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checked": true,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "also checked"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "A loose list:"
+      }
+    ]
+  },
+  {
+    "type": "list",
+    "ordered": false,
+    "start": 1,
+    "loose": true,
+    "items": [
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "loose item one"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "loose item two, after a blank line"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "Continuation paragraphs:"
+      }
+    ]
+  },
+  {
+    "type": "list",
+    "ordered": false,
+    "start": 1,
+    "loose": true,
+    "items": [
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "an item with a continuation"
+              },
+              {
+                "type": "br",
+                "hard": false
+              },
+              {
+                "type": "text",
+                "text": "paragraph line indented under it"
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "and a second paragraph inside the same item"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "back to a simple item"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "Star and plus markers (marker change splits the list):"
+      }
+    ]
+  },
+  {
+    "type": "list",
+    "ordered": false,
+    "start": 1,
+    "loose": false,
+    "items": [
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "star bullets"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "work too"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "list",
+    "ordered": false,
+    "start": 1,
+    "loose": false,
+    "items": [
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "plus bullets"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "as well"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

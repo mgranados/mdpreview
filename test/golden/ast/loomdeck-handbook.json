@@ -1,0 +1,2315 @@
+[
+  {
+    "type": "heading",
+    "level": 1,
+    "children": [
+      {
+        "type": "text",
+        "text": "Loomdeck Module Reference"
+      }
+    ]
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "children": [
+      {
+        "type": "text",
+        "text": "Overview"
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "Loomdeck is a "
+      },
+      {
+        "type": "strong",
+        "children": [
+          {
+            "type": "text",
+            "text": "collaborative knowledge-base"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": " product built as a single monorepo. This handbook lists every published package under the "
+      },
+      {
+        "type": "code",
+        "text": "@loomdeck/"
+      },
+      {
+        "type": "text",
+        "text": " namespace, with a short description and a small set of tags for each."
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "Modules are grouped by the layer they belong to. For deeper detail on any package, open its "
+      },
+      {
+        "type": "code",
+        "text": "README.md"
+      },
+      {
+        "type": "text",
+        "text": " or the generated "
+      },
+      {
+        "type": "link",
+        "href": "https://example.com/loomdeck/api",
+        "children": [
+          {
+            "type": "text",
+            "text": "API reference"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": "."
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "A few things worth knowing up front:"
+      }
+    ]
+  },
+  {
+    "type": "list",
+    "ordered": false,
+    "start": 1,
+    "loose": false,
+    "items": [
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "Every package is versioned together and published from the "
+              },
+              {
+                "type": "code",
+                "text": "packages/"
+              },
+              {
+                "type": "text",
+                "text": " directory."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "Names follow the "
+              },
+              {
+                "type": "code",
+                "text": "@loomdeck/<name>"
+              },
+              {
+                "type": "text",
+                "text": " scheme, and the folder matches the unscoped name."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "Tags are informal "
+              },
+              {
+                "type": "em",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "keywords"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " used by the internal package browser, separated by middots."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "When in doubt about where new code belongs, prefer the "
+              },
+              {
+                "type": "strong",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "lowest layer"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " that still makes sense."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "See the "
+      },
+      {
+        "type": "link",
+        "href": "https://example.com/loomdeck/contributing",
+        "children": [
+          {
+            "type": "text",
+            "text": "contributor guide"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": " for setup and the "
+      },
+      {
+        "type": "link",
+        "href": "https://example.com/loomdeck/style",
+        "children": [
+          {
+            "type": "text",
+            "text": "style notes"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": " before opening a change."
+      }
+    ]
+  },
+  {
+    "type": "hr"
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "children": [
+      {
+        "type": "text",
+        "text": "Foundation Libraries"
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "The lowest layer: small, dependency-light packages that almost everything else imports."
+      }
+    ]
+  },
+  {
+    "type": "heading",
+    "level": 3,
+    "children": [
+      {
+        "type": "link",
+        "href": "https://example.com/loomdeck/core",
+        "children": [
+          {
+            "type": "text",
+            "text": "@loomdeck/core"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "Shared "
+      },
+      {
+        "type": "strong",
+        "children": [
+          {
+            "type": "text",
+            "text": "types"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": ", result helpers, and tiny utilities used across the whole codebase. Deliberately kept "
+      },
+      {
+        "type": "em",
+        "children": [
+          {
+            "type": "text",
+            "text": "free of side effects"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": " so it can be imported anywhere; exposes "
+      },
+      {
+        "type": "code",
+        "text": "Result"
+      },
+      {
+        "type": "text",
+        "text": ", "
+      },
+      {
+        "type": "code",
+        "text": "Option"
+      },
+      {
+        "type": "text",
+        "text": ", and a handful of "
+      },
+      {
+        "type": "code",
+        "text": "assert"
+      },
+      {
+        "type": "text",
+        "text": " helpers."
+      },
+      {
+        "type": "br",
+        "hard": false
+      },
+      {
+        "type": "code",
+        "text": "library"
+      },
+      {
+        "type": "text",
+        "text": " · "
+      },
+      {
+        "type": "code",
+        "text": "types"
+      },
+      {
+        "type": "text",
+        "text": " · "
+      },
+      {
+        "type": "code",
+        "text": "utils"
+      },
+      {
+        "type": "text",
+        "text": " · "
+      },
+      {
+        "type": "code",
+        "text": "zero-config"
+      }
+    ]
+  },
+  {
+    "type": "heading",
+    "level": 3,
+    "children": [
+      {
+        "type": "link",
+        "href": "https://example.com/loomdeck/errors",
+        "children": [
+          {
+            "type": "text",
+            "text": "@loomdeck/errors"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "A common set of "
+      },
+      {
+        "type": "strong",
+        "children": [
+          {
+            "type": "text",
+            "text": "error classes"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": " with stable codes, so services can map failures to responses consistently. Includes "
+      },
+      {
+        "type": "code",
+        "text": "NotFoundError"
+      },
+      {
+        "type": "text",
+        "text": ", "
+      },
+      {
+        "type": "code",
+        "text": "ValidationError"
+      },
+      {
+        "type": "text",
+        "text": ", and a "
+      },
+      {
+        "type": "code",
+        "text": "toResponse()"
+      },
+      {
+        "type": "text",
+        "text": " serializer that the API layer relies on."
+      },
+      {
+        "type": "br",
+        "hard": false
+      },
+      {
+        "type": "code",
+        "text": "library"
+      },
+      {
+        "type": "text",
+        "text": " · "
+      },
+      {
+        "type": "code",
+        "text": "errors"
+      },
+      {
+        "type": "text",
+        "text": " · "
+      },
+      {
+        "type": "code",
+        "text": "http"
+      }
+    ]
+  },
+  {
+    "type": "heading",
+    "level": 3,
+    "children": [
+      {
+        "type": "link",
+        "href": "https://example.com/loomdeck/config",
+        "children": [
+          {
+            "type": "text",
+            "text": "@loomdeck/config"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "A small "
+      },
+      {
+        "type": "strong",
+        "children": [
+          {
+            "type": "text",
+            "text": "configuration loader"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": " that reads layered settings from files and environment variables, validates them against a schema, and returns a typed, "
+      },
+      {
+        "type": "em",
+        "children": [
+          {
+            "type": "text",
+            "text": "immutable"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": " object. Fails fast with a readable message when a required key is missing."
+      },
+      {
+        "type": "br",
+        "hard": false
+      },
+      {
+        "type": "code",
+        "text": "library"
+      },
+      {
+        "type": "text",
+        "text": " · "
+      },
+      {
+        "type": "code",
+        "text": "config"
+      },
+      {
+        "type": "text",
+        "text": " · "
+      },
+      {
+        "type": "code",
+        "text": "validation"
+      },
+      {
+        "type": "text",
+        "text": " · "
+      },
+      {
+        "type": "code",
+        "text": "env"
+      }
+    ]
+  },
+  {
+    "type": "heading",
+    "level": 3,
+    "children": [
+      {
+        "type": "link",
+        "href": "https://example.com/loomdeck/auth",
+        "children": [
+          {
+            "type": "text",
+            "text": "@loomdeck/auth"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "The "
+      },
+      {
+        "type": "strong",
+        "children": [
+          {
+            "type": "text",
+            "text": "authentication and session"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": " library: password hashing, token issue and verify, and middleware that attaches the current user to a request. Storage is pluggable through a simple "
+      },
+      {
+        "type": "code",
+        "text": "SessionStore"
+      },
+      {
+        "type": "text",
+        "text": " interface."
+      },
+      {
+        "type": "br",
+        "hard": false
+      },
+      {
+        "type": "code",
+        "text": "library"
+      },
+      {
+        "type": "text",
+        "text": " · "
+      },
+      {
+        "type": "code",
+        "text": "auth"
+      },
+      {
+        "type": "text",
+        "text": " · "
+      },
+      {
+        "type": "code",
+        "text": "sessions"
+      },
+      {
+        "type": "text",
+        "text": " · "
+      },
+      {
+        "type": "code",
+        "text": "security"
+      }
+    ]
+  },
+  {
+    "type": "heading",
+    "level": 3,
+    "children": [
+      {
+        "type": "link",
+        "href": "https://example.com/loomdeck/logger",
+        "children": [
+          {
+            "type": "text",
+            "text": "@loomdeck/logger"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "Structured, "
+      },
+      {
+        "type": "strong",
+        "children": [
+          {
+            "type": "text",
+            "text": "leveled logging"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": " with request correlation ids and redaction of known-sensitive fields. Emits plain lines in development and "
+      },
+      {
+        "type": "em",
+        "children": [
+          {
+            "type": "text",
+            "text": "newline-delimited JSON"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": " in production; call "
+      },
+      {
+        "type": "code",
+        "text": "logger.child()"
+      },
+      {
+        "type": "text",
+        "text": " to add scoped context."
+      },
+      {
+        "type": "br",
+        "hard": false
+      },
+      {
+        "type": "code",
+        "text": "library"
+      },
+      {
+        "type": "text",
+        "text": " · "
+      },
+      {
+        "type": "code",
+        "text": "logging"
+      },
+      {
+        "type": "text",
+        "text": " · "
+      },
+      {
+        "type": "code",
+        "text": "observability"
+      }
+    ]
+  },
+  {
+    "type": "hr"
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "children": [
+      {
+        "type": "text",
+        "text": "Interface Kit"
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "Everything the web client renders: components, tokens, and the editing surface."
+      }
+    ]
+  },
+  {
+    "type": "heading",
+    "level": 3,
+    "children": [
+      {
+        "type": "link",
+        "href": "https://example.com/loomdeck/ui",
+        "children": [
+          {
+            "type": "text",
+            "text": "@loomdeck/ui"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "The shared "
+      },
+      {
+        "type": "strong",
+        "children": [
+          {
+            "type": "text",
+            "text": "component library"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": " — buttons, menus, dialogs, tabs, and layout primitives. Components are "
+      },
+      {
+        "type": "em",
+        "children": [
+          {
+            "type": "text",
+            "text": "unstyled by default"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": " and pick up appearance from the theme package, so product teams compose rather than restyle."
+      },
+      {
+        "type": "br",
+        "hard": false
+      },
+      {
+        "type": "code",
+        "text": "ui-kit"
+      },
+      {
+        "type": "text",
+        "text": " · "
+      },
+      {
+        "type": "code",
+        "text": "components"
+      },
+      {
+        "type": "text",
+        "text": " · "
+      },
+      {
+        "type": "code",
+        "text": "accessible"
+      },
+      {
+        "type": "text",
+        "text": " · "
+      },
+      {
+        "type": "code",
+        "text": "frontend"
+      }
+    ]
+  },
+  {
+    "type": "heading",
+    "level": 3,
+    "children": [
+      {
+        "type": "link",
+        "href": "https://example.com/loomdeck/icons",
+        "children": [
+          {
+            "type": "text",
+            "text": "@loomdeck/icons"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "A tree-shakeable "
+      },
+      {
+        "type": "strong",
+        "children": [
+          {
+            "type": "text",
+            "text": "icon set"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": " exported as individual components. Icons inherit "
+      },
+      {
+        "type": "code",
+        "text": "currentColor"
+      },
+      {
+        "type": "text",
+        "text": " and size from their container, and a "
+      },
+      {
+        "type": "code",
+        "text": "sprite"
+      },
+      {
+        "type": "text",
+        "text": " build is provided for pages that prefer a single request."
+      },
+      {
+        "type": "br",
+        "hard": false
+      },
+      {
+        "type": "code",
+        "text": "ui-kit"
+      },
+      {
+        "type": "text",
+        "text": " · "
+      },
+      {
+        "type": "code",
+        "text": "icons"
+      },
+      {
+        "type": "text",
+        "text": " · "
+      },
+      {
+        "type": "code",
+        "text": "assets"
+      }
+    ]
+  },
+  {
+    "type": "heading",
+    "level": 3,
+    "children": [
+      {
+        "type": "link",
+        "href": "https://example.com/loomdeck/theme",
+        "children": [
+          {
+            "type": "text",
+            "text": "@loomdeck/theme"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "Design "
+      },
+      {
+        "type": "strong",
+        "children": [
+          {
+            "type": "text",
+            "text": "tokens"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": " — colors, spacing, radii, and type scales — exposed as CSS variables and a typed object. Ships "
+      },
+      {
+        "type": "strong",
+        "children": [
+          {
+            "type": "text",
+            "text": "light"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": " and "
+      },
+      {
+        "type": "strong",
+        "children": [
+          {
+            "type": "text",
+            "text": "dark"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": " palettes out of the box and a helper for defining "
+      },
+      {
+        "type": "em",
+        "children": [
+          {
+            "type": "text",
+            "text": "custom"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": " brand themes."
+      },
+      {
+        "type": "br",
+        "hard": false
+      },
+      {
+        "type": "code",
+        "text": "ui-kit"
+      },
+      {
+        "type": "text",
+        "text": " · "
+      },
+      {
+        "type": "code",
+        "text": "theming"
+      },
+      {
+        "type": "text",
+        "text": " · "
+      },
+      {
+        "type": "code",
+        "text": "tokens"
+      },
+      {
+        "type": "text",
+        "text": " · "
+      },
+      {
+        "type": "code",
+        "text": "css"
+      }
+    ]
+  },
+  {
+    "type": "heading",
+    "level": 3,
+    "children": [
+      {
+        "type": "link",
+        "href": "https://example.com/loomdeck/editor",
+        "children": [
+          {
+            "type": "text",
+            "text": "@loomdeck/editor"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "The "
+      },
+      {
+        "type": "strong",
+        "children": [
+          {
+            "type": "text",
+            "text": "rich-text editor"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": " behind every Loomdeck page: headings, lists, links, and inline formatting, with a clean document model. Content is stored as a portable tree and rendered read-only by the same package via "
+      },
+      {
+        "type": "code",
+        "text": "renderDocument()"
+      },
+      {
+        "type": "text",
+        "text": "."
+      },
+      {
+        "type": "br",
+        "hard": false
+      },
+      {
+        "type": "code",
+        "text": "ui-kit"
+      },
+      {
+        "type": "text",
+        "text": " · "
+      },
+      {
+        "type": "code",
+        "text": "editor"
+      },
+      {
+        "type": "text",
+        "text": " · "
+      },
+      {
+        "type": "code",
+        "text": "richtext"
+      },
+      {
+        "type": "text",
+        "text": " · "
+      },
+      {
+        "type": "code",
+        "text": "frontend"
+      }
+    ]
+  },
+  {
+    "type": "heading",
+    "level": 3,
+    "children": [
+      {
+        "type": "link",
+        "href": "https://example.com/loomdeck/forms",
+        "children": [
+          {
+            "type": "text",
+            "text": "@loomdeck/forms"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "strong",
+        "children": [
+          {
+            "type": "text",
+            "text": "Form"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": " state, field binding, and validation built on the core schema helpers. Handles dirty tracking, async validators, and "
+      },
+      {
+        "type": "em",
+        "children": [
+          {
+            "type": "text",
+            "text": "field-level"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": " error display so screens stay declarative."
+      },
+      {
+        "type": "br",
+        "hard": false
+      },
+      {
+        "type": "code",
+        "text": "ui-kit"
+      },
+      {
+        "type": "text",
+        "text": " · "
+      },
+      {
+        "type": "code",
+        "text": "forms"
+      },
+      {
+        "type": "text",
+        "text": " · "
+      },
+      {
+        "type": "code",
+        "text": "validation"
+      }
+    ]
+  },
+  {
+    "type": "hr"
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "children": [
+      {
+        "type": "text",
+        "text": "Data and Search"
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "Persistence, indexing, and the pieces that keep clients in sync."
+      }
+    ]
+  },
+  {
+    "type": "heading",
+    "level": 3,
+    "children": [
+      {
+        "type": "link",
+        "href": "https://example.com/loomdeck/db",
+        "children": [
+          {
+            "type": "text",
+            "text": "@loomdeck/db"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "The "
+      },
+      {
+        "type": "strong",
+        "children": [
+          {
+            "type": "text",
+            "text": "database access layer"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": ": a thin, typed query builder over the connection pool with helpers for transactions and pagination. Intentionally "
+      },
+      {
+        "type": "em",
+        "children": [
+          {
+            "type": "text",
+            "text": "not"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": " a full ORM — it favors explicit queries and readable SQL."
+      },
+      {
+        "type": "br",
+        "hard": false
+      },
+      {
+        "type": "code",
+        "text": "data"
+      },
+      {
+        "type": "text",
+        "text": " · "
+      },
+      {
+        "type": "code",
+        "text": "database"
+      },
+      {
+        "type": "text",
+        "text": " · "
+      },
+      {
+        "type": "code",
+        "text": "sql"
+      },
+      {
+        "type": "text",
+        "text": " · "
+      },
+      {
+        "type": "code",
+        "text": "library"
+      }
+    ]
+  },
+  {
+    "type": "heading",
+    "level": 3,
+    "children": [
+      {
+        "type": "link",
+        "href": "https://example.com/loomdeck/search",
+        "children": [
+          {
+            "type": "text",
+            "text": "@loomdeck/search"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "The "
+      },
+      {
+        "type": "strong",
+        "children": [
+          {
+            "type": "text",
+            "text": "full-text search index"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": " for pages and comments. Tokenizes content, maintains an inverted index, and supports prefix and phrase queries; results carry highlighted snippets via "
+      },
+      {
+        "type": "code",
+        "text": "highlight()"
+      },
+      {
+        "type": "text",
+        "text": "."
+      },
+      {
+        "type": "br",
+        "hard": false
+      },
+      {
+        "type": "code",
+        "text": "data"
+      },
+      {
+        "type": "text",
+        "text": " · "
+      },
+      {
+        "type": "code",
+        "text": "search"
+      },
+      {
+        "type": "text",
+        "text": " · "
+      },
+      {
+        "type": "code",
+        "text": "index"
+      },
+      {
+        "type": "text",
+        "text": " · "
+      },
+      {
+        "type": "code",
+        "text": "fulltext"
+      }
+    ]
+  },
+  {
+    "type": "heading",
+    "level": 3,
+    "children": [
+      {
+        "type": "link",
+        "href": "https://example.com/loomdeck/cache",
+        "children": [
+          {
+            "type": "text",
+            "text": "@loomdeck/cache"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "A small "
+      },
+      {
+        "type": "strong",
+        "children": [
+          {
+            "type": "text",
+            "text": "caching layer"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": " with a unified interface over in-memory and shared backends. Supports "
+      },
+      {
+        "type": "strong",
+        "children": [
+          {
+            "type": "text",
+            "text": "TTL"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": " expiry, tag-based invalidation, and a "
+      },
+      {
+        "type": "code",
+        "text": "getOrCompute()"
+      },
+      {
+        "type": "text",
+        "text": " helper that collapses duplicate concurrent loads."
+      },
+      {
+        "type": "br",
+        "hard": false
+      },
+      {
+        "type": "code",
+        "text": "data"
+      },
+      {
+        "type": "text",
+        "text": " · "
+      },
+      {
+        "type": "code",
+        "text": "cache"
+      },
+      {
+        "type": "text",
+        "text": " · "
+      },
+      {
+        "type": "code",
+        "text": "performance"
+      }
+    ]
+  },
+  {
+    "type": "heading",
+    "level": 3,
+    "children": [
+      {
+        "type": "link",
+        "href": "https://example.com/loomdeck/sync",
+        "children": [
+          {
+            "type": "text",
+            "text": "@loomdeck/sync"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "The "
+      },
+      {
+        "type": "strong",
+        "children": [
+          {
+            "type": "text",
+            "text": "offline sync engine"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": " that reconciles local edits with the server. Queues changes while disconnected, replays them in order, and resolves conflicts with a "
+      },
+      {
+        "type": "em",
+        "children": [
+          {
+            "type": "text",
+            "text": "last-writer-wins"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": " default that callers can override."
+      },
+      {
+        "type": "br",
+        "hard": false
+      },
+      {
+        "type": "code",
+        "text": "data"
+      },
+      {
+        "type": "text",
+        "text": " · "
+      },
+      {
+        "type": "code",
+        "text": "sync"
+      },
+      {
+        "type": "text",
+        "text": " · "
+      },
+      {
+        "type": "code",
+        "text": "offline"
+      },
+      {
+        "type": "text",
+        "text": " · "
+      },
+      {
+        "type": "code",
+        "text": "realtime"
+      }
+    ]
+  },
+  {
+    "type": "heading",
+    "level": 3,
+    "children": [
+      {
+        "type": "link",
+        "href": "https://example.com/loomdeck/blob",
+        "children": [
+          {
+            "type": "text",
+            "text": "@loomdeck/blob"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "strong",
+        "children": [
+          {
+            "type": "text",
+            "text": "File and attachment"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": " storage: uploads, content-addressed keys, and signed URLs for download. The backend is pluggable, so local disk in development and object storage in production share one "
+      },
+      {
+        "type": "code",
+        "text": "BlobStore"
+      },
+      {
+        "type": "text",
+        "text": " interface."
+      },
+      {
+        "type": "br",
+        "hard": false
+      },
+      {
+        "type": "code",
+        "text": "data"
+      },
+      {
+        "type": "text",
+        "text": " · "
+      },
+      {
+        "type": "code",
+        "text": "storage"
+      },
+      {
+        "type": "text",
+        "text": " · "
+      },
+      {
+        "type": "code",
+        "text": "files"
+      }
+    ]
+  },
+  {
+    "type": "heading",
+    "level": 3,
+    "children": [
+      {
+        "type": "link",
+        "href": "https://example.com/loomdeck/migrations",
+        "children": [
+          {
+            "type": "text",
+            "text": "@loomdeck/migrations"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "Ordered, reversible "
+      },
+      {
+        "type": "strong",
+        "children": [
+          {
+            "type": "text",
+            "text": "schema migrations"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": " with an "
+      },
+      {
+        "type": "code",
+        "text": "up"
+      },
+      {
+        "type": "text",
+        "text": " and "
+      },
+      {
+        "type": "code",
+        "text": "down"
+      },
+      {
+        "type": "text",
+        "text": " per step. Tracks applied versions in a metadata table and refuses to run out of order; the same runner powers the CLI's "
+      },
+      {
+        "type": "code",
+        "text": "migrate"
+      },
+      {
+        "type": "text",
+        "text": " command."
+      },
+      {
+        "type": "br",
+        "hard": false
+      },
+      {
+        "type": "code",
+        "text": "data"
+      },
+      {
+        "type": "text",
+        "text": " · "
+      },
+      {
+        "type": "code",
+        "text": "database"
+      },
+      {
+        "type": "text",
+        "text": " · "
+      },
+      {
+        "type": "code",
+        "text": "migrations"
+      },
+      {
+        "type": "text",
+        "text": " · "
+      },
+      {
+        "type": "code",
+        "text": "tooling"
+      }
+    ]
+  },
+  {
+    "type": "hr"
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "children": [
+      {
+        "type": "text",
+        "text": "Tooling and CLI"
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "Developer-facing packages: the command line, checks, and build helpers."
+      }
+    ]
+  },
+  {
+    "type": "heading",
+    "level": 3,
+    "children": [
+      {
+        "type": "link",
+        "href": "https://example.com/loomdeck/cli",
+        "children": [
+          {
+            "type": "text",
+            "text": "@loomdeck/cli"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "The "
+      },
+      {
+        "type": "strong",
+        "children": [
+          {
+            "type": "text",
+            "text": "command-line interface"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": " for day-to-day work — scaffold a package, run migrations, and start the local stack. Subcommands are discovered from a registry, so adding one is "
+      },
+      {
+        "type": "em",
+        "children": [
+          {
+            "type": "text",
+            "text": "a single file"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": ", and "
+      },
+      {
+        "type": "code",
+        "text": "loom --help"
+      },
+      {
+        "type": "text",
+        "text": " lists them all."
+      },
+      {
+        "type": "br",
+        "hard": false
+      },
+      {
+        "type": "code",
+        "text": "tooling"
+      },
+      {
+        "type": "text",
+        "text": " · "
+      },
+      {
+        "type": "code",
+        "text": "cli"
+      },
+      {
+        "type": "text",
+        "text": " · "
+      },
+      {
+        "type": "code",
+        "text": "devtools"
+      }
+    ]
+  },
+  {
+    "type": "heading",
+    "level": 3,
+    "children": [
+      {
+        "type": "link",
+        "href": "https://example.com/loomdeck/lint",
+        "children": [
+          {
+            "type": "text",
+            "text": "@loomdeck/lint"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "The shared "
+      },
+      {
+        "type": "strong",
+        "children": [
+          {
+            "type": "text",
+            "text": "linting rules"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": " and formatting config applied across every package. Bundles the rule set, an ignore list, and a "
+      },
+      {
+        "type": "code",
+        "text": "loom lint --fix"
+      },
+      {
+        "type": "text",
+        "text": " entry point so the whole repo stays "
+      },
+      {
+        "type": "em",
+        "children": [
+          {
+            "type": "text",
+            "text": "consistent"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": "."
+      },
+      {
+        "type": "br",
+        "hard": false
+      },
+      {
+        "type": "code",
+        "text": "tooling"
+      },
+      {
+        "type": "text",
+        "text": " · "
+      },
+      {
+        "type": "code",
+        "text": "lint"
+      },
+      {
+        "type": "text",
+        "text": " · "
+      },
+      {
+        "type": "code",
+        "text": "quality"
+      }
+    ]
+  },
+  {
+    "type": "heading",
+    "level": 3,
+    "children": [
+      {
+        "type": "link",
+        "href": "https://example.com/loomdeck/testkit",
+        "children": [
+          {
+            "type": "text",
+            "text": "@loomdeck/testkit"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "strong",
+        "children": [
+          {
+            "type": "text",
+            "text": "Testing utilities"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": " — fixtures, a request helper, and matchers for the common shapes. Spins up an isolated database per suite and tears it down after, keeping tests "
+      },
+      {
+        "type": "strong",
+        "children": [
+          {
+            "type": "text",
+            "text": "independent"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": " and repeatable."
+      },
+      {
+        "type": "br",
+        "hard": false
+      },
+      {
+        "type": "code",
+        "text": "tooling"
+      },
+      {
+        "type": "text",
+        "text": " · "
+      },
+      {
+        "type": "code",
+        "text": "testing"
+      },
+      {
+        "type": "text",
+        "text": " · "
+      },
+      {
+        "type": "code",
+        "text": "fixtures"
+      }
+    ]
+  },
+  {
+    "type": "heading",
+    "level": 3,
+    "children": [
+      {
+        "type": "link",
+        "href": "https://example.com/loomdeck/build",
+        "children": [
+          {
+            "type": "text",
+            "text": "@loomdeck/build"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "strong",
+        "children": [
+          {
+            "type": "text",
+            "text": "Build orchestration"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": " across the monorepo: it resolves the dependency graph, builds packages in order, and caches unchanged outputs. Wraps the underlying bundler behind a single "
+      },
+      {
+        "type": "code",
+        "text": "loom build"
+      },
+      {
+        "type": "text",
+        "text": " command."
+      },
+      {
+        "type": "br",
+        "hard": false
+      },
+      {
+        "type": "code",
+        "text": "tooling"
+      },
+      {
+        "type": "text",
+        "text": " · "
+      },
+      {
+        "type": "code",
+        "text": "build"
+      },
+      {
+        "type": "text",
+        "text": " · "
+      },
+      {
+        "type": "code",
+        "text": "bundler"
+      }
+    ]
+  },
+  {
+    "type": "heading",
+    "level": 3,
+    "children": [
+      {
+        "type": "link",
+        "href": "https://example.com/loomdeck/docs",
+        "children": [
+          {
+            "type": "text",
+            "text": "@loomdeck/docs"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "The "
+      },
+      {
+        "type": "strong",
+        "children": [
+          {
+            "type": "text",
+            "text": "documentation generator"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": " that turns source comments and package "
+      },
+      {
+        "type": "code",
+        "text": "README"
+      },
+      {
+        "type": "text",
+        "text": " files into the browsable "
+      },
+      {
+        "type": "link",
+        "href": "https://example.com/loomdeck/docs",
+        "children": [
+          {
+            "type": "text",
+            "text": "docs site"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": ". Produces static HTML and a search manifest the site loads on demand."
+      },
+      {
+        "type": "br",
+        "hard": false
+      },
+      {
+        "type": "code",
+        "text": "tooling"
+      },
+      {
+        "type": "text",
+        "text": " · "
+      },
+      {
+        "type": "code",
+        "text": "docs"
+      },
+      {
+        "type": "text",
+        "text": " · "
+      },
+      {
+        "type": "code",
+        "text": "generator"
+      }
+    ]
+  },
+  {
+    "type": "heading",
+    "level": 3,
+    "children": [
+      {
+        "type": "link",
+        "href": "https://example.com/loomdeck/mock",
+        "children": [
+          {
+            "type": "text",
+            "text": "@loomdeck/mock"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "A "
+      },
+      {
+        "type": "strong",
+        "children": [
+          {
+            "type": "text",
+            "text": "mock data generator"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": " for local development and tests: deterministic "
+      },
+      {
+        "type": "em",
+        "children": [
+          {
+            "type": "text",
+            "text": "seeded"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": " fixtures for users, pages, and comments. Handy for populating an empty database with "
+      },
+      {
+        "type": "code",
+        "text": "loom seed"
+      },
+      {
+        "type": "text",
+        "text": " before a demo."
+      },
+      {
+        "type": "br",
+        "hard": false
+      },
+      {
+        "type": "code",
+        "text": "tooling"
+      },
+      {
+        "type": "text",
+        "text": " · "
+      },
+      {
+        "type": "code",
+        "text": "mock"
+      },
+      {
+        "type": "text",
+        "text": " · "
+      },
+      {
+        "type": "code",
+        "text": "fixtures"
+      },
+      {
+        "type": "text",
+        "text": " · "
+      },
+      {
+        "type": "code",
+        "text": "devtools"
+      }
+    ]
+  },
+  {
+    "type": "hr"
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "children": [
+      {
+        "type": "text",
+        "text": "Conventions"
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "A short list of habits that keep the monorepo predictable:"
+      }
+    ]
+  },
+  {
+    "type": "list",
+    "ordered": false,
+    "start": 1,
+    "loose": false,
+    "items": [
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "Keep each package "
+              },
+              {
+                "type": "strong",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "focused"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " — one clear responsibility, a small public surface."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "Depend "
+              },
+              {
+                "type": "em",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "downward"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " only: interface packages may use foundation ones, never the reverse."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "Export types alongside values so consumers get a single, coherent import."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "Write the package "
+              },
+              {
+                "type": "code",
+                "text": "README"
+              },
+              {
+                "type": "text",
+                "text": " first; the "
+              },
+              {
+                "type": "link",
+                "href": "https://example.com/loomdeck/docs",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "docs site"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " is generated from it."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "Prefer explicit code over clever abstractions, and leave a note when a shortcut is intentional."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "For anything not covered here, the "
+      },
+      {
+        "type": "link",
+        "href": "https://example.com/loomdeck/contributing",
+        "children": [
+          {
+            "type": "text",
+            "text": "contributor guide"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": " is the source of truth."
+      }
+    ]
+  }
+]

@@ -1,0 +1,119 @@
+[1;38;5;117mMarklens[0m
+[38;5;60m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m
+
+[1mMarklens[0m renders a markdown file [3mas a document[0m in your terminal — the way a
+browser would, mapped to what a terminal can actually do — rather than printing
+colorized source. Headings become weighted, spaced titles; tables become
+box-drawn grids; images become pixels; diagrams get drawn. It prints to stdout
+by default, with a pager and a live-reload mode on top.
+
+[38;5;242m│ [0mMarklens is for [3mreading[0m, not editing. Point it at a [38;5;210;48;5;236mREADME.md[0m, a changelog, or
+[38;5;242m│ [0many document you would open in a browser, and read it where you already are —
+[38;5;242m│ [0mover SSH or in tmux.
+
+[1;38;5;153mWhat it does[0m
+[38;5;240m────────────────────────────────────────────────────────────────────────────────[0m
+
+[38;5;75m• [0mRenders headings, lists, blockquotes, code blocks, and rules with real
+  terminal styling — no stray [38;5;210;48;5;236m#[0m or [38;5;210;48;5;236m**[0m in the output.
+[38;5;75m• [0mDraws GFM tables as aligned, content-measured grids.
+[38;5;75m• [0mDisplays inline images via terminal graphics protocols, with an ASCII-cell
+  fallback when the terminal cannot show pixels.
+[38;5;75m• [0mDraws simple diagrams from fenced blocks instead of showing their source.
+[38;5;75m• [0mFollows ]8;;https://example.com/docs/hyperlinks\[4;38;5;75mOSC 8 hyperlinks[0m]8;;\ so link text is clickable and the URL stays hidden,
+  as in a browser.
+
+[1;38;5;153mInstall[0m
+[38;5;240m────────────────────────────────────────────────────────────────────────────────[0m
+
+Marklens ships as a single self-contained binary with no runtime dependencies.
+
+[38;5;252;48;5;235m brew install marklens                                  # Homebrew              [0m
+[38;5;252;48;5;235m curl -fsSL https://example.com/marklens/install.sh | sh  # or a release binary [0m
+[38;5;252;48;5;235m marklens --version                                     # verify                [0m
+
+[1;38;5;153mUsage[0m
+[38;5;240m────────────────────────────────────────────────────────────────────────────────[0m
+
+The common case is a single argument:
+
+[38;5;252;48;5;235m marklens README.md                                                             [0m
+
+You can also pipe markdown in, open the pager, or watch a file:
+
+[38;5;75m• [0m[38;5;210;48;5;236mcat notes.md | marklens[0m — read from standard input.
+[38;5;75m• [0m[38;5;210;48;5;236mmarklens --tui CHANGELOG.md[0m — scrollable pager with search and [38;5;210;48;5;236mq[0m to quit.
+[38;5;75m• [0m[38;5;210;48;5;236mmarklens --watch draft.md[0m — re-render on every save while you edit elsewhere.
+[38;5;75m• [0mMost editors can shell out too: in Vim, [38;5;210;48;5;236m:!marklens %[0m renders the buffer.
+
+[1;38;5;153mRendering[0m
+[38;5;240m────────────────────────────────────────────────────────────────────────────────[0m
+
+[38;5;240m┌────────────┬────────────────┬─────────────────────────────────┐[0m
+[38;5;240m│ [0m[1mElement[0m   [38;5;240m │ [0m[1mSource form[0m   [38;5;240m │ [0m                    [1mRendered as[0m[38;5;240m │[0m
+[38;5;240m├────────────┼────────────────┼─────────────────────────────────┤[0m
+[38;5;240m│ [0mHeading   [38;5;240m │ [0m[38;5;210;48;5;236m# Title[0m       [38;5;240m │ [0mbold, spaced, underlined — no [38;5;210;48;5;236m#[0m[38;5;240m │[0m
+[38;5;240m│ [0mEmphasis  [38;5;240m │ [0m[38;5;210;48;5;236m**bold** *em*[0m [38;5;240m │ [0m      real ANSI bold and italic[38;5;240m │[0m
+[38;5;240m│ [0mLink      [38;5;240m │ [0m[38;5;210;48;5;236m[text](url)[0m   [38;5;240m │ [0m clickable hyperlink, text only[38;5;240m │[0m
+[38;5;240m│ [0mTable     [38;5;240m │ [0mpipe-delimited[38;5;240m │ [0mbox-drawn grid, columns aligned[38;5;240m │[0m
+[38;5;240m│ [0mBlockquote[38;5;240m │ [0m[38;5;210;48;5;236m> quote[0m       [38;5;240m │ [0m    gutter bar with dimmed text[38;5;240m │[0m
+[38;5;240m│ [0mImage     [38;5;240m │ [0m[38;5;210;48;5;236m![alt](file)[0m  [38;5;240m │ [0m  inline pixels, or ASCII cells[38;5;240m │[0m
+[38;5;240m│ [0mCode block[38;5;240m │ [0mfenced [38;5;210;48;5;236m [0m      [38;5;240m │ [0m tinted block, content verbatim[38;5;240m │[0m
+[38;5;240m└────────────┴────────────────┴─────────────────────────────────┘[0m
+
+[1mImages[0m
+
+When the terminal advertises a graphics protocol, Marklens sends the image
+inline; otherwise it falls back to shaded cells. Force a mode with
+[38;5;210;48;5;236m--images=pixels[0m, [38;5;210;48;5;236m--images=ascii[0m, or [38;5;210;48;5;236moff[0m.
+
+[1mDiagrams[0m
+
+Fenced diagram blocks are laid out and drawn with box-drawing characters rather
+than printed as code. Anything Marklens cannot parse degrades to a styled code
+block, never an error.
+
+[1;38;5;153mConfiguration[0m
+[38;5;240m────────────────────────────────────────────────────────────────────────────────[0m
+
+Marklens reads an optional config file and also accepts flags. Precedence is:
+
+[38;5;75m1. [0mCommand-line flags (highest).
+[38;5;75m2. [0mEnvironment variables such as [38;5;210;48;5;236mNO_COLOR[0m and [38;5;210;48;5;236mCOLUMNS[0m.
+[38;5;75m3. [0mThe config file at [38;5;210;48;5;236m~/.config/marklens/config.toml[0m.
+[38;5;75m4. [0mBuilt-in defaults (lowest).
+
+Useful flags include [38;5;210;48;5;236m--width <n>[0m, [38;5;210;48;5;236m--no-color[0m, and [38;5;210;48;5;236m--theme <name>[0m — see the
+]8;;https://example.com/marklens/config\[4;38;5;75mconfiguration reference[0m]8;;\.
+
+[1;38;5;153mDesign notes[0m
+[38;5;240m────────────────────────────────────────────────────────────────────────────────[0m
+
+Marklens is a small pipeline: [1mparse → layout → render[0m.
+
+[38;5;75m• [0m[1mParse.[0m A hand-written parser turns the source into an abstract syntax tree
+  covering a pragmatic CommonMark subset plus GFM tables, task lists, and
+  strikethrough.
+[38;5;75m• [0m[1mLayout.[0m The tree plus a target width produce styled line spans: wrapping,
+  hanging indents, column measurement, and the blank-line spacing that stands in
+  for margins.
+[38;5;75m• [0m[1mRender.[0m A backend turns spans into escape sequences — ANSI color, image
+  protocols chosen by terminal capability, and box-drawn diagrams. Keeping this
+  stage separate lets one document target different terminals without
+  re-parsing.
+
+[1mNot yet supported[0m
+
+The following are on the roadmap but not in this release:
+
+[38;5;75m• [0mSyntax highlighting inside code fences
+[38;5;75m• [0mSixel image output
+[38;5;75m• [0mReference-style and footnote links
+[38;5;75m• [0mAdditional diagram types
+[38;5;75m• [0mNative Windows console support
+
+[1;38;5;153mContributing[0m
+[38;5;240m────────────────────────────────────────────────────────────────────────────────[0m
+
+Issues and pull requests are welcome — read the ]8;;https://example.com/marklens/contributing\[4;38;5;75mcontributor guide[0m]8;;\ and run the
+test suite before opening a change. Marklens is released under the [1mMIT license[0m.

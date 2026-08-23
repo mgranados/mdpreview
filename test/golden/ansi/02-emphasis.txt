@@ -1,0 +1,13 @@
+Plain text with [1mstrong[0m, [3memphasis[0m, [1;3mboth at once[0m, and [2;9mstrikethrough[0m.
+
+Underscore variants: [1mstrong[0m and [3memphasis[0m and snake_case_untouched.
+
+Nested: [1mstrong with [0m[1;3mem[0m[1m inside[0m and [3mem with [0m[1;3mstrong[0m[3m inside[0m.
+
+Edge cases: a * lone asterisk, 2 * 3 = 6, and a ** dangling double.
+
+Inline [38;5;210;48;5;236mcode with **not bold** inside[0m and [38;5;210;48;5;236ma | pipe[0m too.
+
+Escapes: *not em*, `not code`, # not heading.
+
+Multi[38;5;210;48;5;236m`backtick`[0mspan.

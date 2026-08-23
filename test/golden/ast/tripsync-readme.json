@@ -1,0 +1,537 @@
+[
+  {
+    "type": "heading",
+    "level": 1,
+    "children": [
+      {
+        "type": "text",
+        "text": "tripsync"
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "strong",
+        "children": [
+          {
+            "type": "text",
+            "text": "Board a live Calderport train and ride it through a 3D Calderport."
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": " Pick a train on the map and the camera follows it along its route through a 3D city."
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "Status: "
+      },
+      {
+        "type": "strong",
+        "children": [
+          {
+            "type": "text",
+            "text": "running locally."
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": " Real Harborline geometry, a full-Calderport 3D city (OpenCityMap buildings + the Calder + a streets underlay + projected blob shadows, cool-blue palette), a cinematic 4-beat board-and-follow camera, and a small fleet of two-way trains you can click to board. Live arrival data and a hosted deploy come next."
+      }
+    ]
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "children": [
+      {
+        "type": "text",
+        "text": "The idea in one line"
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "Calderport Transit exposes no live train GPS, so we "
+      },
+      {
+        "type": "strong",
+        "children": [
+          {
+            "type": "text",
+            "text": "reconstruct"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": " positions from two free "
+      },
+      {
+        "type": "link",
+        "href": "https://transit.example.com/open-data/unified-api",
+        "children": [
+          {
+            "type": "text",
+            "text": "Open Transit API"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": " feeds — the line's route geometry ("
+      },
+      {
+        "type": "code",
+        "text": "/Line/{id}/Route/Sequence/{dir}"
+      },
+      {
+        "type": "text",
+        "text": " → "
+      },
+      {
+        "type": "code",
+        "text": "lineStrings"
+      },
+      {
+        "type": "text",
+        "text": ") and live arrival predictions ("
+      },
+      {
+        "type": "code",
+        "text": "/Line/{id}/Arrivals"
+      },
+      {
+        "type": "text",
+        "text": " → "
+      },
+      {
+        "type": "code",
+        "text": "vehicleId"
+      },
+      {
+        "type": "text",
+        "text": " + "
+      },
+      {
+        "type": "code",
+        "text": "timeToStation"
+      },
+      {
+        "type": "text",
+        "text": ") — and slide each train along its route, interpolated smoothly. Proven by Dana Whitfield's "
+      },
+      {
+        "type": "link",
+        "href": "https://git.example.com/dwhitfield/city-live-map",
+        "children": [
+          {
+            "type": "text",
+            "text": "live transit map"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": "."
+      }
+    ]
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "children": [
+      {
+        "type": "text",
+        "text": "Architecture"
+      }
+    ]
+  },
+  {
+    "type": "list",
+    "ordered": false,
+    "start": 1,
+    "loose": false,
+    "items": [
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "strong",
+                "children": [
+                  {
+                    "type": "code",
+                    "text": "packages/worker"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " — Larkspur Worker fronting Calderport Transit (one key, never the browser); caches route geometry; reconstructs train states. Later: a StateCell holds live state + fans it out over WebSocket."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "strong",
+                "children": [
+                  {
+                    "type": "code",
+                    "text": "packages/web"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " — Emberpack + Atlas3D. 3D city + glowing lines + moving trains + a board/follow camera."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "children": [
+      {
+        "type": "text",
+        "text": "Run"
+      }
+    ]
+  },
+  {
+    "type": "code",
+    "lang": "sh",
+    "text": "npm install\nnpm run dev      # worker on :8787, web on :5173 (proxied)"
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "Open "
+      },
+      {
+        "type": "link",
+        "href": "http://localhost:5173",
+        "children": [
+          {
+            "type": "text",
+            "text": "http://localhost:5173"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": ". A Calderport Transit key isn't required to start (anonymous works at a low rate limit); for higher limits get a free key at "
+      },
+      {
+        "type": "link",
+        "href": "https://developer.calderport-transit.example.com",
+        "children": [
+          {
+            "type": "text",
+            "text": "https://developer.calderport-transit.example.com"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": " and "
+      },
+      {
+        "type": "code",
+        "text": "cd packages/worker && skyctl secret put TRANSIT_API_KEY"
+      },
+      {
+        "type": "text",
+        "text": "."
+      }
+    ]
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "children": [
+      {
+        "type": "text",
+        "text": "Roadmap"
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "Done: project scaffold ✅ · real Harborline geometry ✅ · "
+      },
+      {
+        "type": "strong",
+        "children": [
+          {
+            "type": "text",
+            "text": "the movie"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": " —"
+      },
+      {
+        "type": "br",
+        "hard": false
+      },
+      {
+        "type": "text",
+        "text": "cinematic board & follow + mouse-look + click-to-board fleet ✅ "
+      },
+      {
+        "type": "em",
+        "children": [
+          {
+            "type": "text",
+            "text": "(local)"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": "."
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "Next: live reconstruction from real arrivals · shared state + WebSocket fan-out ·"
+      },
+      {
+        "type": "br",
+        "hard": false
+      },
+      {
+        "type": "text",
+        "text": "the whole network · a hosted deploy."
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "The cinematic ride was built first on a deterministic demo fleet; the same"
+      },
+      {
+        "type": "br",
+        "hard": false
+      },
+      {
+        "type": "text",
+        "text": "multi-train structure is what live data will feed."
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "strong",
+        "children": [
+          {
+            "type": "text",
+            "text": "It must feel like a film:"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": " establishing drift over the city → pick a moving train → slow pull-back → eased descent into a cinematic chase, with mouse look-around. A product-keynote flythrough × game chase-cam × drone shot."
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "Reuses patterns from "
+      },
+      {
+        "type": "strong",
+        "children": [
+          {
+            "type": "text",
+            "text": "cascade"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": " (Atlas3D 3D city), "
+      },
+      {
+        "type": "strong",
+        "children": [
+          {
+            "type": "text",
+            "text": "railtime"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": " (Calderport Transit), "
+      },
+      {
+        "type": "strong",
+        "children": [
+          {
+            "type": "text",
+            "text": "beacon/roomchat"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": " (StateCell)."
+      }
+    ]
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "children": [
+      {
+        "type": "text",
+        "text": "Data / credits"
+      }
+    ]
+  },
+  {
+    "type": "list",
+    "ordered": false,
+    "start": 1,
+    "loose": false,
+    "items": [
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "Train routes & arrivals: "
+              },
+              {
+                "type": "link",
+                "href": "https://transit.example.com/open-data/unified-api",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "Calderport Open Transit API"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": "."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "Building footprints © "
+              },
+              {
+                "type": "strong",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "OpenCityMap"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " contributors, "
+              },
+              {
+                "type": "strong",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "OCDL 1.0"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " — baked at build time via "
+              },
+              {
+                "type": "code",
+                "text": "npm run build:buildings"
+              },
+              {
+                "type": "text",
+                "text": " (AtlasQuery; the corridor is fixed, so it's never on the request path)."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "Calderport boundary/districts ported from cascade."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

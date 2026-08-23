@@ -1,0 +1,19 @@
+A paragraph before a rule.
+
+[38;5;240m────────────────────────────────────────────────────────────────────────────────[0m
+
+Between rules.
+
+[38;5;240m────────────────────────────────────────────────────────────────────────────────[0m
+
+After the star rule. Now a hard break:
+this line follows a two-space break.
+
+A backslash break:
+this line follows it.
+
+A soft wrap that reflows into one paragraph.
+
+[38;5;240m────────────────────────────────────────────────────────────────────────────────[0m
+
+Final paragraph after a spaced rule.

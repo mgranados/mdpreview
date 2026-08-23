@@ -1,0 +1,42 @@
+[1;38;5;117mmdview showcase[0m
+[38;5;60m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m
+
+A compact document exercising [1meverything at once[0m — the file to eyeball after
+render changes. It has [3memphasis[0m, [2;9mstrikethrough[0m, [38;5;210;48;5;236minline code[0m, and a ]8;;https://github.com/mgranados/mdview\[4;38;5;75mlink to the[0m]8;;\
+]8;;https://github.com/mgranados/mdview\[4;38;5;75mrepo[0m]8;;\.
+
+[1;38;5;153mLists and tasks[0m
+[38;5;240m────────────────────────────────────────────────────────────────────────────────[0m
+
+[38;5;75m• [0mbullets with [1mbold[0m and [38;5;210;48;5;236mcode[0m
+  [38;5;75m◦ [0mnested bullet
+[38;5;77m☑ [0ma finished task
+[38;5;77m☐ [0man open one
+
+[38;5;75m1. [0mordered
+[38;5;75m2. [0mitems
+
+[1;38;5;153mA quote[0m
+[38;5;240m────────────────────────────────────────────────────────────────────────────────[0m
+
+[38;5;242m│ [0mThe terminal can render documents, not just decorate source. — this file, just
+[38;5;242m│ [0mnow
+
+[1;38;5;153mCode[0m
+[38;5;240m────────────────────────────────────────────────────────────────────────────────[0m
+
+[38;5;252;48;5;235m const answer: number = 42; // verbatim, syntax kept                            [0m
+
+[1;38;5;153mA table[0m
+[38;5;240m────────────────────────────────────────────────────────────────────────────────[0m
+
+[38;5;240m┌────────┬─────────┬──────────┐[0m
+[38;5;240m│ [0m[1mTool[0m  [38;5;240m │ [0m[1mImages[0m [38;5;240m │ [0m[1mDiagrams[0m[38;5;240m │[0m
+[38;5;240m├────────┼─────────┼──────────┤[0m
+[38;5;240m│ [0mglow  [38;5;240m │ [0m  no   [38;5;240m │ [0m      no[38;5;240m │[0m
+[38;5;240m│ [0mmdcat [38;5;240m │ [0m  yes  [38;5;240m │ [0m      no[38;5;240m │[0m
+[38;5;240m│ [0m[1mmdview[0m[38;5;240m │ [0mplanned[38;5;240m │ [0m planned[38;5;240m │[0m
+[38;5;240m└────────┴─────────┴──────────┘[0m
+
+Final paragraph with a bare url ]8;;https://example.com\[4;38;5;75mhttps://example.com[0m]8;;\ and a hard break here
+to end on.

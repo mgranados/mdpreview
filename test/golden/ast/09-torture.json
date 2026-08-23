@@ -1,0 +1,322 @@
+[
+  {
+    "type": "heading",
+    "level": 1,
+    "children": [
+      {
+        "type": "text",
+        "text": "Mixed torture file"
+      }
+    ]
+  },
+  {
+    "type": "blockquote",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "children": [
+          {
+            "type": "text",
+            "text": "A quote containing a list:"
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "ordered": true,
+        "start": 1,
+        "loose": false,
+        "items": [
+          {
+            "checked": null,
+            "blocks": [
+              {
+                "type": "paragraph",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "first"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "checked": null,
+            "blocks": [
+              {
+                "type": "paragraph",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "second with "
+                  },
+                  {
+                    "type": "strong",
+                    "children": [
+                      {
+                        "type": "text",
+                        "text": "bold"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "children": [
+          {
+            "type": "text",
+            "text": "and a fence:"
+          }
+        ]
+      },
+      {
+        "type": "code",
+        "lang": "",
+        "text": "quoted code"
+      }
+    ]
+  },
+  {
+    "type": "list",
+    "ordered": false,
+    "start": 1,
+    "loose": false,
+    "items": [
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "A list item containing a quote:"
+              }
+            ]
+          },
+          {
+            "type": "blockquote",
+            "blocks": [
+              {
+                "type": "paragraph",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "inner quote line"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "And one containing a fence:"
+              }
+            ]
+          },
+          {
+            "type": "code",
+            "lang": "js",
+            "text": "const inList = true;"
+          }
+        ]
+      },
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "And one containing a table:"
+              }
+            ]
+          },
+          {
+            "type": "table",
+            "align": [
+              null,
+              null
+            ],
+            "header": [
+              [
+                {
+                  "type": "text",
+                  "text": "a"
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": "b"
+                }
+              ]
+            ],
+            "rows": [
+              [
+                [
+                  {
+                    "type": "text",
+                    "text": "1"
+                  }
+                ],
+                [
+                  {
+                    "type": "text",
+                    "text": "2"
+                  }
+                ]
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "children": [
+      {
+        "type": "text",
+        "text": "Unclosed things must not crash"
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "An *unclosed emphasis, a **dangling strong, a `dangling backtick, and a [dangling bracket."
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "An unclosed fence at the end of a section:"
+      }
+    ]
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "children": [
+      {
+        "type": "text",
+        "text": "After the chaos"
+      }
+    ]
+  },
+  {
+    "type": "table",
+    "align": [
+      null,
+      null
+    ],
+    "header": [
+      [
+        {
+          "type": "text",
+          "text": "header only table"
+        }
+      ],
+      [
+        {
+          "type": "text",
+          "text": "second"
+        }
+      ]
+    ],
+    "rows": []
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "Empty list items:"
+      }
+    ]
+  },
+  {
+    "type": "list",
+    "ordered": false,
+    "start": 1,
+    "loose": false,
+    "items": [
+      {
+        "checked": null,
+        "blocks": []
+      },
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "content"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checked": null,
+        "blocks": []
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "####### Seven hashes is not a heading."
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "em",
+        "children": [
+          {
+            "type": "strong",
+            "children": [
+              {
+                "type": "text",
+                "text": "bold em at line start"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": " and text after."
+      }
+    ]
+  }
+]

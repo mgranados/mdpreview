@@ -1,0 +1,400 @@
+[
+  {
+    "type": "heading",
+    "level": 1,
+    "children": [
+      {
+        "type": "text",
+        "text": "mdview showcase"
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "A compact document exercising "
+      },
+      {
+        "type": "strong",
+        "children": [
+          {
+            "type": "text",
+            "text": "everything at once"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": " — the file to eyeball after render changes. It has "
+      },
+      {
+        "type": "em",
+        "children": [
+          {
+            "type": "text",
+            "text": "emphasis"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": ", "
+      },
+      {
+        "type": "strike",
+        "children": [
+          {
+            "type": "text",
+            "text": "strikethrough"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": ", "
+      },
+      {
+        "type": "code",
+        "text": "inline code"
+      },
+      {
+        "type": "text",
+        "text": ", and a "
+      },
+      {
+        "type": "link",
+        "href": "https://github.com/mgranados/mdview",
+        "children": [
+          {
+            "type": "text",
+            "text": "link to the repo"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": "."
+      }
+    ]
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "children": [
+      {
+        "type": "text",
+        "text": "Lists and tasks"
+      }
+    ]
+  },
+  {
+    "type": "list",
+    "ordered": false,
+    "start": 1,
+    "loose": false,
+    "items": [
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "bullets with "
+              },
+              {
+                "type": "strong",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "bold"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "code",
+                "text": "code"
+              }
+            ]
+          },
+          {
+            "type": "list",
+            "ordered": false,
+            "start": 1,
+            "loose": false,
+            "items": [
+              {
+                "checked": null,
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "children": [
+                      {
+                        "type": "text",
+                        "text": "nested bullet"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checked": true,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "a finished task"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checked": false,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "an open one"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "list",
+    "ordered": true,
+    "start": 1,
+    "loose": false,
+    "items": [
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "ordered"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "items"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "children": [
+      {
+        "type": "text",
+        "text": "A quote"
+      }
+    ]
+  },
+  {
+    "type": "blockquote",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "children": [
+          {
+            "type": "text",
+            "text": "The terminal can render documents, not just decorate source."
+          },
+          {
+            "type": "br",
+            "hard": false
+          },
+          {
+            "type": "text",
+            "text": "— this file, just now"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "children": [
+      {
+        "type": "text",
+        "text": "Code"
+      }
+    ]
+  },
+  {
+    "type": "code",
+    "lang": "ts",
+    "text": "const answer: number = 42; // verbatim, syntax kept"
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "children": [
+      {
+        "type": "text",
+        "text": "A table"
+      }
+    ]
+  },
+  {
+    "type": "table",
+    "align": [
+      null,
+      "center",
+      "right"
+    ],
+    "header": [
+      [
+        {
+          "type": "text",
+          "text": "Tool"
+        }
+      ],
+      [
+        {
+          "type": "text",
+          "text": "Images"
+        }
+      ],
+      [
+        {
+          "type": "text",
+          "text": "Diagrams"
+        }
+      ]
+    ],
+    "rows": [
+      [
+        [
+          {
+            "type": "text",
+            "text": "glow"
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "no"
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "no"
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "type": "text",
+            "text": "mdcat"
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "yes"
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "no"
+          }
+        ]
+      ],
+      [
+        [
+          {
+            "type": "strong",
+            "children": [
+              {
+                "type": "text",
+                "text": "mdview"
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "planned"
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "planned"
+          }
+        ]
+      ]
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "Final paragraph with a bare url "
+      },
+      {
+        "type": "link",
+        "href": "https://example.com",
+        "children": [
+          {
+            "type": "text",
+            "text": "https://example.com"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": " and a hard break here"
+      },
+      {
+        "type": "br",
+        "hard": true
+      },
+      {
+        "type": "text",
+        "text": "to end on."
+      }
+    ]
+  }
+]

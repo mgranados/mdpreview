@@ -1,0 +1,224 @@
+[
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "Plain text with "
+      },
+      {
+        "type": "strong",
+        "children": [
+          {
+            "type": "text",
+            "text": "strong"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": ", "
+      },
+      {
+        "type": "em",
+        "children": [
+          {
+            "type": "text",
+            "text": "emphasis"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": ", "
+      },
+      {
+        "type": "em",
+        "children": [
+          {
+            "type": "strong",
+            "children": [
+              {
+                "type": "text",
+                "text": "both at once"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": ", and "
+      },
+      {
+        "type": "strike",
+        "children": [
+          {
+            "type": "text",
+            "text": "strikethrough"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": "."
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "Underscore variants: "
+      },
+      {
+        "type": "strong",
+        "children": [
+          {
+            "type": "text",
+            "text": "strong"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": " and "
+      },
+      {
+        "type": "em",
+        "children": [
+          {
+            "type": "text",
+            "text": "emphasis"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": " and snake_case_untouched."
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "Nested: "
+      },
+      {
+        "type": "strong",
+        "children": [
+          {
+            "type": "text",
+            "text": "strong with "
+          },
+          {
+            "type": "em",
+            "children": [
+              {
+                "type": "text",
+                "text": "em"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": " inside"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": " and "
+      },
+      {
+        "type": "em",
+        "children": [
+          {
+            "type": "text",
+            "text": "em with "
+          },
+          {
+            "type": "strong",
+            "children": [
+              {
+                "type": "text",
+                "text": "strong"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": " inside"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": "."
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "Edge cases: a * lone asterisk, 2 * 3 = 6, and a ** dangling double."
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "Inline "
+      },
+      {
+        "type": "code",
+        "text": "code with **not bold** inside"
+      },
+      {
+        "type": "text",
+        "text": " and "
+      },
+      {
+        "type": "code",
+        "text": "a | pipe"
+      },
+      {
+        "type": "text",
+        "text": " too."
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "Escapes: *not em*, `not code`, # not heading."
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "Multi"
+      },
+      {
+        "type": "code",
+        "text": "`backtick`"
+      },
+      {
+        "type": "text",
+        "text": "span."
+      }
+    ]
+  }
+]

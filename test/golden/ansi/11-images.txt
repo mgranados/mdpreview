@@ -1,0 +1,17 @@
+[1;38;5;117mImages[0m
+[38;5;60m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━[0m
+
+A block-level local image (renders as pixels in kitty/Ghostty/iTerm2/WezTerm):
+
+[2;3m[image: test gradient][0m
+
+A missing file degrades to a label:
+
+[2;3m[image: missing image][0m
+
+An inline image mixed with text — [2;3m[image: icon][0m — stays a placeholder, since a
+cell-height pixel image would be unreadable.
+
+A remote image (fetched with a 3s timeout when a pixel protocol is active):
+
+[2;3m[image: remote badge][0m

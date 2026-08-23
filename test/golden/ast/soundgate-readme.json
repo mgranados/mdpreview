@@ -1,0 +1,840 @@
+[
+  {
+    "type": "heading",
+    "level": 1,
+    "children": [
+      {
+        "type": "text",
+        "text": "Soundgate"
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "Make any mic sound right on video calls — with numbers instead of vibes."
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "Two tools in one repo:"
+      }
+    ]
+  },
+  {
+    "type": "list",
+    "ordered": false,
+    "start": 1,
+    "loose": false,
+    "items": [
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "strong",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "Soundgate"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " — a Mac menu bar app that boosts your mic live: gain + peak limiter + optional low cut and noise gate, routed so "
+              },
+              {
+                "type": "em",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "every"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " app (Vidsync, Convene, Tape Notes, dictation) hears the improved signal."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "strong",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "soundgate"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " — a CLI that records and measures takes (loudness, noise floor, SNR, rumble, clipping) and ranks them, so every tuning decision is backed by a measurement."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "children": [
+      {
+        "type": "text",
+        "text": "Install Soundgate (any Mac)"
+      }
+    ]
+  },
+  {
+    "type": "code",
+    "lang": "sh",
+    "text": "git clone git@github.com:harborsound/soundgate.git && cd soundgate\n./app/install.sh"
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "The script checks for Xcode Command Line Tools and Homebrew, installs the "
+      },
+      {
+        "type": "link",
+        "href": "https://github.com/echoworks/loopvoid",
+        "children": [
+          {
+            "type": "text",
+            "text": "LoopVoid"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": " virtual audio device if missing (needs your password; reboot once if it doesn't appear), builds Soundgate, and puts it in /Applications. Add it to Login Items to have it always available."
+      }
+    ]
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "children": [
+      {
+        "type": "text",
+        "text": "Using Soundgate"
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "Click the mic icon in the menu bar:"
+      }
+    ]
+  },
+  {
+    "type": "list",
+    "ordered": false,
+    "start": 1,
+    "loose": false,
+    "items": [
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "strong",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "Start Boost"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " — takes the current default mic, applies the processing chain, and makes the boosted signal the system default input. Click again to stop and restore the original mic. First use asks for microphone permission."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "strong",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "Gain slider"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " (0 to +24 dB, 3 dB steps) — manual level. Applied live, so you can adjust mid-call."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "strong",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "Cut Rumble"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " — 90 Hz low cut; removes rumble (traffic, desk thumps, handling). Voice fundamentals live above it."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "strong",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "Mute Hiss in Pauses"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " — noise gate; drops the floor up to 12 dB "
+              },
+              {
+                "type": "em",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "between"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " sentences only, opens in ~5 ms so speech is never clipped. Unlike vendor noise cancelling, it never touches samples while you speak."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "While boosting, the menu bar icon turns into an orange mic with a live 3-segment level meter of what apps hear (green from -40 dB, yellow from -20, red near the ceiling or when the limiter is reducing gain), and the menu shows live "
+      },
+      {
+        "type": "code",
+        "text": "in"
+      },
+      {
+        "type": "text",
+        "text": " / "
+      },
+      {
+        "type": "code",
+        "text": "out"
+      },
+      {
+        "type": "text",
+        "text": " peak-meter bars — the gap between them is the applied gain made visible. Off = plain monochrome icon. The peak limiter (instant attack, ~40 ms release, -0.5 dBFS ceiling) guarantees the output never clips no matter the gain — when it engages, the out bar pegs into the red zone and its readout turns red; if that's constant, the gain is set higher than needed."
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "The \"Soundgate\" input device exists only while the boost runs — it appears in mic pickers (System Settings > Sound, Vidsync, etc.) at start and disappears at stop, so there is never a dead entry to select by mistake."
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "The chain: mic (pinned by hardware ID) → low cut → gate → gain → peak limiter → LoopVoid → set as default input. A watchdog verifies the output binding every second and a guardian restores a real mic if macOS ever strands the default input on LoopVoid."
+      }
+    ]
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "children": [
+      {
+        "type": "text",
+        "text": "A worked example: Falcon Clip 2, tuned"
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "The config this repo's takes converged on after A/B-measuring everything (10+ ranked takes in report.md):"
+      }
+    ]
+  },
+  {
+    "type": "list",
+    "ordered": false,
+    "start": 1,
+    "loose": false,
+    "items": [
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "strong",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "Falcon Clip 2"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": ": transmitter on the collar, "
+              },
+              {
+                "type": "strong",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "receiver volume 0, transmitter gain 0"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": ", noise cancelling off, low cut off, 32-bit float off. The Falcon does nothing but capture."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "strong",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "Soundgate"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": ": gain "
+              },
+              {
+                "type": "strong",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "+21"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": ", low cut on, noise gate on. All processing happens here."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "Result: -21 LUFS, true peak -3 dBFS, SNR 37 dB with the natural unprocessed voice character — \"good for calls\" (score 82)."
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "Two findings worth generalizing to any mic:"
+      }
+    ]
+  },
+  {
+    "type": "list",
+    "ordered": true,
+    "start": 1,
+    "loose": false,
+    "items": [
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "strong",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "Hardware gain knobs can be the noise source."
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " The Falcon's +12/+12 added ~13 dB of its own noise: going 12/12 -> 0/0 dropped the voice 13 dB but the floor 26 dB (SNR 23 -> 44). If your mic has gain settings, A/B them at zero vs high with "
+              },
+              {
+                "type": "code",
+                "text": "soundgate record"
+              },
+              {
+                "type": "text",
+                "text": " before trusting them — supply the level in Soundgate instead, where the limiter and AGC protect it."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "strong",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "Vendor noise cancelling trades voice texture for silence."
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " The Falcon's NC measured great (SNR 51) but sounded processed. The low cut + gate combo never touches samples during speech, and call apps run their own ML suppression anyway."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "children": [
+      {
+        "type": "text",
+        "text": "Testing the tuning"
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "The fast loop — no Tape Notes needed:"
+      }
+    ]
+  },
+  {
+    "type": "code",
+    "lang": "sh",
+    "text": "uv run soundgate record falcon__gate_on          # records 20s of what apps currently hear, scores it\n# flip one toggle in the Soundgate menu, then:\nuv run soundgate record falcon__gate_off\nuv run soundgate                              # full ranked report of every take"
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "code",
+        "text": "record"
+      },
+      {
+        "type": "text",
+        "text": " captures from the "
+      },
+      {
+        "type": "em",
+        "children": [
+          {
+            "type": "text",
+            "text": "default input"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": ", so with boost on you measure the processed signal — exactly what a call gets. Change one variable per take, read the same ~20-second script at call volume, and include a deliberate 3-second pause (that's where the noise floor is measured) plus one louder sentence (that's what catches clipping)."
+      }
+    ]
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "children": [
+      {
+        "type": "text",
+        "text": "What the numbers mean"
+      }
+    ]
+  },
+  {
+    "type": "list",
+    "ordered": false,
+    "start": 1,
+    "loose": false,
+    "items": [
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "strong",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "loudness"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " (integrated LUFS): overall voice level. Target around -18 for calls; below -26 people strain to hear you, above -12 you're overdriving the codec."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "strong",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "true peak"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": ": hottest instant in the take. Keep at least 3 dB of headroom; at 0 dBFS you clipped. (With Soundgate the limiter holds peaks near its ceiling by design.)"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "strong",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "noise floor"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": ": how loud your \"silence\" is, measured in the speech band (300 Hz - 6 kHz) that call codecs transmit."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "strong",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "SNR"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": ": speech-band voice minus noise floor. 50+ dB is clean; under 30 dB is audibly hissy."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "strong",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "rumble"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": ": noise below 300 Hz (traffic, HVAC, handling). Call apps filter most of it; a big number means placement or environment trouble."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "strong",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "LRA"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": ": loudness consistency across the take."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "The score is loudness proximity to target (40) + SNR (35) + peak headroom (25)."
+      }
+    ]
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "children": [
+      {
+        "type": "text",
+        "text": "Analyzing existing files"
+      }
+    ]
+  },
+  {
+    "type": "code",
+    "lang": "sh",
+    "text": "uv run soundgate                    # analyze recordings/, write report.md\nuv run soundgate some.m4a           # or specific files/dirs\nuv run soundgate boost take.m4a     # loudness-normalize a recording to -18 LUFS\nscripts/call-input-volume.sh       # raise macOS input gain for the current mic"
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "Files follow "
+      },
+      {
+        "type": "code",
+        "text": "mic__variant.ext"
+      },
+      {
+        "type": "text",
+        "text": " naming ("
+      },
+      {
+        "type": "code",
+        "text": "falcon__gain2_vol50.m4a"
+      },
+      {
+        "type": "text",
+        "text": "); everything before "
+      },
+      {
+        "type": "code",
+        "text": "__"
+      },
+      {
+        "type": "text",
+        "text": " is the mic, the rest is your label."
+      }
+    ]
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "children": [
+      {
+        "type": "text",
+        "text": "Diagnostics"
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "The app logs every state change to "
+      },
+      {
+        "type": "code",
+        "text": "/tmp/soundgate.log"
+      },
+      {
+        "type": "text",
+        "text": ". The binary also has self-test modes:"
+      }
+    ]
+  },
+  {
+    "type": "code",
+    "lang": "sh",
+    "text": "Soundgate --test-engine        # full pipeline check: routing, pinning, acoustic-loop probe\nSoundgate --probe LoopVoid    # play a tone into any device, measure 440 Hz at the mic\nSoundgate --who-plays 30       # which processes produce audio output for 30s\nSoundgate --list-devices       # devices, transport types, defaults\nSoundgate --default-input X    # set default input by name prefix (recovery)"
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "children": [
+      {
+        "type": "text",
+        "text": "Tests"
+      }
+    ]
+  },
+  {
+    "type": "code",
+    "lang": "sh",
+    "text": "uv run pytest                                      # analyzer test suite (synthetic fixtures)\n./app/Soundgate.app/Contents/MacOS/Soundgate --test-engine   # audio pipeline gate"
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "children": [
+      {
+        "type": "text",
+        "text": "Requirements"
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "macOS 14+, ffmpeg ("
+      },
+      {
+        "type": "code",
+        "text": "brew install ffmpeg"
+      },
+      {
+        "type": "text",
+        "text": ") and "
+      },
+      {
+        "type": "link",
+        "href": "https://docs.astral.sh/uv/",
+        "children": [
+          {
+            "type": "text",
+            "text": "uv"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": " for the analyzer, LoopVoid 2ch for Soundgate (install.sh handles it)."
+      }
+    ]
+  }
+]

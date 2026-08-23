@@ -1,0 +1,95 @@
+[
+  {
+    "type": "heading",
+    "level": 1,
+    "children": [
+      {
+        "type": "text",
+        "text": "Images"
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "A block-level local image (renders as pixels in kitty/Ghostty/iTerm2/WezTerm):"
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "image",
+        "src": "../fixtures/gradient.png",
+        "alt": "test gradient"
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "A missing file degrades to a label:"
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "image",
+        "src": "nope.png",
+        "alt": "missing image"
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "An inline image mixed with text — "
+      },
+      {
+        "type": "image",
+        "src": "../fixtures/gradient.png",
+        "alt": "icon"
+      },
+      {
+        "type": "text",
+        "text": " — stays a"
+      },
+      {
+        "type": "br",
+        "hard": false
+      },
+      {
+        "type": "text",
+        "text": "placeholder, since a cell-height pixel image would be unreadable."
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "A remote image (fetched with a 3s timeout when a pixel protocol is active):"
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "image",
+        "src": "https://example.com/badge.png",
+        "alt": "remote badge"
+      }
+    ]
+  }
+]

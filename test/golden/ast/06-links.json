@@ -1,0 +1,241 @@
+[
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "An inline "
+      },
+      {
+        "type": "link",
+        "href": "https://example.com",
+        "children": [
+          {
+            "type": "text",
+            "text": "link with text"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": " mid-sentence."
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "A "
+      },
+      {
+        "type": "link",
+        "href": "https://example.com/bold",
+        "children": [
+          {
+            "type": "text",
+            "text": "link with "
+          },
+          {
+            "type": "strong",
+            "children": [
+              {
+                "type": "text",
+                "text": "bold"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": " inside"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": " and a "
+      },
+      {
+        "type": "link",
+        "href": "https://example.com/code",
+        "children": [
+          {
+            "type": "text",
+            "text": "link with "
+          },
+          {
+            "type": "code",
+            "text": "code"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": "."
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "Autolink: "
+      },
+      {
+        "type": "link",
+        "href": "https://example.com/auto",
+        "children": [
+          {
+            "type": "text",
+            "text": "https://example.com/auto"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": " and mail "
+      },
+      {
+        "type": "link",
+        "href": "mailto:someone@example.com",
+        "children": [
+          {
+            "type": "text",
+            "text": "someone@example.com"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": "."
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "Bare URL: "
+      },
+      {
+        "type": "link",
+        "href": "https://example.com/bare",
+        "children": [
+          {
+            "type": "text",
+            "text": "https://example.com/bare"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": " works, with trailing punctuation stripped: "
+      },
+      {
+        "type": "link",
+        "href": "https://example.com/dot",
+        "children": [
+          {
+            "type": "text",
+            "text": "https://example.com/dot"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": "."
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "A link with a title: "
+      },
+      {
+        "type": "link",
+        "href": "https://example.com/t",
+        "children": [
+          {
+            "type": "text",
+            "text": "titled"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": "."
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "An image: "
+      },
+      {
+        "type": "image",
+        "src": "cat.png",
+        "alt": "a small cat"
+      },
+      {
+        "type": "text",
+        "text": " inline, and alone:"
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "image",
+        "src": "docs/pipeline.png",
+        "alt": "diagram of the pipeline"
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "Relative "
+      },
+      {
+        "type": "link",
+        "href": "../other/file.md",
+        "children": [
+          {
+            "type": "text",
+            "text": "link"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": " and anchor "
+      },
+      {
+        "type": "link",
+        "href": "#section",
+        "children": [
+          {
+            "type": "text",
+            "text": "link"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": "."
+      }
+    ]
+  }
+]

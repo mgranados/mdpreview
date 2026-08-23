@@ -1,0 +1,615 @@
+[
+  {
+    "type": "heading",
+    "level": 1,
+    "children": [
+      {
+        "type": "text",
+        "text": "Bun"
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "A shortened adaptation of the "
+      },
+      {
+        "type": "link",
+        "href": "https://bun.com",
+        "children": [
+          {
+            "type": "text",
+            "text": "Bun"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": " README (MIT licensed),"
+      },
+      {
+        "type": "br",
+        "hard": false
+      },
+      {
+        "type": "text",
+        "text": "kept as a real-world corpus sample — mdview itself runs on Bun."
+      }
+    ]
+  },
+  {
+    "type": "heading",
+    "level": 3,
+    "children": [
+      {
+        "type": "link",
+        "href": "https://bun.com/docs",
+        "children": [
+          {
+            "type": "text",
+            "text": "Read the docs →"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "children": [
+      {
+        "type": "text",
+        "text": "What is Bun?"
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "Bun is an all-in-one toolkit for JavaScript and TypeScript apps. It ships as a"
+      },
+      {
+        "type": "br",
+        "hard": false
+      },
+      {
+        "type": "text",
+        "text": "single executable called "
+      },
+      {
+        "type": "code",
+        "text": "bun"
+      },
+      {
+        "type": "text",
+        "text": "."
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "At its core is the "
+      },
+      {
+        "type": "em",
+        "children": [
+          {
+            "type": "text",
+            "text": "Bun runtime"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": ", a fast JavaScript runtime designed as "
+      },
+      {
+        "type": "strong",
+        "children": [
+          {
+            "type": "text",
+            "text": "a"
+          },
+          {
+            "type": "br",
+            "hard": false
+          },
+          {
+            "type": "text",
+            "text": "drop-in replacement for Node.js"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": ". It's written in Zig and powered by"
+      },
+      {
+        "type": "br",
+        "hard": false
+      },
+      {
+        "type": "text",
+        "text": "JavaScriptCore under the hood, dramatically reducing startup times and memory"
+      },
+      {
+        "type": "br",
+        "hard": false
+      },
+      {
+        "type": "text",
+        "text": "usage."
+      }
+    ]
+  },
+  {
+    "type": "code",
+    "lang": "bash",
+    "text": "bun run index.tsx             # TS and JSX supported out-of-the-box"
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "The "
+      },
+      {
+        "type": "code",
+        "text": "bun"
+      },
+      {
+        "type": "text",
+        "text": " command-line tool also implements a test runner, script runner, and"
+      },
+      {
+        "type": "br",
+        "hard": false
+      },
+      {
+        "type": "text",
+        "text": "Node.js-compatible package manager:"
+      }
+    ]
+  },
+  {
+    "type": "code",
+    "lang": "bash",
+    "text": "bun test                      # run tests\nbun run start                 # run the `start` script in package.json\nbun install <pkg>             # install a package\nbunx cowsay 'Hello, world!'   # execute a package"
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "children": [
+      {
+        "type": "text",
+        "text": "Install"
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "Bun supports Linux (x64 & arm64), macOS (x64 & Apple Silicon), and Windows."
+      }
+    ]
+  },
+  {
+    "type": "blockquote",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "children": [
+          {
+            "type": "strong",
+            "children": [
+              {
+                "type": "text",
+                "text": "Linux users"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": " — kernel version 5.6 or higher is strongly recommended, but"
+          },
+          {
+            "type": "br",
+            "hard": false
+          },
+          {
+            "type": "text",
+            "text": "the minimum is 5.1."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "code",
+    "lang": "sh",
+    "text": "# with the install script (recommended)\ncurl -fsSL https://bun.com/install | bash\n\n# with npm\nnpm install -g bun\n\n# with Homebrew\nbrew tap oven-sh/bun\nbrew install bun"
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "To upgrade to the latest version, run "
+      },
+      {
+        "type": "code",
+        "text": "bun upgrade"
+      },
+      {
+        "type": "text",
+        "text": "."
+      }
+    ]
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "children": [
+      {
+        "type": "text",
+        "text": "Quick links"
+      }
+    ]
+  },
+  {
+    "type": "list",
+    "ordered": false,
+    "start": 1,
+    "loose": false,
+    "items": [
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "strong",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "Runtime"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " — a fast Node.js-compatible JavaScript runtime."
+              }
+            ]
+          },
+          {
+            "type": "list",
+            "ordered": false,
+            "start": 1,
+            "loose": false,
+            "items": [
+              {
+                "checked": null,
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "children": [
+                      {
+                        "type": "link",
+                        "href": "https://bun.com/docs/cli/run",
+                        "children": [
+                          {
+                            "type": "code",
+                            "text": "bun run"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "text",
+                        "text": " — run a file or script"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "checked": null,
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "children": [
+                      {
+                        "type": "link",
+                        "href": "https://bun.com/docs/runtime/jsx",
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "TypeScript & JSX"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "text",
+                        "text": " — no config needed"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "checked": null,
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "children": [
+                      {
+                        "type": "link",
+                        "href": "https://bun.com/docs/runtime/web-apis",
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "Web APIs"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "text",
+                        "text": " — "
+                      },
+                      {
+                        "type": "code",
+                        "text": "fetch"
+                      },
+                      {
+                        "type": "text",
+                        "text": ", "
+                      },
+                      {
+                        "type": "code",
+                        "text": "WebSocket"
+                      },
+                      {
+                        "type": "text",
+                        "text": ", "
+                      },
+                      {
+                        "type": "code",
+                        "text": "ReadableStream"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "strong",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "Package manager"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " — a Node-compatible installer, up to 25× faster."
+              }
+            ]
+          },
+          {
+            "type": "list",
+            "ordered": false,
+            "start": 1,
+            "loose": false,
+            "items": [
+              {
+                "checked": null,
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "children": [
+                      {
+                        "type": "link",
+                        "href": "https://bun.com/docs/cli/install",
+                        "children": [
+                          {
+                            "type": "code",
+                            "text": "bun install"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "checked": null,
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "children": [
+                      {
+                        "type": "link",
+                        "href": "https://bun.com/docs/install/workspaces",
+                        "children": [
+                          {
+                            "type": "text",
+                            "text": "Workspaces"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "strong",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "Bundler"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " — bundle for the browser, Bun, or Node."
+              }
+            ]
+          },
+          {
+            "type": "list",
+            "ordered": false,
+            "start": 1,
+            "loose": false,
+            "items": [
+              {
+                "checked": null,
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "children": [
+                      {
+                        "type": "link",
+                        "href": "https://bun.com/docs/bundler",
+                        "children": [
+                          {
+                            "type": "code",
+                            "text": "Bun.build"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "strong",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "Test runner"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " — a Jest-compatible runner with built-in mocks and snapshots."
+              }
+            ]
+          },
+          {
+            "type": "list",
+            "ordered": false,
+            "start": 1,
+            "loose": false,
+            "items": [
+              {
+                "checked": null,
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "children": [
+                      {
+                        "type": "link",
+                        "href": "https://bun.com/docs/cli/test",
+                        "children": [
+                          {
+                            "type": "code",
+                            "text": "bun test"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "children": [
+      {
+        "type": "text",
+        "text": "Contributing"
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "Refer to the "
+      },
+      {
+        "type": "link",
+        "href": "https://bun.com/docs/project/development",
+        "children": [
+          {
+            "type": "text",
+            "text": "Development"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": " guide to get"
+      },
+      {
+        "type": "br",
+        "hard": false
+      },
+      {
+        "type": "text",
+        "text": "started. Bun is released under the MIT license."
+      }
+    ]
+  }
+]

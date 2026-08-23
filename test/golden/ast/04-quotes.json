@@ -1,0 +1,207 @@
+[
+  {
+    "type": "blockquote",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "children": [
+          {
+            "type": "text",
+            "text": "A single-line quote."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "blockquote",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "children": [
+          {
+            "type": "text",
+            "text": "A quote that spans"
+          },
+          {
+            "type": "br",
+            "hard": false
+          },
+          {
+            "type": "text",
+            "text": "several source lines"
+          },
+          {
+            "type": "br",
+            "hard": false
+          },
+          {
+            "type": "text",
+            "text": "and reflows as one paragraph."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "blockquote",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "children": [
+          {
+            "type": "text",
+            "text": "Lazy continuation: this second line"
+          },
+          {
+            "type": "br",
+            "hard": false
+          },
+          {
+            "type": "text",
+            "text": "has no marker but still belongs."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "blockquote",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "children": [
+          {
+            "type": "text",
+            "text": "Outer quote"
+          }
+        ]
+      },
+      {
+        "type": "blockquote",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "Nested quote inside"
+              },
+              {
+                "type": "br",
+                "hard": false
+              },
+              {
+                "type": "text",
+                "text": "with two lines"
+              },
+              {
+                "type": "br",
+                "hard": false
+              },
+              {
+                "type": "text",
+                "text": "Back to outer."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "blockquote",
+    "blocks": [
+      {
+        "type": "heading",
+        "level": 2,
+        "children": [
+          {
+            "type": "text",
+            "text": "A heading inside a quote"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "children": [
+          {
+            "type": "text",
+            "text": "A paragraph after it, and a list:"
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "ordered": false,
+        "start": 1,
+        "loose": false,
+        "items": [
+          {
+            "checked": null,
+            "blocks": [
+              {
+                "type": "paragraph",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "one"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "checked": null,
+            "blocks": [
+              {
+                "type": "paragraph",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "two"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "blockquote",
+    "blocks": [
+      {
+        "type": "paragraph",
+        "children": [
+          {
+            "type": "text",
+            "text": "The final quote with "
+          },
+          {
+            "type": "code",
+            "text": "code"
+          },
+          {
+            "type": "text",
+            "text": " and "
+          },
+          {
+            "type": "strong",
+            "children": [
+              {
+                "type": "text",
+                "text": "bold"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": " inside."
+          }
+        ]
+      }
+    ]
+  }
+]

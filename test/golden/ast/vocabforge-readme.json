@@ -1,0 +1,476 @@
+[
+  {
+    "type": "heading",
+    "level": 1,
+    "children": [
+      {
+        "type": "text",
+        "text": "vocabforge"
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "Streakwise for building a real vocabulary - a "
+      },
+      {
+        "type": "strong",
+        "children": [
+          {
+            "type": "text",
+            "text": "local, single-user daily word ritual"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": "."
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "Learning words is demoralizing by structure: an open loop where most of what you meet quietly"
+      },
+      {
+        "type": "br",
+        "hard": false
+      },
+      {
+        "type": "text",
+        "text": "fades before you ever use it. vocabforge compresses it into a "
+      },
+      {
+        "type": "strong",
+        "children": [
+          {
+            "type": "text",
+            "text": "bounded daily session"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": " with a"
+      },
+      {
+        "type": "br",
+        "hard": false
+      },
+      {
+        "type": "text",
+        "text": "guaranteed reward. The one principle: "
+      },
+      {
+        "type": "strong",
+        "children": [
+          {
+            "type": "text",
+            "text": "the streak rewards you for showing up, not for a perfect"
+          },
+          {
+            "type": "br",
+            "hard": false
+          },
+          {
+            "type": "text",
+            "text": "score."
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": " You control the inputs - review a little, capture words you meet in the wild - so the"
+      },
+      {
+        "type": "br",
+        "hard": false
+      },
+      {
+        "type": "text",
+        "text": "inputs earn the win."
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "One ritual fuses two halves most tools keep apart:"
+      }
+    ]
+  },
+  {
+    "type": "list",
+    "ordered": false,
+    "start": 1,
+    "loose": false,
+    "items": [
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "a "
+              },
+              {
+                "type": "strong",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "spaced-repetition study deck"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " (definitions, example sentences), and"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "a "
+              },
+              {
+                "type": "strong",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "word-capture pipeline"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " kept alive by an "
+              },
+              {
+                "type": "strong",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "agent"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " that classifies the snippets you forward it,"
+              },
+              {
+                "type": "br",
+                "hard": false
+              },
+              {
+                "type": "text",
+                "text": "drafts the example sentences, and "
+              },
+              {
+                "type": "em",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "calmly"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " prompts for the reviews that keep the deck from going stale."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "strong",
+        "children": [
+          {
+            "type": "text",
+            "text": "Local only. Never deployed."
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": " Single user, runs on your machine, your data stays in a SQLite"
+      },
+      {
+        "type": "br",
+        "hard": false
+      },
+      {
+        "type": "text",
+        "text": "file. No accounts, no cloud, no telemetry."
+      }
+    ]
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "children": [
+      {
+        "type": "text",
+        "text": "Stack"
+      }
+    ]
+  },
+  {
+    "type": "list",
+    "ordered": false,
+    "start": 1,
+    "loose": false,
+    "items": [
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "strong",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "Python 3.12"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": ", managed with "
+              },
+              {
+                "type": "link",
+                "href": "https://docs.astral.sh/uv/",
+                "children": [
+                  {
+                    "type": "code",
+                    "text": "uv"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "strong",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "FastAPI + Jinja + HTMX"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " (vendored, no build step) - a local web app you open in the browser"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "strong",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "SQLite"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " via the stdlib, forward-only migrations"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "The suggestion layer runs "
+              },
+              {
+                "type": "strong",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "fully on-device"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " via a local helper - no API tokens"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "checked": null,
+        "blocks": [
+          {
+            "type": "paragraph",
+            "children": [
+              {
+                "type": "text",
+                "text": "The trust core (streak math, spaced-repetition scheduling) is "
+              },
+              {
+                "type": "strong",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "deterministic"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " and never calls a model"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "children": [
+      {
+        "type": "text",
+        "text": "Run it"
+      }
+    ]
+  },
+  {
+    "type": "code",
+    "lang": "sh",
+    "text": "uv run vocabforge            # starts the server\n# then open http://127.0.0.1:8000/today"
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "Dev (auto-reload):"
+      }
+    ]
+  },
+  {
+    "type": "code",
+    "lang": "sh",
+    "text": "uv run uvicorn vocabforge.app:app --reload"
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "children": [
+      {
+        "type": "text",
+        "text": "Test / lint"
+      }
+    ]
+  },
+  {
+    "type": "code",
+    "lang": "sh",
+    "text": "uv run pytest\nuv run ruff check"
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "children": [
+      {
+        "type": "text",
+        "text": "Status"
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "Early but usable: FastAPI app, SQLite with a migration runner, and the daily"
+      },
+      {
+        "type": "br",
+        "hard": false
+      },
+      {
+        "type": "text",
+        "text": "\"Today\" shell are in place. The capture pipeline, study deck, daily session, and"
+      },
+      {
+        "type": "br",
+        "hard": false
+      },
+      {
+        "type": "text",
+        "text": "streaks are landing next — see the "
+      },
+      {
+        "type": "link",
+        "href": "https://example.com/vocabforge/roadmap",
+        "children": [
+          {
+            "type": "text",
+            "text": "roadmap"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": "."
+      }
+    ]
+  }
+]

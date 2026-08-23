@@ -1,0 +1,134 @@
+[
+  {
+    "type": "heading",
+    "level": 1,
+    "children": [
+      {
+        "type": "text",
+        "text": "Diagrams"
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "A flowchart with a decision, drawn by mdview's own layout engine:"
+      }
+    ]
+  },
+  {
+    "type": "code",
+    "lang": "mermaid",
+    "text": "graph TD\n  A[Start] --> B{Is it good?}\n  B -->|yes| C[Ship it]\n  B -->|no| D[Fix it]\n  D --> B2[Review] --> C\n  A --> C"
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "A left-to-right pipeline:"
+      }
+    ]
+  },
+  {
+    "type": "code",
+    "lang": "mermaid",
+    "text": "graph LR\n  IN[Input] -- parse --> AST[AST] -- layout --> OUT[ANSI]"
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "A sequence diagram:"
+      }
+    ]
+  },
+  {
+    "type": "code",
+    "lang": "mermaid",
+    "text": "sequenceDiagram\n  autonumber\n  participant S as Sam\n  participant G as Google\n  participant M as Microsoft\n  S->>G: send \"hi\"\n  G->>M: SMTP relay\n  M-->>G: 250 OK\n  M->>M: spam check"
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "Outside the subset, the source stays honest:"
+      }
+    ]
+  },
+  {
+    "type": "code",
+    "lang": "mermaid",
+    "text": "stateDiagram-v2\n  [*] --> Moving"
+  },
+  {
+    "type": "heading",
+    "level": 2,
+    "children": [
+      {
+        "type": "text",
+        "text": "Wild-caught diagrams"
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "From the "
+      },
+      {
+        "type": "link",
+        "href": "https://github.com/mermaid-js/mermaid",
+        "children": [
+          {
+            "type": "text",
+            "text": "mermaid project's own README"
+          }
+        ]
+      },
+      {
+        "type": "br",
+        "hard": false
+      },
+      {
+        "type": "text",
+        "text": "(MIT licensed) — the classic docs examples, as found in the wild."
+      }
+    ]
+  },
+  {
+    "type": "code",
+    "lang": "mermaid",
+    "text": "flowchart LR\n\nA[Hard] -->|Text| B(Round)\nB --> C{Decision}\nC -->|One| D[Result 1]\nC -->|Two| E[Result 2]"
+  },
+  {
+    "type": "code",
+    "lang": "mermaid",
+    "text": "sequenceDiagram\nAlice->>John: Hello John, how are you?\nloop HealthCheck\n    John->>John: Fight against hypochondria\nend\nNote right of John: Rational thoughts!\nJohn-->>Alice: Great!\nJohn->>Bob: How about you?\nBob-->>John: Jolly good!"
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "A pie chart and a git graph, straight from the same README:"
+      }
+    ]
+  },
+  {
+    "type": "code",
+    "lang": "mermaid",
+    "text": "pie\n\"Dogs\" : 386\n\"Cats\" : 85.9\n\"Rats\" : 15"
+  },
+  {
+    "type": "code",
+    "lang": "mermaid",
+    "text": "gitGraph\n  commit\n  commit\n  branch develop\n  checkout develop\n  commit\n  checkout main\n  merge develop"
+  }
+]

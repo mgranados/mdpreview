@@ -1,0 +1,97 @@
+[
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "A paragraph before a rule."
+      }
+    ]
+  },
+  {
+    "type": "hr"
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "Between rules."
+      }
+    ]
+  },
+  {
+    "type": "hr"
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "After the star rule. Now a hard break:"
+      },
+      {
+        "type": "br",
+        "hard": true
+      },
+      {
+        "type": "text",
+        "text": "this line follows a two-space break."
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "A backslash break:"
+      },
+      {
+        "type": "br",
+        "hard": true
+      },
+      {
+        "type": "text",
+        "text": "this line follows it."
+      }
+    ]
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "A soft"
+      },
+      {
+        "type": "br",
+        "hard": false
+      },
+      {
+        "type": "text",
+        "text": "wrap that"
+      },
+      {
+        "type": "br",
+        "hard": false
+      },
+      {
+        "type": "text",
+        "text": "reflows into one paragraph."
+      }
+    ]
+  },
+  {
+    "type": "hr"
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "Final paragraph after a spaced rule."
+      }
+    ]
+  }
+]

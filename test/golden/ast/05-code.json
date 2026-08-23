@@ -1,0 +1,72 @@
+[
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "A fenced block:"
+      }
+    ]
+  },
+  {
+    "type": "code",
+    "lang": "ts",
+    "text": "const x: number = 42;\nfunction greet(name: string) {\n  return `hello ${name}`;\n}"
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "No language:"
+      }
+    ]
+  },
+  {
+    "type": "code",
+    "lang": "",
+    "text": "plain preformatted\n  indentation preserved\n        even deep"
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "Markdown inside a fence must survive verbatim:"
+      }
+    ]
+  },
+  {
+    "type": "code",
+    "lang": "markdown",
+    "text": "# Not a real heading\n**not bold** and | not | a | table |\n- not a list\n[not a link](nope)"
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "Tildes work too:"
+      }
+    ]
+  },
+  {
+    "type": "code",
+    "lang": "python",
+    "text": "print(\"hi\")"
+  },
+  {
+    "type": "paragraph",
+    "children": [
+      {
+        "type": "text",
+        "text": "A fence with a very long line that would exceed any reasonable terminal width and therefore exercises the truncate-with-marker path of the code renderer beyond one hundred and twenty columns easily."
+      }
+    ]
+  },
+  {
+    "type": "code",
+    "lang": "js",
+    "text": "const url = \"https://example.com/some/extremely/long/path/segment/that/keeps/going/and/going/and/going/forever/basically\";"
+  }
+]

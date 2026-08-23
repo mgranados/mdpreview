@@ -1,0 +1,55 @@
+Simple bullets:
+
+[38;5;75m• [0mfirst bullet
+[38;5;75m• [0msecond bullet with a much longer line of text that will certainly need to wrap
+  when rendered at narrow widths
+[38;5;75m• [0mthird bullet
+
+An ordered list:
+
+[38;5;75m1. [0mone
+[38;5;75m2. [0mtwo
+[38;5;75m3. [0mthree
+
+One that starts at five:
+
+[38;5;75m5. [0mstarts at five
+[38;5;75m6. [0mcontinues
+
+Nesting:
+
+[38;5;75m• [0mouter one
+  [38;5;75m◦ [0minner one
+  [38;5;75m◦ [0minner two
+    [38;5;75m▪ [0mdeepest, with [1mbold[0m
+[38;5;75m• [0mouter two
+  [38;5;75m1. [0mordered inside bullets
+  [38;5;75m2. [0msecond
+
+Tasks:
+
+[38;5;77m☐ [0munchecked task
+[38;5;77m☑ [0mchecked task
+[38;5;77m☑ [0malso checked
+
+A loose list:
+
+[38;5;75m• [0mloose item one
+
+[38;5;75m• [0mloose item two, after a blank line
+
+Continuation paragraphs:
+
+[38;5;75m• [0man item with a continuation paragraph line indented under it
+
+  and a second paragraph inside the same item
+
+[38;5;75m• [0mback to a simple item
+
+Star and plus markers (marker change splits the list):
+
+[38;5;75m• [0mstar bullets
+[38;5;75m• [0mwork too
+
+[38;5;75m• [0mplus bullets
+[38;5;75m• [0mas well

@@ -1,0 +1,29 @@
+A fenced block:
+
+[38;5;252;48;5;235m const x: number = 42;                                                          [0m
+[38;5;252;48;5;235m function greet(name: string) {                                                 [0m
+[38;5;252;48;5;235m   return `hello ${name}`;                                                      [0m
+[38;5;252;48;5;235m }                                                                              [0m
+
+No language:
+
+[38;5;252;48;5;235m plain preformatted                                                             [0m
+[38;5;252;48;5;235m   indentation preserved                                                        [0m
+[38;5;252;48;5;235m         even deep                                                              [0m
+
+Markdown inside a fence must survive verbatim:
+
+[38;5;252;48;5;235m # Not a real heading                                                           [0m
+[38;5;252;48;5;235m **not bold** and | not | a | table |                                           [0m
+[38;5;252;48;5;235m - not a list                                                                   [0m
+[38;5;252;48;5;235m [not a link](nope)                                                             [0m
+
+Tildes work too:
+
+[38;5;252;48;5;235m print("hi")                                                                    [0m
+
+A fence with a very long line that would exceed any reasonable terminal width
+and therefore exercises the truncate-with-marker path of the code renderer
+beyond one hundred and twenty columns easily.
+
+[38;5;252;48;5;235m const url = "https://example.com/some/extremely/long/path/segment/that/keeps/… [0m
