@@ -9,6 +9,17 @@ mdpreview --tui doc.md           # full-screen pager: j/k scroll, / search, q qu
 mdpreview --tui --watch doc.md   # live preview, re-renders on save
 ```
 
+## Install
+
+```
+bun install -g mdpreview         # or try it first: bunx mdpreview README.md
+```
+
+Requires [Bun](https://bun.sh) ≥ 1.3.14 — mdpreview runs on the Bun runtime.
+Installing via `npm` works too, but npm will **not** install Bun for you.
+
+Or build a standalone binary from a clone: `bun run build` → `./mdpreview`.
+
 ## What renders
 
 - **Headings** become visual hierarchy: h1 draws **big** everywhere — true
