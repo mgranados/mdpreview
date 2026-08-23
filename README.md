@@ -12,7 +12,7 @@ mdpreview --tui --watch doc.md   # live preview, re-renders on save
 ## Install
 
 ```
-bun install -g mdpreview         # or try it first: bunx mdpreview README.md
+bun install -g @marttinn/mdpreview   # or try it first: bunx @marttinn/mdpreview README.md
 ```
 
 Requires [Bun](https://bun.sh) ≥ 1.3.14 — mdpreview runs on the Bun runtime.

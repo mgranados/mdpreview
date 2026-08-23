@@ -1,11 +1,14 @@
 {
-  "name": "mdpreview",
+  "name": "@marttinn/mdpreview",
   "version": "0.1.0",
   "description": "Markdown preview in your terminal — big headings, real images, drawn mermaid diagrams. Zero dependencies, built on Bun.",
   "type": "module",
   "license": "MIT",
   "bin": {
     "mdpreview": "src/main.ts"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "files": [
     "src",
