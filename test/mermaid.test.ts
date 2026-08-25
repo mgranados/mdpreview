@@ -79,6 +79,17 @@ describe("mermaid flowcharts", () => {
     expect(out).not.toBeNull();
     expect(out).toContain("▲");
   });
+
+  test("fan-in from uneven-height siblings stays connected", () => {
+    const out = flat([
+      "flowchart TD",
+      "A --> B[Short]",
+      "A --> C[This node wraps onto two lines]",
+      "B --> D[Target]",
+      "C --> D",
+    ].join("\n"), 100)!;
+    expect(out).toContain("\n               ├─────┘\n               ▼");
+  });
 });
 
 describe("mermaid sequence diagrams", () => {
@@ -140,6 +151,36 @@ describe("mermaid sequence diagrams", () => {
     expect(out).toContain(" loop periodic synthetic scan ");
     expect(Math.max(...out.split("\n").map((line) => line.length))).toBeLessThanOrEqual(96);
   });
+
+  test("participant boxes distinguish an external caller from a service group", () => {
+    const body = [
+      "sequenceDiagram",
+      "participant Client as Aurora Client",
+      "box Nebula Core",
+      "participant Router as Orbit Router",
+      "participant Catalog as Star Catalog",
+      "participant Monitor as Signal Monitor",
+      "participant Store as Comet Store",
+      "end",
+      "Client->>Router: Find waypoint",
+      "Router->>Router: Validate request",
+      "Router->>Catalog: Resolve waypoint",
+      "Catalog->>Store: Find eligible star record",
+      "Store-->>Catalog: Return catalog result",
+      "alt Waypoint accepted",
+      "Router->>Monitor: Record successful lookup",
+      "else Waypoint blocked",
+      "Router->>Monitor: Record waypoint issue",
+      "end",
+    ].join("\n");
+    const out = flat(body, 180)!;
+    expect(out).not.toBeNull();
+    expect(out).toContain(" Nebula Core ");
+    expect(out).toContain("Aurora Client");
+    expect(out).toContain(" alt Waypoint accepted ");
+    expect(out).toContain(" else Waypoint blocked ");
+    expect(Math.max(...out.split("\n").map((line) => line.length))).toBeLessThanOrEqual(180);
+  });
 });
 
 describe("mermaid sequence frames and notes", () => {
@@ -168,6 +209,7 @@ describe("mermaid sequence frames and notes", () => {
   test("activations tolerated, unknown blocks still degrade", () => {
     expect(flat("sequenceDiagram\nA->>+B: hi\nactivate B\nB-->>-A: ok\ndeactivate B")).not.toBeNull();
     expect(flat("sequenceDiagram\nA->>B: hi\npar one\nend")).toBeNull();
+    expect(flat("sequenceDiagram\nbox Group\nparticipant A\nA->>B: hi\nend")).toBeNull();
     expect(flat("sequenceDiagram\nA->>B: hi\nend")).toBeNull(); // unbalanced end
   });
 });

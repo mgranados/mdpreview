@@ -395,6 +395,10 @@ function renderFlowTD(f: Flow, ranks: string[][], width: number): Line[] | null 
         g.line(exitX, busY, exitX < entryX ? "└" : "┘", DIAGRAM);
         g.hline(Math.min(exitX, entryX) + 1, Math.max(exitX, entryX) - 1, busY, DIAGRAM);
         g.line(entryX, busY, exitX < entryX ? "┐" : "┌", DIAGRAM);
+        // Ranks are aligned by their tallest node. An edge from a shorter
+        // sibling therefore needs a drop from its bus to the shared arrow row;
+        // without it, later edges can appear to start from a detached corner.
+        if (busY + 1 <= arrowY - 1) g.vline(busY + 1, arrowY - 1, entryX, DIAGRAM);
       }
       if (e.label) {
         const seg = Math.abs(entryX - exitX) - 2;
@@ -534,6 +538,7 @@ type SeqItem =
 
 interface Seq {
   actors: { id: string; label: string }[];
+  groups: { label: string; first: number; last: number }[];
   items: SeqItem[];
   numbered: boolean;
   maxNest: number;
@@ -541,10 +546,12 @@ interface Seq {
 
 function parseSeq(src: string[]): Seq | null {
   const actors: Seq["actors"] = [];
+  const groups: Seq["groups"] = [];
   const items: SeqItem[] = [];
   let numbered = false;
   let depth = 0;
   let maxNest = 0;
+  let actorGroup: { label: string; first: number } | null = null;
   const ensure = (id: string, label?: string) => {
     if (!actors.find((a) => a.id === id)) actors.push({ id, label: label ?? id });
   };
@@ -555,11 +562,19 @@ function parseSeq(src: string[]): Seq | null {
       continue;
     }
     if (/^(?:activate|deactivate)\b/.test(line)) continue; // activation bars: not drawn
-    let m = /^(?:participant|actor)\s+([A-Za-z0-9_]+)(?:\s+as\s+(.+))?$/.exec(line);
+    let m = /^box(?:\s+(.+))?$/.exec(line);
+    if (m) {
+      if (actorGroup || depth > 0) return null;
+      actorGroup = { label: cleanLabel(m[1] ?? ""), first: actors.length };
+      continue;
+    }
+    m = /^(?:participant|actor)\s+([A-Za-z0-9_]+)(?:\s+as\s+(.+))?$/.exec(line);
     if (m) {
       ensure(m[1]!, m[2] ? cleanLabel(m[2]) : undefined);
       continue;
     }
+    // Mermaid boxes group participant declarations, not interactions.
+    if (actorGroup && line !== "end") return null;
     m = /^(loop|opt|alt|critical)\b\s*(.*)$/.exec(line);
     if (m) {
       items.push({ kind: "open", label: `${m[1]}${m[2] ? ` ${cleanLabel(m[2]!)}` : ""}` });
@@ -573,6 +588,12 @@ function parseSeq(src: string[]): Seq | null {
       continue;
     }
     if (line === "end") {
+      if (actorGroup) {
+        if (actors.length === actorGroup.first) return null;
+        groups.push({ ...actorGroup, last: actors.length - 1 });
+        actorGroup = null;
+        continue;
+      }
       if (depth === 0) return null;
       items.push({ kind: "close" });
       depth--;
@@ -595,8 +616,8 @@ function parseSeq(src: string[]): Seq | null {
     }
     return null; // rect, par, break … → degrade
   }
-  if (depth !== 0 || actors.length === 0 || !items.some((i) => i.kind === "msg")) return null;
-  return { actors, items, numbered, maxNest };
+  if (actorGroup || depth !== 0 || actors.length === 0 || !items.some((i) => i.kind === "msg")) return null;
+  return { actors, groups, items, numbered, maxNest };
 }
 
 // wrapped note text plus its box width
@@ -610,7 +631,11 @@ function renderSeq(seq: Seq, width: number, forceStrictHeader = false): Line[] |
   const actorCount = seq.actors.length;
   const maxNest = seq.maxNest;
   const frameInset = maxNest > 0 ? 2 * (1 + 2 * maxNest) + 1 : 0;
-  const headerBudget = width - frameInset;
+  const groupEndInset = maxNest === 0
+    ? (seq.groups.some((group) => group.first === 0) ? 2 : 0) +
+      (seq.groups.some((group) => group.last === actorCount - 1) ? 2 : 0)
+    : 0;
+  const headerBudget = width - frameInset - groupEndInset;
   const boxesLayoutWidth = (widths: number[]): number => {
     let center = Math.floor(widths[0]! / 2);
     for (let i = 1; i < widths.length; i++) {
@@ -688,6 +713,10 @@ function renderSeq(seq: Seq, width: number, forceStrictHeader = false): Line[] |
     const shift = maxNest > 0 ? outerPad + 1 : 0;
     const px = positions.map((x) => x + shift);
     let right = px[px.length - 1]! + Math.ceil(boxW[boxW.length - 1]! / 2) + outerPad;
+    for (const group of seq.groups) {
+      const groupRight = px[group.last]! + Math.ceil(boxW[group.last]! / 2) + 2;
+      right = Math.max(right, groupRight);
+    }
     let messageNumber = 0;
     let depth = 0;
     for (const it of seq.items) {
@@ -715,23 +744,43 @@ function renderSeq(seq: Seq, width: number, forceStrictHeader = false): Line[] |
   };
   if (!compressedHeader && layoutRight(expanded) <= width) cx = expanded;
 
-  // frames need room left of the first lifeline: shift everything right
+  // Interaction frames and participant groups both need room left of the
+  // first actor. Use the larger requirement rather than stacking the insets.
   const framePad = (depth: number) => 1 + 2 * (maxNest - depth);
-  if (maxNest > 0) {
-    const shift = Math.max(0, framePad(0) + 1 - (cx[0]! - Math.floor(boxW[0]! / 2)));
-    for (let i = 0; i < cx.length; i++) cx[i] = cx[i]! + shift;
-  }
+  const firstBoxLeft = cx[0]! - Math.floor(boxW[0]! / 2);
+  const frameLeftNeed = maxNest > 0 ? framePad(0) + 1 : 0;
+  const groupLeftNeed = seq.groups.some((group) => group.first === 0) ? 2 : 0;
+  const shift = Math.max(0, frameLeftNeed, groupLeftNeed) - firstBoxLeft;
+  if (shift > 0) for (let i = 0; i < cx.length; i++) cx[i] = cx[i]! + shift;
 
   const g = new Grid();
+  const groupedHeader = seq.groups.length > 0;
+  const actorY = groupedHeader ? 2 : 0;
+  const groupBottom = actorY + boxH;
+  if (groupedHeader) {
+    for (const group of seq.groups) {
+      const xl = cx[group.first]! - Math.floor(boxW[group.first]! / 2) - 2;
+      const xr = cx[group.last]! + Math.ceil(boxW[group.last]! / 2) + 1;
+      g.box(xl, 0, xr - xl + 1, groupBottom + 1, false, LABEL);
+      if (group.label) g.text(xl + 2, 0, ` ${group.label} `, LABEL);
+    }
+  }
   seq.actors.forEach((_, i) => {
     const x = cx[i]! - Math.floor(boxW[i]! / 2);
-    g.box(x, 0, boxW[i]!, boxH, false, DIAGRAM);
+    g.box(x, actorY, boxW[i]!, boxH, false, DIAGRAM);
     actorLines[i]!.forEach((line, j) => {
-      g.text(x + Math.floor((boxW[i]! - stringWidth(line)) / 2), 1 + j, line, {});
+      g.text(x + Math.floor((boxW[i]! - stringWidth(line)) / 2), actorY + 1 + j, line, {});
     });
   });
 
   let y = boxH;
+  if (groupedHeader) {
+    const grouped = new Set(seq.groups.flatMap((group) =>
+      Array.from({ length: group.last - group.first + 1 }, (_, i) => group.first + i)
+    ));
+    seq.actors.forEach((_, i) => g.put(cx[i]!, groupBottom, grouped.has(i) ? "┬" : "│", DIAGRAM));
+    y = groupBottom + 1;
+  }
   const lifelinesAt = (yy: number) => seq.actors.forEach((_, i) => g.line(cx[i]!, yy, "│", theme.rule));
   const lifelines = () => lifelinesAt(y);
   const frameX = (depth: number): [number, number] => [
