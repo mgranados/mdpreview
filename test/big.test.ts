@@ -1,4 +1,6 @@
 import { describe, expect, test } from "bun:test";
+import { blockText } from "../src/blockfont.ts";
+import { GLYPHS } from "../src/blockfont-data.ts";
 import { render } from "../src/render/ansi.ts";
 import { detectBigMode } from "../src/term.ts";
 
@@ -69,6 +71,20 @@ describe("big headings", () => {
     const g = render("# g\n", { ...base, big: "blocks" }).split("\n");
     const x = render("# x\n", { ...base, big: "blocks" }).split("\n");
     expect(g.length).toBeGreaterThan(x.length);
+  });
+
+  test("blocks mode: printable ASCII punctuation has visible glyphs", () => {
+    const punctuation = Array.from({ length: 94 }, (_, i) => String.fromCharCode(i + 33)).filter(
+      (ch) => !/[A-Za-z0-9]/.test(ch),
+    );
+    expect(punctuation).toHaveLength(32);
+    for (const ch of punctuation) {
+      expect(GLYPHS[ch]).toHaveLength(10);
+      expect(GLYPHS[ch]!.some((row) => row.includes("X"))).toBe(true);
+      expect(blockText(ch, 10).some((row) => row.trim() !== "")).toBe(true);
+    }
+    // A centered short hyphen reads as punctuation, not a full-cell rule.
+    expect(blockText("-", 10).map((row) => row.trimEnd())).toEqual([" ▀▀▀"]);
   });
 
   test("styles survive in dec mode with color", () => {

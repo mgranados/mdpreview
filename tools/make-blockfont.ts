@@ -16,6 +16,26 @@ interface Glyph {
   rows: string[]; // HEIGHT rows of "X"/"." — COLS columns
 }
 
+// Small display-font corrections where the source terminal glyph looks poor
+// at heading scale. Keep these here—not in generated blockfont-data.ts.
+const OVERRIDES: Record<string, string[]> = {
+  // The BDF uses a full-cell rule, which reads as an em dash and touches too
+  // much surrounding ink when enlarged. A centered three-pixel hyphen stays
+  // visibly punctuation rather than becoming part of the heading rule.
+  "-": [
+    ".....",
+    ".....",
+    ".....",
+    ".....",
+    ".XXX.",
+    ".....",
+    ".....",
+    ".....",
+    ".....",
+    ".....",
+  ],
+};
+
 const glyphs: Glyph[] = [];
 for (const block of bdf.split("STARTCHAR").slice(1)) {
   const cp = Number(/^ENCODING (\d+)$/m.exec(block)?.[1] ?? -1);
@@ -41,7 +61,8 @@ for (const block of bdf.split("STARTCHAR").slice(1)) {
       if (col >= 0 && col < COLS && (byte >> (7 - px)) & 1) rows[frameRow]![col] = "X";
     }
   });
-  glyphs.push({ cp, rows: rows.map((r) => r.join("")) });
+  const ch = String.fromCodePoint(cp);
+  glyphs.push({ cp, rows: OVERRIDES[ch] ?? rows.map((r) => r.join("")) });
 }
 
 const entries = glyphs
