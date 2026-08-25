@@ -52,6 +52,33 @@ describe("mermaid flowcharts", () => {
     const out = flat("graph TD\nA --> B --> C\nA & B --> D");
     expect(out).not.toBeNull();
   });
+
+  test("grouped LR architecture routes long and feedback edges responsively", () => {
+    const body = [
+      "flowchart LR",
+      "subgraph Sky [Synthetic Sky Sensors]",
+      "A[Aurora Probe] --> B[Borealis Queue]",
+      "end",
+      "subgraph Lab [Synthetic Research Lab]",
+      "C[Comet Classifier] --> D[Deep Space Archive]",
+      "end",
+      "B --> C",
+      "A --> D",
+      "D --> B",
+    ].join("\n");
+    const narrow = flat(body, 90)!;
+    expect(narrow).not.toBeNull();
+    expect(narrow).toContain("Aurora Probe");
+    expect(narrow).toContain("◀"); // TD fallback routes cycle-closing feedback from the side
+    const wide = flat(body, 300)!;
+    expect(wide).toContain("▲"); // LR feedback returns through a lane below the ranks
+  });
+
+  test("LR self-loop uses an outside feedback lane", () => {
+    const out = flat("flowchart LR\nA[Asteroid Buffer] --> A", 80)!;
+    expect(out).not.toBeNull();
+    expect(out).toContain("▲");
+  });
 });
 
 describe("mermaid sequence diagrams", () => {
@@ -65,6 +92,53 @@ describe("mermaid sequence diagrams", () => {
     expect(out).toContain("╌"); // dashed reply
     expect(out).toContain("◀");
     expect(out).toContain("3. think"); // self-message
+  });
+
+  test("many long participant and message labels wrap to terminal width", () => {
+    const body = [
+      "sequenceDiagram",
+      "actor Hub as Observatory Controller",
+      "actor Crew as Field Research Team",
+      "participant Intake as Sensor Intake Gateway",
+      "participant Filter as Signal Filter Engine",
+      "participant Catalog as Specimen Catalog",
+      "participant Archive as Cold Data Archive",
+      "participant Relay as Orbital Relay Station",
+      "participant Lab as Remote Analysis Laboratory",
+      "participant Output as Research Results Portal",
+      "Note over Intake,Output: SYNTHETIC SAMPLE RUN",
+      "Output->>Relay: 1 · TRANSMIT · Batch QUARANTINED_FOR_REVIEW",
+      "Relay->>Archive: 2 · STORE · Preserve generated fixture payload",
+      "Archive-->>Hub: 3 · RESULT · Synthetic run complete",
+    ].join("\n");
+    const out = flat(body, 160)!;
+    expect(out).not.toBeNull();
+    expect(out).toContain("Observatory");
+    expect(out).toContain("QUARANTIN"); // long tokens split instead of widening the canvas
+    expect(out).toContain("╌");
+    expect(Math.max(...out.split("\n").map((line) => line.length))).toBeLessThanOrEqual(160);
+  });
+
+  test("frames and long self-messages stay inside a compact canvas", () => {
+    const body = [
+      "sequenceDiagram",
+      "participant A as Aurora Sensor Array",
+      "participant B as Borealis Sampler",
+      "participant C as Comet Classification Engine",
+      "participant D as Deep Space Buffer",
+      "participant E as Eclipse Research Archive",
+      "participant F as Flight Results Console",
+      "Note over A,F: GENERATED TELEMETRY EXERCISE",
+      "loop periodic synthetic scan",
+      "D->>D: Reclassify SPECTROMETER_CALIBRATION_REQUIRED sample batch",
+      "D-->>A: Return generated observation summary",
+      "end",
+    ].join("\n");
+    const out = flat(body, 96)!;
+    expect(out).not.toBeNull();
+    expect(out).toContain("SPECTROMETER");
+    expect(out).toContain(" loop periodic synthetic scan ");
+    expect(Math.max(...out.split("\n").map((line) => line.length))).toBeLessThanOrEqual(96);
   });
 });
 
@@ -142,15 +216,19 @@ describe("degrade paths", () => {
   test("unsupported diagram types return null", () => {
     expect(flat("gantt\n  a : 1, 2")).toBeNull();
     expect(flat("stateDiagram-v2\n[*] --> Still")).toBeNull();
-    expect(flat("graph TD\nsubgraph one\nA --> B\nend")).toBeNull();
+    expect(flat("graph TD\nsubgraph synthetic\nA --> B")).toBeNull(); // unclosed group
   });
 
-  test("cycles degrade (back edges beyond the v1 router)", () => {
-    expect(flat("graph TD\nA --> B\nB --> A")).toBeNull();
+  test("cycles route a feedback edge", () => {
+    const out = flat("graph TD\nA --> B\nB --> A")!;
+    expect(out).not.toBeNull();
+    expect(out).toContain("◀");
   });
 
-  test("too wide for the terminal degrades", () => {
-    expect(flat("graph LR\nA[very long node label here] --> B[another remarkably long label]", 30)).toBeNull();
+  test("wide LR rotates before an extremely narrow canvas degrades", () => {
+    const body = "graph LR\nA[very long synthetic label here] --> B[another generated long label]";
+    expect(flat(body, 30)).not.toBeNull();
+    expect(flat(body, 15)).toBeNull();
   });
 
   test("degrade renders note + verbatim source, never an error", () => {

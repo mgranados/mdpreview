@@ -118,6 +118,7 @@ interface FlowEdge {
   to: string;
   label: string;
   arrow: boolean;
+  feedback: boolean;
 }
 
 interface Flow {
@@ -156,9 +157,47 @@ function wrapLabel(label: string, max = 18): string[] {
   return lines;
 }
 
+// Sequence diagrams can have many participants, so unlike flowchart nodes
+// their labels must obey the assigned column width even for a single long
+// token (references and state names are common in message text).
+function wrapLabelStrict(label: string, max: number): string[] {
+  max = Math.max(1, max);
+  const words = label.split(/\s+/).filter(Boolean);
+  if (words.length === 0) return [""];
+  const lines: string[] = [];
+  let cur = "";
+  const flush = () => {
+    if (cur) lines.push(cur);
+    cur = "";
+  };
+  for (const word of words) {
+    if (stringWidth(word) <= max) {
+      if (!cur) cur = word;
+      else if (stringWidth(cur) + 1 + stringWidth(word) <= max) cur += ` ${word}`;
+      else {
+        flush();
+        cur = word;
+      }
+      continue;
+    }
+    flush();
+    let chunk = "";
+    for (const ch of word) {
+      if (chunk && stringWidth(chunk) + stringWidth(ch) > max) {
+        lines.push(chunk);
+        chunk = ch;
+      } else chunk += ch;
+    }
+    cur = chunk;
+  }
+  flush();
+  return lines.length ? lines : [""];
+}
+
 function parseFlow(src: string[], dir: "TD" | "LR"): Flow | null {
   const nodes = new Map<string, FlowNode>();
   const edges: FlowEdge[] = [];
+  let groupDepth = 0;
 
   const ensure = (id: string, shape?: string): void => {
     let n = nodes.get(id);
@@ -177,7 +216,19 @@ function parseFlow(src: string[], dir: "TD" | "LR"): Flow | null {
     const line = rawLine.replace(/;$/, "");
     if (!line) continue;
     if (/^(classDef|class|style|linkStyle|click|accTitle|accDescr)\b/.test(line)) continue;
-    if (/^subgraph\b/.test(line) || line === "end") return null;
+    // Group frames are flattened for terminal layout, while their contents and
+    // topology remain intact. Nested direction hints do not change the global
+    // terminal orientation.
+    if (/^subgraph\b/.test(line)) {
+      groupDepth++;
+      continue;
+    }
+    if (/^direction\s+(?:TB|TD|BT|RL|LR)$/.test(line) && groupDepth > 0) continue;
+    if (line === "end" && groupDepth > 0) {
+      groupDepth--;
+      continue;
+    }
+    if (line === "end") return null;
 
     // a chain: group (edge group)*  where group = node (& node)*
     let rest = line;
@@ -206,39 +257,46 @@ function parseFlow(src: string[], dir: "TD" | "LR"): Flow | null {
       const arrow = gr.midArrow === ">" || gr.dotArrow === ">" || (gr.plain ?? "").endsWith(">");
       const next = readGroup();
       if (!next) return null;
-      for (const a of group) for (const b of next) edges.push({ from: a, to: b, label, arrow });
+      for (const a of group) {
+        for (const b of next) edges.push({ from: a, to: b, label, arrow, feedback: false });
+      }
       group = next;
     }
   }
-  if (nodes.size === 0) return null;
+  if (groupDepth !== 0 || nodes.size === 0) return null;
   return { dir, nodes, edges };
 }
 
 // ---- flowchart layout ----
 
-// Longest-path ranking. Returns null on self-loops and back edges — these
-// aren't routed, and degrading to source beats drawing them wrong.
-function rankNodes(f: Flow): Map<string, number> | null {
+// Longest-path ranking over an acyclic backbone. Edges that would close a
+// cycle are marked as feedback and routed around the outside of the diagram.
+function rankNodes(f: Flow): Map<string, number> {
+  const forward = new Map<string, string[]>();
+  for (const id of f.nodes.keys()) forward.set(id, []);
+  const reaches = (from: string, target: string, seen = new Set<string>()): boolean => {
+    if (from === target) return true;
+    if (seen.has(from)) return false;
+    seen.add(from);
+    return (forward.get(from) ?? []).some((next) => reaches(next, target, seen));
+  };
+  for (const e of f.edges) {
+    e.feedback = e.from === e.to || reaches(e.to, e.from);
+    if (!e.feedback) forward.get(e.from)!.push(e.to);
+  }
+
   const rank = new Map<string, number>();
   const preds = new Map<string, string[]>();
   for (const id of f.nodes.keys()) preds.set(id, []);
-  for (const e of f.edges) {
-    if (e.from === e.to) return null;
-    preds.get(e.to)?.push(e.from);
-  }
-  const visiting = new Set<string>();
+  for (const e of f.edges) if (!e.feedback) preds.get(e.to)?.push(e.from);
   const visit = (id: string): number => {
     if (rank.has(id)) return rank.get(id)!;
-    if (visiting.has(id)) return 0; // cycle — cut here, caught below
-    visiting.add(id);
     const ps = preds.get(id)!;
     const r = ps.length === 0 ? 0 : Math.max(...ps.map(visit)) + 1;
-    visiting.delete(id);
     rank.set(id, r);
     return r;
   };
   for (const id of f.nodes.keys()) visit(id);
-  for (const e of f.edges) if (rank.get(e.to)! <= rank.get(e.from)!) return null;
   return rank;
 }
 
@@ -308,6 +366,27 @@ function renderFlowTD(f: Flow, ranks: string[][], width: number): Line[] | null 
     const busY = yB + 2;
     const arrowY = t.y - 1;
     g.vline(yB + 1, yB + 1, exitX, DIAGRAM);
+
+    if (e.feedback) {
+      // Feedback climbs an outside lane and enters the target from its right,
+      // making the reversed direction clear without crossing ranked nodes.
+      const laneX = canvasW + 2 + lane++ * 2;
+      const targetY = t.y + Math.floor(t.h / 2);
+      const targetRight = t.x + t.w - 1;
+      g.line(exitX, busY, "└", DIAGRAM);
+      g.hline(exitX + 1, laneX - 1, busY, DIAGRAM);
+      g.line(laneX, busY, "┘", DIAGRAM);
+      g.vline(targetY + 1, busY - 1, laneX, DIAGRAM);
+      g.line(laneX, targetY, "┐", DIAGRAM);
+      g.hline(targetRight + 2, laneX - 1, targetY, DIAGRAM);
+      g.put(targetRight + 1, targetY, e.arrow ? "◀" : "─", DIAGRAM);
+      if (e.label) {
+        const available = Math.max(4, laneX - exitX - 2);
+        const lines = wrapLabelStrict(e.label, available);
+        lines.forEach((line, i) => g.text(Math.max(0, laneX - stringWidth(line)), busY + i, line, LABEL));
+      }
+      continue;
+    }
 
     if (t.rank === s.rank + 1) {
       if (exitX === entryX) {
@@ -383,16 +462,43 @@ function renderFlowLR(f: Flow, ranks: string[][], width: number): Line[] | null 
   const g = new Grid();
   drawNodes(g, f);
 
-  let bend = 0; // stagger the vertical segment of bent edges so they don't overlap
+  let bend = 0; // stagger vertical segments between adjacent ranks
+  let nextLaneY = canvasH + 2; // long/feedback edges stack below the ranks
   for (const e of f.edges) {
     const s = f.nodes.get(e.from)!;
     const t = f.nodes.get(e.to)!;
-    if (t.rank !== s.rank + 1) return null; // LR long edges aren't routed — degrade
     const y0 = s.y + Math.floor(s.h / 2);
     const y1 = t.y + Math.floor(t.h / 2);
     const x0 = s.x + s.w - 1; // source right border
     const x1 = t.x; // target left border
 
+    if (e.feedback || t.rank !== s.rank + 1) {
+      // Long LR edges use lanes below the ranks. This handles forward
+      // rank-skips, self-loops, and cycle-closing feedback without crossing
+      // node boxes.
+      const self = e.from === e.to;
+      const sourceX = self ? s.x + s.w - 2 : s.x + Math.floor(s.w / 2);
+      const targetX = self ? t.x + 1 : t.x + Math.floor(t.w / 2);
+      const sourceBottom = s.y + s.h - 1;
+      const targetBottom = t.y + t.h - 1;
+      const left = Math.min(sourceX, targetX);
+      const right = Math.max(sourceX, targetX);
+      const available = Math.max(4, right - left - 2);
+      const labelLines = e.label ? wrapLabelStrict(e.label, available) : [];
+      const laneY = nextLaneY;
+      nextLaneY += Math.max(2, labelLines.length);
+      g.vline(sourceBottom + 1, laneY - 1, sourceX, DIAGRAM);
+      g.line(sourceX, laneY, sourceX < targetX ? "└" : "┘", DIAGRAM);
+      g.hline(left + 1, right - 1, laneY, DIAGRAM);
+      g.line(targetX, laneY, sourceX < targetX ? "┘" : "└", DIAGRAM);
+      g.vline(targetBottom + 2, laneY - 1, targetX, DIAGRAM);
+      g.put(targetX, targetBottom + 1, e.arrow ? "▲" : "│", DIAGRAM);
+      labelLines.forEach((line, i) => {
+        const x = left + 1 + Math.max(0, Math.floor((right - left - stringWidth(line)) / 2));
+        g.text(x, laneY + i, line, LABEL);
+      });
+      continue;
+    }
     if (y0 === y1) {
       g.hline(x0 + 1, x1 - 2, y0, DIAGRAM);
       g.put(x1 - 1, y0, e.arrow ? "▶" : "─", DIAGRAM);
@@ -499,47 +605,116 @@ function noteBox(label: string): { lines: string[]; w: number } {
   return { lines, w: Math.max(...lines.map(stringWidth)) + 4 };
 }
 
-function renderSeq(seq: Seq, width: number): Line[] | null {
+function renderSeq(seq: Seq, width: number, forceStrictHeader = false): Line[] | null {
   const idx = new Map(seq.actors.map((a, i) => [a.id, i]));
-  const boxW = seq.actors.map((a) => stringWidth(a.label) + 4);
-  const msgs = seq.items.filter((i): i is Extract<SeqItem, { kind: "msg" }> => i.kind === "msg");
+  const actorCount = seq.actors.length;
   const maxNest = seq.maxNest;
+  const frameInset = maxNest > 0 ? 2 * (1 + 2 * maxNest) + 1 : 0;
+  const headerBudget = width - frameInset;
+  const boxesLayoutWidth = (widths: number[]): number => {
+    let center = Math.floor(widths[0]! / 2);
+    for (let i = 1; i < widths.length; i++) {
+      center += Math.ceil(widths[i - 1]! / 2) + Math.ceil(widths[i]! / 2) + 3;
+    }
+    return center + Math.ceil(widths[widths.length - 1]! / 2);
+  };
+  const naturalHeaderWidth = boxesLayoutWidth(seq.actors.map((a) => stringWidth(a.label) + 4));
+  // Keep existing single-line headers where they fit. For wide diagrams, give
+  // every participant an equal, bounded label column and grow boxes vertically.
+  const compressedHeader = naturalHeaderWidth > headerBudget;
+  const actorLabelWidth = compressedHeader
+    ? Math.floor((headerBudget - 4 * actorCount - 4 * (actorCount - 1)) / actorCount)
+    : Math.max(...seq.actors.map((a) => stringWidth(a.label)));
+  if (compressedHeader && actorLabelWidth < 4) return null;
+  let actorLines = seq.actors.map((a) =>
+    forceStrictHeader ? wrapLabelStrict(a.label, actorLabelWidth) : wrapLabel(a.label, actorLabelWidth),
+  );
+  let boxW = actorLines.map((lines) => Math.max(...lines.map(stringWidth)) + 4);
+  const wrappedHeaderWidth = () => boxesLayoutWidth(boxW);
+  // Prefer whole words; only split long tokens if their combined boxes still
+  // exceed the terminal after ordinary wrapping.
+  if (wrappedHeaderWidth() > headerBudget) {
+    actorLines = seq.actors.map((a) => wrapLabelStrict(a.label, actorLabelWidth));
+    boxW = actorLines.map((lines) => Math.max(...lines.map(stringWidth)) + 4);
+  }
+  const boxH = Math.max(...actorLines.map((lines) => lines.length)) + 2;
+  const msgs = seq.items.filter((i): i is Extract<SeqItem, { kind: "msg" }> => i.kind === "msg");
 
-  // lifeline x-centers: adjacent gaps fit their boxes, any direct message
-  // label, and any note hanging between the pair
-  const cx: number[] = [];
+  // Lifeline x-centers fit participant boxes and side notes. Message labels may
+  // expand those gaps when the natural layout fits; otherwise they wrap over
+  // a compact set of lifelines instead of forcing an arbitrarily wide canvas.
+  let cx: number[] = [];
   for (let i = 0; i < seq.actors.length; i++) {
     if (i === 0) {
       cx.push(Math.floor(boxW[0]! / 2));
       continue;
     }
     let x = cx[i - 1]! + Math.ceil(boxW[i - 1]! / 2) + Math.ceil(boxW[i]! / 2) + 3;
-    for (const msg of msgs) {
-      const a = idx.get(msg.from)!;
-      const b = idx.get(msg.to)!;
-      if (Math.max(a, b) === i && Math.abs(a - b) === 1 && msg.label) {
-        x = Math.max(x, cx[i - 1]! + stringWidth(msg.label) + 6);
-      }
-    }
     for (const it of seq.items) {
       if (it.kind !== "note" || it.side === "over") continue;
       if (idx.get(it.a)! === (it.side === "right" ? i - 1 : i)) x = Math.max(x, cx[i - 1]! + noteBox(it.label).w + 4);
     }
     cx.push(x);
   }
-  // labels spanning several lifelines widen every crossed gap evenly
+
+  const expanded = [...cx];
+  for (let i = 1; i < seq.actors.length; i++) {
+    expanded[i] = expanded[i - 1]! + (cx[i]! - cx[i - 1]!);
+    for (const msg of msgs) {
+      const a = idx.get(msg.from)!;
+      const b = idx.get(msg.to)!;
+      if (Math.max(a, b) === i && Math.abs(a - b) === 1 && msg.label) {
+        expanded[i] = Math.max(expanded[i]!, expanded[i - 1]! + stringWidth(msg.label) + 6);
+      }
+    }
+  }
   for (const msg of msgs) {
     const a = idx.get(msg.from)!;
     const b = idx.get(msg.to)!;
     const [lo, hi] = [Math.min(a, b), Math.max(a, b)];
     if (hi - lo >= 2 && msg.label) {
-      const need = stringWidth(msg.label) + 6 - (cx[hi]! - cx[lo]!);
+      const need = stringWidth(msg.label) + 6 - (expanded[hi]! - expanded[lo]!);
       if (need > 0) {
         const per = Math.ceil(need / (hi - lo));
-        for (let i = lo + 1; i < cx.length; i++) cx[i] = cx[i]! + per * (Math.min(i, hi) - lo);
+        for (let i = lo + 1; i < expanded.length; i++) expanded[i] = expanded[i]! + per * (Math.min(i, hi) - lo);
       }
     }
   }
+  // Preserve the spacious historical layout only when every unwrapped item
+  // fits too. Header width alone misses overlaid notes and self-message labels,
+  // which could otherwise make rendering fail at some *wider* widths.
+  const layoutRight = (positions: number[]): number => {
+    const outerPad = maxNest > 0 ? 1 + 2 * maxNest : 0;
+    const shift = maxNest > 0 ? outerPad + 1 : 0;
+    const px = positions.map((x) => x + shift);
+    let right = px[px.length - 1]! + Math.ceil(boxW[boxW.length - 1]! / 2) + outerPad;
+    let messageNumber = 0;
+    let depth = 0;
+    for (const it of seq.items) {
+      if (it.kind === "msg") {
+        const label = (seq.numbered ? `${++messageNumber}. ` : "") + it.label;
+        if (it.from === it.to) right = Math.max(right, px[idx.get(it.from)!]! + 5 + stringWidth(label));
+      } else if (it.kind === "note") {
+        const ai = idx.get(it.a)!;
+        const { w } = noteBox(it.label);
+        let x: number;
+        if (it.side === "right") x = px[ai]! + 2;
+        else if (it.side === "left") x = Math.max(0, px[ai]! - w - 2);
+        else {
+          const bi = it.b ? idx.get(it.b)! : ai;
+          x = Math.max(0, Math.floor((px[ai]! + px[bi]!) / 2) - Math.floor(w / 2));
+        }
+        right = Math.max(right, x + w);
+      } else if (it.kind === "open") {
+        const frameLeft = px[0]! - Math.floor(boxW[0]! / 2) - (1 + 2 * (maxNest - depth));
+        right = Math.max(right, frameLeft + 2 + stringWidth(` ${it.label} `));
+        depth++;
+      } else if (it.kind === "close") depth--;
+    }
+    return right;
+  };
+  if (!compressedHeader && layoutRight(expanded) <= width) cx = expanded;
+
   // frames need room left of the first lifeline: shift everything right
   const framePad = (depth: number) => 1 + 2 * (maxNest - depth);
   if (maxNest > 0) {
@@ -548,13 +723,15 @@ function renderSeq(seq: Seq, width: number): Line[] | null {
   }
 
   const g = new Grid();
-  seq.actors.forEach((a, i) => {
+  seq.actors.forEach((_, i) => {
     const x = cx[i]! - Math.floor(boxW[i]! / 2);
-    g.box(x, 0, boxW[i]!, 3, false, DIAGRAM);
-    g.text(x + 2, 1, a.label, {});
+    g.box(x, 0, boxW[i]!, boxH, false, DIAGRAM);
+    actorLines[i]!.forEach((line, j) => {
+      g.text(x + Math.floor((boxW[i]! - stringWidth(line)) / 2), 1 + j, line, {});
+    });
   });
 
-  let y = 3;
+  let y = boxH;
   const lifelinesAt = (yy: number) => seq.actors.forEach((_, i) => g.line(cx[i]!, yy, "│", theme.rule));
   const lifelines = () => lifelinesAt(y);
   const frameX = (depth: number): [number, number] => [
@@ -602,6 +779,7 @@ function renderSeq(seq: Seq, width: number): Line[] | null {
         const mid = Math.floor((cx[ai]! + cx[bi]!) / 2);
         x = Math.max(0, mid - Math.floor(w / 2));
       }
+      x = Math.min(x, Math.max(0, width - w));
       for (let k = 0; k < h; k++) lifelinesAt(y + k);
       g.box(x, y, w, h, false, LABEL);
       for (let yy = 1; yy < h - 1; yy++) for (let xx = 1; xx < w - 1; xx++) g.put(x + xx, y + yy, " ", {});
@@ -617,26 +795,48 @@ function renderSeq(seq: Seq, width: number): Line[] | null {
     const label = (seq.numbered ? `${++mi}. ` : "") + msg.label;
 
     if (a === b) {
-      // self message: a little loop out to the right of the lifeline
+      // Self message: a little loop beside the lifeline. Wrap long labels in
+      // the remaining canvas; if this actor is near the right edge, mirror the
+      // loop to use the larger space on the left.
+      const rightRoom = width - (cx[a]! + 5);
+      const leftRoom = cx[a]! - 5;
+      const right = rightRoom >= 4 || rightRoom >= leftRoom;
+      const labelLines = wrapLabelStrict(label, Math.max(4, right ? rightRoom : leftRoom));
+      for (const line of labelLines) {
+        lifelines();
+        g.text(right ? cx[a]! + 5 : Math.max(0, cx[a]! - 5 - stringWidth(line)), y, line, LABEL);
+        y++;
+      }
       lifelines();
-      g.text(cx[a]! + 5, y, label, LABEL);
+      if (right) {
+        g.hline(cx[a]! + 1, cx[a]! + 2, y, DIAGRAM);
+        g.line(cx[a]! + 3, y, "┐", DIAGRAM);
+      } else {
+        g.hline(cx[a]! - 2, cx[a]! - 1, y, DIAGRAM);
+        g.line(cx[a]! - 3, y, "┌", DIAGRAM);
+      }
       y++;
       lifelines();
-      g.hline(cx[a]! + 1, cx[a]! + 2, y, DIAGRAM);
-      g.line(cx[a]! + 3, y, "┐", DIAGRAM);
-      y++;
-      lifelines();
-      g.put(cx[a]! + 1, y, "◀", DIAGRAM);
-      g.hline(cx[a]! + 2, cx[a]! + 2, y, DIAGRAM);
-      g.line(cx[a]! + 3, y, "┘", DIAGRAM);
+      if (right) {
+        g.put(cx[a]! + 1, y, "◀", DIAGRAM);
+        g.hline(cx[a]! + 2, cx[a]! + 2, y, DIAGRAM);
+        g.line(cx[a]! + 3, y, "┘", DIAGRAM);
+      } else {
+        g.put(cx[a]! - 1, y, "▶", DIAGRAM);
+        g.hline(cx[a]! - 2, cx[a]! - 2, y, DIAGRAM);
+        g.line(cx[a]! - 3, y, "└", DIAGRAM);
+      }
       y++;
       continue;
     }
 
     const [lo, hi] = [Math.min(cx[a]!, cx[b]!), Math.max(cx[a]!, cx[b]!)];
-    lifelines();
-    if (label) g.text(lo + 1 + Math.floor((hi - lo - 1 - stringWidth(label)) / 2), y, label, msg.dashed ? LABEL : {});
-    y++;
+    const labelLines = wrapLabelStrict(label, Math.max(4, hi - lo - 2));
+    for (const line of labelLines) {
+      lifelines();
+      if (line) g.text(lo + 1 + Math.floor((hi - lo - 1 - stringWidth(line)) / 2), y, line, msg.dashed ? LABEL : {});
+      y++;
+    }
     lifelines();
     for (let x = lo + 1; x < hi; x++) g.put(x, y, msg.dashed ? "╌" : "─", DIAGRAM);
     g.put(cx[b]! > cx[a]! ? hi - 1 : lo + 1, y, cx[b]! > cx[a]! ? "▶" : "◀", DIAGRAM);
@@ -644,7 +844,8 @@ function renderSeq(seq: Seq, width: number): Line[] | null {
   }
   lifelines();
 
-  return g.w > width ? null : g.toLines();
+  if (g.w > width) return compressedHeader && !forceStrictHeader ? renderSeq(seq, width, true) : null;
+  return g.toLines();
 }
 
 // ---- pie charts ----
@@ -884,10 +1085,15 @@ export function mermaidToLines(text: string, width: number): Line[] | null {
     const f = parseFlow(rest, flowHead[1] === "LR" ? "LR" : "TD");
     if (!f) return null;
     const rank = rankNodes(f);
-    if (!rank) return null;
     for (const n of f.nodes.values()) n.rank = rank.get(n.id)!;
     const ranks = orderRanks(f, rank);
-    return f.dir === "LR" ? renderFlowLR(f, ranks, width) : renderFlowTD(f, ranks, width);
+    if (f.dir === "LR") {
+      const horizontal = renderFlowLR(f, ranks, width);
+      if (horizontal) return horizontal;
+      // Dense LR architectures often fit a terminal only when rotated. Keep
+      // the same topology and arrows, using TD as a responsive fallback.
+    }
+    return renderFlowTD(f, ranks, width);
   }
   if (/^sequenceDiagram\s*$/.test(first)) {
     const s = parseSeq(rest);
