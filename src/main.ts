@@ -9,9 +9,7 @@ import { detectBigMode, detectImageMode } from "./term.ts";
 import { type LoadedImage, collectImageSrcs, prepareImage, sniffImage } from "./image.ts";
 import { parseDocument } from "./parse.ts";
 import { runTui, runWatch } from "./tui.ts";
-import pkg from "../package.json" with { type: "json" };
-
-const VERSION = pkg.version; // single source of truth; inlined at compile time
+import { VERSION } from "./version.ts";
 
 const USAGE = `mdpreview — markdown, rendered honestly in your terminal
 

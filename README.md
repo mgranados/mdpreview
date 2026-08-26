@@ -21,10 +21,10 @@ mdpreview --tui --watch doc.md   # live preview, re-renders on save
 npm install -g @marttinn/mdpreview   # or try it first: npx @marttinn/mdpreview README.md
 ```
 
-Requires [Node](https://nodejs.org) ≥ 22.18 — no other runtime, no
-dependencies. (Node 22/23 print a one-line `ExperimentalWarning` about type
-stripping when running from a clone; the published package is plain JS and
-never does.)
+Requires [Node](https://nodejs.org) ≥ 18 — no other runtime, no
+dependencies. The published package is plain JS; tested on Node 18, 20, 22,
+and 25. (Running straight from a clone, `node src/main.ts`, needs Node ≥ 22.18
+for built-in TypeScript; on older Node use `npm run build && node dist/main.js`.)
 
 [Bun](https://bun.sh) ≥ 1.3.14 also works (`bunx @marttinn/mdpreview`) and
 unlocks one extra: JPEG/WebP/GIF images decoded via `Bun.Image` — see

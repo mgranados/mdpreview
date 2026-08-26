@@ -34,13 +34,14 @@
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "prepack": "npm run build",
+    "version": "node tools/sync-version.mjs && git add src/version.ts",
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
     "build:binary": "bun build --compile src/main.ts --outfile mdpreview"
   },
   "engines": {
-    "node": ">=22.18"
+    "node": ">=18"
   },
   "dependencies": {},
   "devDependencies": {

@@ -41,12 +41,15 @@ Exit code is non-zero on a missing or unreadable file.
 
 ## Working on the codebase
 
-- Runtime is **Node** (≥ 22.18; TypeScript runs via built-in type stripping,
-  so `src/` must stay free of enums, namespaces, and parameter properties —
-  `erasableSyntaxOnly` in tsconfig enforces it). `npm test` runs the suite
-  (vitest), `npm run typecheck` runs `tsc`, `npm run build` emits `dist/` (what
-  the published `bin` points at; `prepack` runs it). From a clone,
-  `node src/main.ts file.md` runs straight from source.
+- Runtime is **Node** (published package: ≥ 18, plain JS in `dist/`, which
+  `npm run build` emits and `prepack` refreshes; `bin` points there). From a
+  clone, `node src/main.ts file.md` runs straight from source on Node ≥ 22.18
+  via built-in type stripping — so `src/` must stay free of enums, namespaces,
+  and parameter properties (`erasableSyntaxOnly` in tsconfig enforces it), and
+  free of Node ≥ 20-only APIs. `npm test` runs the suite (vitest, needs Node ≥
+  20), `npm run typecheck` runs `tsc`.
+- `src/version.ts` is generated from `package.json` by `tools/sync-version.mjs`
+  (wired to the npm `version` hook; a smoke test fails on drift).
 - Bun is optional: the same code runs under `bun`, `bun test` works, and
   `bun run build:binary` compiles the standalone `./mdpreview` binary. Only
   use Bun APIs behind a feature check (see `bunTranscoder` in `src/image.ts`).

@@ -4,6 +4,13 @@ import { join } from "node:path";
 
 const MAIN = join(import.meta.dirname, "..", "src", "main.ts");
 import { render } from "../src/render/ansi.ts";
+import { VERSION } from "../src/version.ts";
+import { readFileSync } from "node:fs";
+
+test("src/version.ts matches package.json (run: node tools/sync-version.mjs)", () => {
+  const pkg = JSON.parse(readFileSync(join(import.meta.dirname, "..", "package.json"), "utf8"));
+  expect(VERSION).toBe(pkg.version);
+});
 
 test("render returns a string", () => {
   const out = render("# hi\n", { width: 80, color: false, hyperlinks: false });
