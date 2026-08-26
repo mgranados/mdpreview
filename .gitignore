@@ -3,3 +3,4 @@ mdpreview
 *.bun-build
 .DS_Store
 .claude/settings.local.json
+dist/

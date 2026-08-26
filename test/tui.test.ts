@@ -1,4 +1,5 @@
-import { describe, expect, test } from "bun:test";
+import { describe, expect, test } from "vitest";
+import { spawn } from "node:child_process";
 import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -110,21 +111,13 @@ describe("--watch", () => {
     const dir = mkdtempSync(join(tmpdir(), "mdpreview-watch-"));
     const file = join(dir, "doc.md");
     writeFileSync(file, "# Title\n\nFIRST-MARKER\n");
-    const proc = Bun.spawn(["bun", join(import.meta.dir, "..", "src", "main.ts"), "--watch", file], {
-      stdout: "pipe",
+    const proc = spawn(process.execPath, [join(import.meta.dirname, "..", "src", "main.ts"), "--watch", file], {
+      stdio: ["ignore", "pipe", "inherit"],
     });
-    // one continuous pump — racing reads against timers orphans a read()
-    // whose resolved chunk is then silently dropped
-    const reader = (proc.stdout as ReadableStream<Uint8Array>).getReader();
     let seen = "";
-    const pump = (async () => {
-      const dec = new TextDecoder();
-      for (;;) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        if (value) seen += dec.decode(value);
-      }
-    })();
+    proc.stdout.setEncoding("utf8");
+    proc.stdout.on("data", (c: string) => (seen += c));
+    const exited = new Promise<void>((resolve) => proc.on("close", () => resolve()));
     const waitFor = async (needle: string, ms: number) => {
       const deadline = Date.now() + ms;
       while (Date.now() < deadline && !seen.includes(needle)) {
@@ -138,8 +131,7 @@ describe("--watch", () => {
       expect(await waitFor("SECOND-MARKER", 4000)).toBe(true);
     } finally {
       proc.kill();
-      await proc.exited;
-      await pump.catch(() => {});
+      await exited;
     }
   }, 12000);
 });

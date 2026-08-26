@@ -16,8 +16,8 @@ already the right mode: **clean monochrome, wrapped to width, zero escape
 bytes.** No flags required.
 
 ```bash
-COLUMNS=100 ./mdpreview file.md        # render; capture and quote the result
-COLUMNS=100 ./mdpreview a.md b.md      # multiple files, `═══` banner between them
+COLUMNS=100 npx @marttinn/mdpreview file.md   # render; capture and quote the result
+COLUMNS=100 npx @marttinn/mdpreview a.md b.md # multiple files, `═══` banner between them
 ```
 
 What reads well as captured plain text: heading hierarchy, box-drawn tables,
@@ -41,14 +41,25 @@ Exit code is non-zero on a missing or unreadable file.
 
 ## Working on the codebase
 
-- Runtime is **Bun** (≥ 1.3.14), not Node. `bun test` runs the suite;
-  `bun run build` recompiles the `mdpreview` binary after `src/` changes.
+- Runtime is **Node** ≥ 22 — the policy is "every maintained Node line", so
+  bump `engines` when a line reaches end of life. The published package is
+  plain JS in `dist/` (`npm run build` emits it, `prepack` refreshes it, `bin`
+  points there). From a clone, `node src/main.ts file.md` runs straight from
+  source on Node ≥ 22.18 via built-in type stripping — so `src/` must stay free
+  of enums, namespaces, and parameter properties (`erasableSyntaxOnly` in
+  tsconfig enforces it). `npm test` runs the suite (vitest), `npm run typecheck`
+  runs `tsc`.
+- `src/version.ts` is generated from `package.json` by `tools/sync-version.mjs`
+  (wired to the npm `version` hook; a smoke test fails on drift).
+- Bun is optional: the same code runs under `bun`, `bun test` works, and
+  `bun run build:binary` compiles the standalone `./mdpreview` binary. Only
+  use Bun APIs behind a feature check (see `bunTranscoder` in `src/image.ts`).
 - Zero runtime dependencies (`"dependencies": {}`) — keep it that way; the
   parser, layout, renderer, diagram engine, pixel font, and PNG decoder are all
   in `src/`.
 - The h1 font data (`src/blockfont-data.ts`) is **generated** — edit
   `tools/make-blockfont.ts` and rerun it, never the data file by hand.
 - Rendering has golden tests (`test/golden/`). Intended output changes:
-  `UPDATE_GOLDEN=1 bun test`, then review the diff.
+  `UPDATE_GOLDEN=1 npm test`, then review the diff.
 - Untrusted input is sanitized at parse time (control/escape bytes stripped);
   keep that boundary intact when touching `src/parse.ts`.

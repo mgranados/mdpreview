@@ -1,14 +1,15 @@
-#!/usr/bin/env bun
-import { readFileSync } from "node:fs";
+#!/usr/bin/env node
+import { readFileSync, realpathSync } from "node:fs";
+import { readFile } from "node:fs/promises";
+import { text as streamText } from "node:stream/consumers";
+import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
 import { type RenderOpts, renderAst } from "./render/ansi.ts";
 import { detectBigMode, detectImageMode } from "./term.ts";
 import { type LoadedImage, collectImageSrcs, prepareImage, sniffImage } from "./image.ts";
 import { parseDocument } from "./parse.ts";
 import { runTui, runWatch } from "./tui.ts";
-import pkg from "../package.json" with { type: "json" };
-
-const VERSION = pkg.version; // single source of truth; inlined at compile time
+import { VERSION } from "./version.ts";
 
 const USAGE = `mdpreview — markdown, rendered honestly in your terminal
 
@@ -98,15 +99,20 @@ function resolveOpts(cli: Cli): RenderOpts {
 
 async function readInputs(files: string[]): Promise<Input[]> {
   if (files.length === 0 || (files.length === 1 && files[0] === "-")) {
-    return [{ name: "<stdin>", text: await Bun.stdin.text() }];
+    return [{ name: "<stdin>", text: await streamText(process.stdin) }];
   }
   const inputs: Input[] = [];
-  for (const f of files) {
-    const file = Bun.file(f);
-    if (!(await file.exists())) fail(`no such file: ${f}`);
-    inputs.push({ name: f, text: await file.text() });
-  }
+  for (const f of files) inputs.push({ name: f, text: await readInput(f) });
   return inputs;
+}
+
+async function readInput(f: string): Promise<string> {
+  try {
+    return await readFile(f, "utf8");
+  } catch (err) {
+    const code = (err as NodeJS.ErrnoException)?.code;
+    return fail(code === "ENOENT" ? `no such file: ${f}` : `cannot read ${f}${code ? ` (${code})` : ""}`);
+  }
 }
 
 const isUrl = (s: string) => /^https?:\/\//.test(s);
@@ -191,7 +197,7 @@ async function startTui(cli: Cli, opts: RenderOpts) {
     for (const f of cli.files) {
       // parsed once per render; the loader rebuild picks up new images on
       // --watch, and fetch/decode caches make it cheap on resize
-      const ast = parseDocument(await Bun.file(f).text());
+      const ast = parseDocument(await readInput(f));
       const loaderFor = await makeImageLoader([{ name: f, srcs: collectImageSrcs(ast) }], shared.images);
       if (cli.files.length > 1) {
         painted.push(banner(f, width));
@@ -219,7 +225,7 @@ async function main(argv: string[]) {
   if (cli.watch) {
     const file = cli.files.length === 1 && cli.files[0] !== "-" ? cli.files[0]! : fail("--watch needs exactly one file");
     return runWatch(file, opts.images === "kitty", async () => {
-      const ast = parseDocument(await Bun.file(file).text());
+      const ast = parseDocument(await readInput(file));
       const loaderFor = await makeImageLoader([{ name: file, srcs: collectImageSrcs(ast) }], opts.images);
       return renderAst(ast, { ...opts, loadImage: loaderFor(file) });
     });
@@ -238,8 +244,6 @@ async function main(argv: string[]) {
   }
   // process.stdout.write awaited to completion — NOT console.log (a large
   // write into a pipe is cut at the 64KB buffer when the process exits early)
-  // and NOT Bun.write(Bun.stdout, …) (restarts from offset 0 on a partial
-  // pipe write, duplicating output forever; observed on Bun 1.3.14)
   // EPIPE means the reader closed early (mdpreview … | head) — end quietly, not a crash
   process.stdout.on("error", (err: NodeJS.ErrnoException) => {
     if (err?.code === "EPIPE") process.exit(0);
@@ -253,4 +257,19 @@ async function main(argv: string[]) {
   });
 }
 
-if (import.meta.main) main(process.argv.slice(2));
+// entry check: import.meta.main where the runtime has it (Bun, Node ≥ 24.2 —
+// and the only thing that works inside a compiled Bun binary), else compare
+// the resolved script path — the npm bin symlink is realpath'd on both sides
+function isMain(): boolean {
+  const meta = import.meta as ImportMeta & { main?: boolean };
+  if (typeof meta.main === "boolean") return meta.main;
+  const argv1 = process.argv[1];
+  if (!argv1) return false;
+  try {
+    return realpathSync(argv1) === realpathSync(fileURLToPath(import.meta.url));
+  } catch {
+    return false;
+  }
+}
+
+if (isMain()) main(process.argv.slice(2));

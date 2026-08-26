@@ -1,4 +1,4 @@
-import { describe, expect, test } from "bun:test";
+import { describe, expect, test } from "vitest";
 import { parseDocument } from "../src/parse.ts";
 import { layoutDocument, spansWidth } from "../src/layout.ts";
 import { corpusFiles } from "./golden.ts";

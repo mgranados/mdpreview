@@ -18,13 +18,13 @@ mdpreview --tui --watch doc.md   # live preview, re-renders on save
 ## Install
 
 ```
-bun install -g @marttinn/mdpreview   # or try it first: bunx @marttinn/mdpreview README.md
+npm install -g @marttinn/mdpreview   # or try it first: npx @marttinn/mdpreview README.md
 ```
 
-Requires [Bun](https://bun.sh) ≥ 1.3.14 — mdpreview runs on the Bun runtime.
-Installing via `npm` works too, but npm will **not** install Bun for you.
+Requires [Node](https://nodejs.org) ≥ 22. Also runs on [Bun](https://bun.sh),
+which adds JPEG/WebP/GIF image decoding (Node renders PNG only).
 
-Or build a standalone binary from a clone: `bun run build` → `./mdpreview`.
+Or build a standalone binary from a clone: `bun run build:binary` → `./mdpreview`.
 
 ## What renders
 
@@ -43,7 +43,7 @@ Or build a standalone binary from a clone: `bun run build` → `./mdpreview`.
 ## Zero dependencies
 
 `"dependencies": {}` — parser, layout, renderer, diagrams, and pixel font are
-all in this repo, on the Bun stdlib alone (needs Bun ≥ 1.3.14). Safe on
+all in this repo, on the Node stdlib alone. Safe on
 untrusted files: terminal-escape bytes are stripped at parse time.
 
 ## Credits
@@ -52,10 +52,10 @@ untrusted files: terminal-escape bytes are stripped at parse time.
   the real pixels — mdpreview base64-wraps the bytes in the terminal's graphics
   protocol ([kitty graphics](https://sw.kovidgoyal.net/kitty/graphics-protocol/),
   [iTerm2 inline images](https://iterm2.com/documentation-images.html)) and the
-  terminal decodes them. [`Bun.Image`](https://bun.sh/blog/bun-v1.4) (built into
-  Bun ≥ 1.3.14) is the supporting player: it transcodes JPEG/WebP → PNG for
-  kitty (which is PNG-only) and decodes any format to pixels for the universal
-  sextant cell-art fallback — both with zero npm dependencies.
+  terminal decodes them. PNGs are decoded in-repo for the universal sextant
+  cell-art fallback; under Bun, [`Bun.Image`](https://bun.sh/blog/bun-v1.4)
+  also transcodes JPEG/WebP → PNG for kitty (which is PNG-only) and decodes
+  them for cell art — still zero npm dependencies.
 - **Big-heading font**: clR5×10 from the [Schumacher "clean" bitmap family](https://gitlab.freedesktop.org/xorg/font/schumacher-misc),
   © 1989 Dale Schumacher, freely redistributable. Embedded as generated bitmap
   data (`tools/make-blockfont.ts`), drawn as half-blocks with edge-collision
