@@ -35,9 +35,10 @@ Or build a standalone binary from a clone: `bun run build` → `./mdpreview`.
   or as universal cell-art mosaics — including inside the pager (`--images`)
 - **Tables** become box-drawn aligned grids; **links** clickable text (OSC 8);
   paragraphs reflow to your width
-- **Mermaid** flowcharts, sequence diagrams (loop/alt frames, notes), pie
-  charts, and git graphs draw as diagrams, laid out by
-  mdpreview's own engine — no headless browser
+- **Mermaid** flowcharts (flattened subgraphs, long links, feedback cycles),
+  responsive sequence diagrams (loop/alt frames, notes), pie charts, and git
+  graphs draw as diagrams, laid out by mdpreview's own engine — no headless
+  browser
 
 ## Zero dependencies
 

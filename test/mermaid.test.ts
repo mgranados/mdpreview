@@ -52,6 +52,100 @@ describe("mermaid flowcharts", () => {
     const out = flat("graph TD\nA --> B --> C\nA & B --> D");
     expect(out).not.toBeNull();
   });
+
+  test("grouped LR architecture routes long and feedback edges responsively", () => {
+    const body = [
+      "flowchart LR",
+      "subgraph Sky [Synthetic Sky Sensors]",
+      "A[Aurora Probe] --> B[Borealis Queue]",
+      "end",
+      "subgraph Lab [Synthetic Research Lab]",
+      "C[Comet Classifier] --> D[Deep Space Archive]",
+      "end",
+      "B --> C",
+      "A --> D",
+      "D --> B",
+    ].join("\n");
+    const narrow = flat(body, 90)!;
+    expect(narrow).not.toBeNull();
+    expect(narrow).toContain("Aurora Probe");
+    expect(narrow).toContain("◀"); // TD fallback routes cycle-closing feedback from the side
+    const wide = flat(body, 300)!;
+    expect(wide).toContain("▲"); // LR feedback returns through a lane below the ranks
+  });
+
+  test("LR self-loop uses an outside feedback lane", () => {
+    const out = flat("flowchart LR\nA[Asteroid Buffer] --> A", 80)!;
+    expect(out).not.toBeNull();
+    expect(out).toContain("▲");
+  });
+
+  test("fan-in from uneven-height siblings stays connected", () => {
+    const out = flat([
+      "flowchart TD",
+      "A --> B[Short]",
+      "A --> C[This node wraps onto two lines and then some more text]",
+      "B --> D[Target]",
+      "C --> D",
+      "A --> E[Mid size label]",
+      "E --> D",
+    ].join("\n"), 55)!;
+    // the bus runs under the whole rank, so the short siblings' strokes reach
+    // it without crossing the tall box in between
+    expect(out).toContain("└────────────────────┘"); // C's bottom border is intact
+    expect(out).toContain("\n    └──────────────────┴───┬──────────────────┘\n                           ▼");
+  });
+
+  test("feedback labels ride the return bus instead of stacking over the next rank", () => {
+    const out = flat("graph TD\nA --> B --> C\nC -- retry --> A")!;
+    expect(out).toContain("│ retry");
+    expect(out).not.toMatch(/retr\n/);
+    const wide = flat("graph TD\nA --> B --> C[Comet Classifier]\nC -- retry --> A")!;
+    expect(wide).toMatch(/└─+ retry ─+┘/);
+  });
+
+  test("feedback into a target with a sibling to its right enters from above", () => {
+    const out = flat("graph TD\nA --> B\nA --> C\nB --> D\nC --> D\nD --> B")!;
+    expect(out).toContain("│ B │   │ C │"); // no line drawn through C
+    expect(out).toContain("├───────┼────┐"); // the lane joins B's entry on its own row
+  });
+
+  test("LR lanes reach the ranks through empty space, never through a stacked sibling", () => {
+    const out = flat("flowchart LR\nA --> B\nA --> C\nB --> A")!;
+    const rows = out.split("\n");
+    const c = rows.findIndex((l) => l.includes("│ C │"));
+    expect(rows[c - 1]).toMatch(/┌───┐$/);
+    expect(rows[c + 1]).toMatch(/└───┘$/);
+    expect(out).toContain("▼"); // B is topmost, so its feedback runs above the ranks
+  });
+
+  test("lanes sharing a node keep separate ports and labels", () => {
+    const out = flat("flowchart LR\nA --> B\nB --> C\nA --> C\nC --> A")!;
+    expect(out.match(/▲/g)).toHaveLength(2);
+    expect(out).not.toContain("├"); // the two lanes never fuse
+    expect(flat("flowchart LR\nA -->|retry| A")).toContain("└─┘ retry");
+    expect(flat("graph LR\nA --> B --> C\nA -- skip --> C")).toContain("└────── skip ───────┘");
+  });
+
+  test("lane labels don't widen the rank gap or force the TD fallback", () => {
+    const out = flat("flowchart LR\nA --> B\nB --> C\nB -->|a very long feedback label that inflates the gap| A", 40)!;
+    expect(out).toContain("▲"); // still LR
+    expect(out).toContain("│ A │────▶│ B │────▶│ C │");
+    expect(out).toContain("a very long feedback label that");
+  });
+
+  test("an edge to a subgraph id degrades instead of inventing a node", () => {
+    expect(flat("flowchart TD\nsubgraph Sky [Sky Sensors]\nA --> B\nend\nC --> Sky")).toBeNull();
+  });
+
+  test("long chains rank without recursion, whichever way they are declared", () => {
+    const n = 6000;
+    const lines = ["graph TD"];
+    for (let i = n; i >= 1; i--) lines.push(`N${i} --> N${i + 1}`);
+    const out = flat(lines.join("\n"), 40)!;
+    expect(out).not.toBeNull();
+    expect(out.split("\n").length).toBe(6 * n + 3);
+  });
 });
 
 describe("mermaid sequence diagrams", () => {
@@ -65,6 +159,84 @@ describe("mermaid sequence diagrams", () => {
     expect(out).toContain("╌"); // dashed reply
     expect(out).toContain("◀");
     expect(out).toContain("3. think"); // self-message
+  });
+
+  test("many long participant and message labels wrap to terminal width", () => {
+    const body = [
+      "sequenceDiagram",
+      "actor Hub as Observatory Controller",
+      "actor Crew as Field Research Team",
+      "participant Intake as Sensor Intake Gateway",
+      "participant Filter as Signal Filter Engine",
+      "participant Catalog as Specimen Catalog",
+      "participant Archive as Cold Data Archive",
+      "participant Relay as Orbital Relay Station",
+      "participant Lab as Remote Analysis Laboratory",
+      "participant Output as Research Results Portal",
+      "Note over Intake,Output: SYNTHETIC SAMPLE RUN",
+      "Output->>Relay: 1 · TRANSMIT · Batch QUARANTINED_FOR_REVIEW",
+      "Relay->>Archive: 2 · STORE · Preserve generated fixture payload",
+      "Archive-->>Hub: 3 · RESULT · Synthetic run complete",
+    ].join("\n");
+    const out = flat(body, 160)!;
+    expect(out).not.toBeNull();
+    expect(out).toContain("Observatory");
+    expect(out).toContain("QUARANTIN"); // long tokens split instead of widening the canvas
+    expect(out).toContain("╌");
+    expect(Math.max(...out.split("\n").map((line) => line.length))).toBeLessThanOrEqual(160);
+  });
+
+  test("frames and long self-messages stay inside a compact canvas", () => {
+    const body = [
+      "sequenceDiagram",
+      "participant A as Aurora Sensor Array",
+      "participant B as Borealis Sampler",
+      "participant C as Comet Classification Engine",
+      "participant D as Deep Space Buffer",
+      "participant E as Eclipse Research Archive",
+      "participant F as Flight Results Console",
+      "Note over A,F: GENERATED TELEMETRY EXERCISE",
+      "loop periodic synthetic scan",
+      "D->>D: Reclassify SPECTROMETER_CALIBRATION_REQUIRED sample batch",
+      "D-->>A: Return generated observation summary",
+      "end",
+    ].join("\n");
+    const out = flat(body, 96)!;
+    expect(out).not.toBeNull();
+    // the long token wraps beside its lifeline, never over a neighbour's
+    expect(out.replace(/[\s│]/g, "")).toContain("SPECTROMETER_CALIBRATION_REQUIRED");
+    expect(out).toContain(" loop periodic synthetic scan ");
+    expect(Math.max(...out.split("\n").map((line) => line.length))).toBeLessThanOrEqual(96);
+  });
+
+  test("participant boxes distinguish an external caller from a service group", () => {
+    const body = [
+      "sequenceDiagram",
+      "participant Client as Aurora Client",
+      "box Nebula Core",
+      "participant Router as Orbit Router",
+      "participant Catalog as Star Catalog",
+      "participant Monitor as Signal Monitor",
+      "participant Store as Comet Store",
+      "end",
+      "Client->>Router: Find waypoint",
+      "Router->>Router: Validate request",
+      "Router->>Catalog: Resolve waypoint",
+      "Catalog->>Store: Find eligible star record",
+      "Store-->>Catalog: Return catalog result",
+      "alt Waypoint accepted",
+      "Router->>Monitor: Record successful lookup",
+      "else Waypoint blocked",
+      "Router->>Monitor: Record waypoint issue",
+      "end",
+    ].join("\n");
+    const out = flat(body, 180)!;
+    expect(out).not.toBeNull();
+    expect(out).toContain(" Nebula Core ");
+    expect(out).toContain("Aurora Client");
+    expect(out).toContain(" alt Waypoint accepted ");
+    expect(out).toContain(" else Waypoint blocked ");
+    expect(Math.max(...out.split("\n").map((line) => line.length))).toBeLessThanOrEqual(180);
   });
 });
 
@@ -91,9 +263,71 @@ describe("mermaid sequence frames and notes", () => {
     expect(over).toContain("spans both");
   });
 
+  test("layout measures every width exactly: no holes, no overflow", () => {
+    const bodies = [
+      "sequenceDiagram\nparticipant A\nparticipant B\nloop check\nA->>B: a fairly long message label here\nend",
+      "sequenceDiagram\nparticipant A as Aaaaaaaaaaaa\nparticipant B as Bb Bb Bb Bb Bb\nparticipant C as Cc Cc Cc Cc Cc\nNote right of A: some longer note\nA->>B: hi",
+      "sequenceDiagram\nparticipant A as Alpha Service\nparticipant B as Beta Service\nparticipant C as Gamma Service\nloop every tick\nA->>B: ping\nB-->>A: pong\nend\nA->>C: done",
+      "sequenceDiagram\nbox Core\nparticipant A as Alpha\nparticipant B as Beta\nend\nparticipant C as Gamma\nA->>B: a fairly long message label that expands the gap\nB->>C: ok",
+      "sequenceDiagram\nloop x\nA->>B: hi\nB->>B: a long self message on the last actor\nend",
+      "sequenceDiagram\nA->>B: hi\nNote left of A: a note on the far left side\nalt the request is authenticated and the session is valid\nB-->>A: ok\nelse otherwise something else entirely happens\nB-->>A: no\nend",
+    ];
+    for (const body of bodies) {
+      let fitFrom = -1;
+      for (let w = 24; w <= 120; w++) {
+        const out = flat(body, w);
+        if (out === null) {
+          expect(fitFrom).toBe(-1); // once it fits, wider must fit too
+          continue;
+        }
+        if (fitFrom < 0) fitFrom = w;
+        for (const line of out.split("\n")) expect(line.length).toBeLessThanOrEqual(w);
+      }
+      expect(fitFrom).toBeGreaterThan(0);
+    }
+  });
+
+  test("participant boxes enclose every member, adjacent boxes keep apart", () => {
+    // a box lists participants it groups, declared earlier or not
+    const out = flat("sequenceDiagram\nparticipant A\nbox Core\nparticipant A\nparticipant B\nend\nA->>B: hi", 40)!;
+    expect(out).toContain("│ │ A │    │ B │ │");
+    expect(flat("sequenceDiagram\nparticipant A\nparticipant B\nbox Core\nparticipant A\nparticipant B\nend\nA->>B: hi")).not.toBeNull();
+    const two = flat("sequenceDiagram\nbox Left\nparticipant A as Alpha\nend\nbox Right\nparticipant B as Beta\nparticipant C as Gamma\nend\nA->>B: hi\nB->>C: yo")!;
+    expect(two).toContain("┌─ Left ────┐ ┌─ Right ─");
+    // the colour token is mermaid's, not part of the title
+    expect(flat("sequenceDiagram\nbox transparent Nebula Core\nparticipant A\nend\nA->>A: hi")).toContain("┌─ Nebula Core ─┐");
+    expect(flat("sequenceDiagram\nbox rgb(33,66,99) Nebula Core\nparticipant A\nend\nA->>A: hi")).toContain("┌─ Nebula Core ─┐");
+    // a title wider than the terminal wraps inside the frame instead of degrading
+    const long = flat("sequenceDiagram\nbox This Is A Rather Long Group Label Indeed\nparticipant A\nend\nA->>A: hi", 40)!;
+    expect(long).toContain("│ Indeed");
+  });
+
+  test("self-message labels wrap into their own gap, mirrored when the left has more room", () => {
+    const body = [
+      "sequenceDiagram",
+      "participant A as Alpha Service",
+      "participant B as Beta Service",
+      "participant C as Gamma Service",
+      "participant D as Delta Service",
+      "D->>D: Reclassify the sample batch and notify everyone about it",
+      "A->>B: hi",
+    ].join("\n");
+    const out = flat(body, 80)!;
+    expect(out).toContain("Reclassify the"); // words, not 4-column shreds
+    expect(out).toContain("▶│"); // the loop mirrored to the left of D
+    for (const line of out.split("\n").slice(3)) expect(line).toMatch(/^\s+│/); // no label over A's lifeline
+    // inside a frame the label stays inside the frame
+    const rows = flat("sequenceDiagram\nloop x\nA->>B: hi\nB->>B: a long self message on the last actor\nend", 30)!.split("\n");
+    const top = rows.findIndex((l) => l.includes(" loop x "));
+    const bottom = rows.findIndex((l, i) => i > top && l.startsWith("└"));
+    expect(bottom).toBeGreaterThan(top + 8); // the label wrapped into several rows
+    for (const line of rows.slice(top + 1, bottom)) expect(line).toMatch(/│$/);
+  });
+
   test("activations tolerated, unknown blocks still degrade", () => {
     expect(flat("sequenceDiagram\nA->>+B: hi\nactivate B\nB-->>-A: ok\ndeactivate B")).not.toBeNull();
     expect(flat("sequenceDiagram\nA->>B: hi\npar one\nend")).toBeNull();
+    expect(flat("sequenceDiagram\nbox Group\nparticipant A\nA->>B: hi\nend")).toBeNull();
     expect(flat("sequenceDiagram\nA->>B: hi\nend")).toBeNull(); // unbalanced end
   });
 });
@@ -142,15 +376,19 @@ describe("degrade paths", () => {
   test("unsupported diagram types return null", () => {
     expect(flat("gantt\n  a : 1, 2")).toBeNull();
     expect(flat("stateDiagram-v2\n[*] --> Still")).toBeNull();
-    expect(flat("graph TD\nsubgraph one\nA --> B\nend")).toBeNull();
+    expect(flat("graph TD\nsubgraph synthetic\nA --> B")).toBeNull(); // unclosed group
   });
 
-  test("cycles degrade (back edges beyond the v1 router)", () => {
-    expect(flat("graph TD\nA --> B\nB --> A")).toBeNull();
+  test("cycles route a feedback edge", () => {
+    const out = flat("graph TD\nA --> B\nB --> A")!;
+    expect(out).not.toBeNull();
+    expect(out).toContain("◀");
   });
 
-  test("too wide for the terminal degrades", () => {
-    expect(flat("graph LR\nA[very long node label here] --> B[another remarkably long label]", 30)).toBeNull();
+  test("wide LR rotates before an extremely narrow canvas degrades", () => {
+    const body = "graph LR\nA[very long synthetic label here] --> B[another generated long label]";
+    expect(flat(body, 30)).not.toBeNull();
+    expect(flat(body, 15)).toBeNull();
   });
 
   test("degrade renders note + verbatim source, never an error", () => {
