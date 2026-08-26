@@ -41,7 +41,7 @@
     "build:binary": "bun build --compile src/main.ts --outfile mdpreview"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=22"
   },
   "dependencies": {},
   "devDependencies": {
