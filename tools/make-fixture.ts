@@ -55,7 +55,7 @@ const png = Buffer.concat([
   chunk("IEND", new Uint8Array(0)),
 ]);
 
-const dir = join(import.meta.dir, "..", "test", "fixtures");
+const dir = join(import.meta.dirname, "..", "test", "fixtures");
 mkdirSync(dir, { recursive: true });
 writeFileSync(join(dir, "gradient.png"), png);
 console.log(`wrote test/fixtures/gradient.png (${png.length} bytes, ${W}x${H})`);

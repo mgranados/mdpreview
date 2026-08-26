@@ -1,4 +1,4 @@
-import { describe, expect, test } from "bun:test";
+import { describe, expect, test } from "vitest";
 import { blockText } from "../src/blockfont.ts";
 import { GLYPHS } from "../src/blockfont-data.ts";
 import { render } from "../src/render/ansi.ts";

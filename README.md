@@ -18,13 +18,18 @@ mdpreview --tui --watch doc.md   # live preview, re-renders on save
 ## Install
 
 ```
-bun install -g @marttinn/mdpreview   # or try it first: bunx @marttinn/mdpreview README.md
+npm install -g @marttinn/mdpreview   # or try it first: npx @marttinn/mdpreview README.md
 ```
 
-Requires [Bun](https://bun.sh) ≥ 1.3.14 — mdpreview runs on the Bun runtime.
-Installing via `npm` works too, but npm will **not** install Bun for you.
+Requires [Node](https://nodejs.org) ≥ 22.18 — no other runtime, no
+dependencies. (Node 22/23 print a one-line `ExperimentalWarning` about type
+stripping when running from a clone; the published package is plain JS and
+never does.)
 
-Or build a standalone binary from a clone: `bun run build` → `./mdpreview`.
+[Bun](https://bun.sh) ≥ 1.3.14 also works (`bunx @marttinn/mdpreview`) and
+unlocks one extra: JPEG/WebP/GIF images decoded via `Bun.Image` — see
+[Images](#images-by-runtime). A standalone binary can be built from a clone
+with `bun run build:binary` → `./mdpreview`.
 
 ## What renders
 
@@ -42,9 +47,21 @@ Or build a standalone binary from a clone: `bun run build` → `./mdpreview`.
 
 ## Zero dependencies
 
-`"dependencies": {}` — parser, layout, renderer, diagrams, and pixel font are
-all in this repo, on the Bun stdlib alone (needs Bun ≥ 1.3.14). Safe on
-untrusted files: terminal-escape bytes are stripped at parse time.
+`"dependencies": {}` — parser, layout, renderer, diagrams, pixel font, and
+PNG decoder are all in this repo, on the Node stdlib alone. Safe on untrusted
+files: terminal-escape bytes are stripped at parse time.
+
+## Images by runtime
+
+| | PNG | JPEG / WebP / GIF |
+|---|---|---|
+| kitty / Ghostty (`--images=kitty`) | pixels | Node: placeholder · Bun: transcoded to PNG, pixels |
+| iTerm2 / WezTerm (`--images=iterm`) | pixels | pixels (the terminal decodes) |
+| everywhere else + `--tui` (`--images=ascii`) | cell art | Node: placeholder · Bun: cell art |
+
+kitty's protocol is PNG-only and cell art needs decoded pixels; mdpreview
+decodes PNG itself and, when running under Bun, uses `Bun.Image` for the other
+formats. Under Node those degrade to the `[image: alt]` placeholder.
 
 ## Credits
 
@@ -52,10 +69,11 @@ untrusted files: terminal-escape bytes are stripped at parse time.
   the real pixels — mdpreview base64-wraps the bytes in the terminal's graphics
   protocol ([kitty graphics](https://sw.kovidgoyal.net/kitty/graphics-protocol/),
   [iTerm2 inline images](https://iterm2.com/documentation-images.html)) and the
-  terminal decodes them. [`Bun.Image`](https://bun.sh/blog/bun-v1.4) (built into
-  Bun ≥ 1.3.14) is the supporting player: it transcodes JPEG/WebP → PNG for
-  kitty (which is PNG-only) and decodes any format to pixels for the universal
-  sextant cell-art fallback — both with zero npm dependencies.
+  terminal decodes them. PNGs are decoded in-repo (`node:zlib` + a spec
+  unfilter) for the universal sextant cell-art fallback; under Bun,
+  [`Bun.Image`](https://bun.sh/blog/bun-v1.4) additionally transcodes
+  JPEG/WebP/GIF → PNG for kitty (which is PNG-only) and for cell art — still
+  zero npm dependencies.
 - **Big-heading font**: clR5×10 from the [Schumacher "clean" bitmap family](https://gitlab.freedesktop.org/xorg/font/schumacher-misc),
   © 1989 Dale Schumacher, freely redistributable. Embedded as generated bitmap
   data (`tools/make-blockfont.ts`), drawn as half-blocks with edge-collision

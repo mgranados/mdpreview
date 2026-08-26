@@ -2,6 +2,7 @@
 // render can be screenshotted and reviewed by eye. Handles exactly the escape
 // subset mdpreview emits: SGR (1,2,3,4,9,38;5;n,48;5;n,0) and OSC 8 hyperlinks.
 
+import { text as streamText } from "node:stream/consumers";
 const BASIC = [
   "#000000", "#cc0000", "#4e9a06", "#c4a000", "#3465a4", "#75507b", "#06989a", "#d3d7cf",
   "#555753", "#ef2929", "#8ae234", "#fce94f", "#729fcf", "#ad7fa8", "#34e2e2", "#eeeeec",
@@ -54,8 +55,7 @@ function spanFor(text: string, st: State): string {
   return out;
 }
 
-// Bun.stdin, not process.stdin iteration — the latter truncates at 64KB on pipes
-let input = await Bun.stdin.text();
+let input = await streamText(process.stdin);
 // big-heading previews: DECDHL bottom halves are the top half repeated — drop
 // them; render the ESC#3 top (or an OSC 66 payload) at 2em instead.
 input = input.replace(/\x1b#4[^\n]*\n?/g, "").replace(/\x1b]66;[^;]*;([^\x07\x1b]*)\x07\n?/g, "\x1b#3$1\n");

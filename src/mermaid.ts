@@ -1320,6 +1320,20 @@ function parseGit(src: string[]): GitEvent[] | null {
   return events.length ? events : null;
 }
 
+// FNV-1a 32-bit with a murmur3 finalizer: a stable, runtime-independent hash
+// for the fake commit ids (the finalizer keeps "commit-1"/"commit-2" from
+// sharing most of their hex digits).
+function fnv1a(s: string): number {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 0x01000193);
+  h ^= h >>> 16;
+  h = Math.imul(h, 0x85ebca6b);
+  h ^= h >>> 13;
+  h = Math.imul(h, 0xc2b2ae35);
+  h ^= h >>> 16;
+  return h >>> 0;
+}
+
 // Rails, one row per branch, time flowing right; ● commits colored per lane,
 // forks drop down from the parent, merges climb back with box corners.
 function renderGit(events: GitEvent[], width: number): Line[] | null {
@@ -1327,7 +1341,7 @@ function renderGit(events: GitEvent[], width: number): Line[] | null {
   const fork = new Map<string, { from: string; x: number }>();
   interface Node { branch: string; col: number; id: string; tag?: string; mergeFrom?: string; mergeFromX?: number }
   // deterministic mermaid-style short hashes (real randomness would churn output)
-  const autoId = (col: number) => (Bun.hash(`commit-${col}`) as bigint).toString(16).padStart(4, "0").slice(0, 4);
+  const autoId = (col: number) => fnv1a(`commit-${col}`).toString(16).padStart(4, "0").slice(0, 4);
   const nodes: Node[] = [];
   let cur = "main";
   let cols = 0;

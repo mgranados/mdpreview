@@ -38,12 +38,17 @@ export class Pager {
   matches: number[] = [];
   matchIdx = -1;
 
-  constructor(
-    public doc: Doc,
-    public rows: number, // viewport height, status bar excluded
-    public cols: number,
-    public title: string,
-  ) {}
+  doc: Doc;
+  rows: number; // viewport height, status bar excluded
+  cols: number;
+  title: string;
+
+  constructor(doc: Doc, rows: number, cols: number, title: string) {
+    this.doc = doc;
+    this.rows = rows;
+    this.cols = cols;
+    this.title = title;
+  }
 
   private max(): number {
     return Math.max(0, this.doc.painted.length - this.rows);

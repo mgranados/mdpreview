@@ -1,4 +1,4 @@
-import { describe, expect, test } from "bun:test";
+import { describe, expect, test } from "vitest";
 import { mermaidToLines } from "../src/mermaid.ts";
 import { render } from "../src/render/ansi.ts";
 

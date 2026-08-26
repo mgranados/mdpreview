@@ -1,9 +1,9 @@
-import { expect } from "bun:test";
+import { expect } from "vitest";
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 
-const GOLDEN_DIR = join(import.meta.dir, "golden");
-const CORPUS_DIR = join(import.meta.dir, "corpus");
+const GOLDEN_DIR = join(import.meta.dirname, "golden");
+const CORPUS_DIR = join(import.meta.dirname, "corpus");
 
 export function corpusFiles(): { name: string; text: string }[] {
   return readdirSync(CORPUS_DIR)
@@ -24,7 +24,7 @@ export function expectGolden(name: string, actual: string) {
   try {
     expected = readFileSync(path, "utf8");
   } catch {
-    throw new Error(`missing golden ${name} — run: UPDATE_GOLDEN=1 bun test`);
+    throw new Error(`missing golden ${name} — run: UPDATE_GOLDEN=1 npm test`);
   }
   expect(actual).toBe(expected);
 }

@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { inflateSync } from "node:zlib";
 import type { Block, Inline } from "./types.ts";
 
@@ -88,36 +89,55 @@ export function itermImageEscape(data: Uint8Array, cols: number): string {
   return `\x1b]1337;File=inline=1;size=${data.length};width=${cols};preserveAspectRatio=1:${b64}\x07`;
 }
 
-// ---- decoding (async — Bun.Image; runs in the prefetch phase only) ----
+// ---- decoding (async; runs in the prefetch phase only) ----
+//
+// PNG is decoded here in pure JS (node:zlib inflate + spec unfilter), so the
+// cell-art mode needs no native image library. Other formats (JPEG, WebP,
+// GIF) are only decodable when an optional transcoder is present — under Bun,
+// Bun.Image is picked up automatically; under Node they degrade to the
+// placeholder in ascii mode and to a PNG-only kitty payload.
 
-// Open with Bun.Image and downscale preserving aspect: cap the width (for
-// decode) or the longest side (for transcode). Resize is lazy until encoded.
-async function openScaled(data: Uint8Array, cap: number, axis: "width" | "long") {
-  let im = new (Bun as any).Image(data);
-  const meta = await im.metadata();
-  const dim = axis === "width" ? meta.width : Math.max(meta.width, meta.height);
-  if (dim > cap) {
-    const s = cap / dim;
-    im = im.resize(Math.max(1, Math.round(meta.width * s)), Math.max(1, Math.round(meta.height * s)));
-  }
-  return { im, meta };
+type Transcoder = (data: Uint8Array, maxLong: number) => Promise<Uint8Array | null>;
+
+// Bun ≥ 1.3.14 ships Bun.Image; feature-detect it so the same code runs on Node.
+function bunTranscoder(): Transcoder | null {
+  const Img = (globalThis as any).Bun?.Image;
+  if (typeof Img !== "function") return null;
+  return async (data, maxLong) => {
+    let im = new Img(data);
+    const meta = await im.metadata();
+    const long = Math.max(meta.width, meta.height);
+    if (long > maxLong) {
+      const s = maxLong / long;
+      im = im.resize(Math.max(1, Math.round(meta.width * s)), Math.max(1, Math.round(meta.height * s)));
+    }
+    // .png() forces the format — toBuffer() otherwise re-encodes to the SOURCE format
+    return new Uint8Array(await im.png().toBuffer());
+  };
 }
 
-// Decode any Bun.Image-supported format to RGBA, downscaled so the JS
-// unfilter stays small. Cached by content hash — the TUI re-renders on every
-// resize and must not re-decode each time.
+let transcoder: Transcoder | null | undefined;
+export function canTranscode(): boolean {
+  if (transcoder === undefined) transcoder = bunTranscoder();
+  return transcoder !== null;
+}
+
+// Content hash for the decode caches — the TUI re-renders on every resize
+// and must not re-decode each time.
+const contentKey = (data: Uint8Array) => createHash("sha1").update(data).digest("base64");
+
+// Decode to RGBA, downscaled so the cell-art pass stays small.
 const DECODE_MAX_W = 480;
-const pixelCache = new Map<bigint, Pixels | null>();
+const pixelCache = new Map<string, Pixels | null>();
 
 export async function decodePixels(data: Uint8Array): Promise<Pixels | null> {
-  const key = Bun.hash(data) as bigint;
+  const key = contentKey(data);
   const hit = pixelCache.get(key);
   if (hit !== undefined) return hit;
   let px: Pixels | null = null;
   try {
-    const { im } = await openScaled(data, DECODE_MAX_W, "width");
-    // .png() forces the format — toBuffer() otherwise re-encodes to the SOURCE format
-    px = unfilterPng(new Uint8Array(await im.png().toBuffer()));
+    const png = sniffImage(data).format === "png" ? data : await toPng(data);
+    if (png) px = downscale(decodePng(png), DECODE_MAX_W);
   } catch {
     px = null; // undecodable → caller falls back to the placeholder
   }
@@ -126,21 +146,21 @@ export async function decodePixels(data: Uint8Array): Promise<Pixels | null> {
 }
 
 // kitty's graphics protocol only accepts PNG payloads — transcode other
-// formats to PNG. Longest side capped: terminals display at most
-// ~content-width cells of pixels, and re-encoding a full camera photo costs
-// hundreds of ms. Cached by content hash for watch/TUI re-renders.
+// formats to PNG when a transcoder is available. Longest side capped:
+// terminals display at most ~content-width cells of pixels, and re-encoding a
+// full camera photo costs hundreds of ms. Cached by content hash.
 const TRANSCODE_MAX = 1600;
-const pngCache = new Map<bigint, Uint8Array | null>();
+const pngCache = new Map<string, Uint8Array | null>();
 
 export async function toPng(data: Uint8Array): Promise<Uint8Array | null> {
-  const key = Bun.hash(data) as bigint;
+  if (sniffImage(data).format === "png") return data; // pass through, skip the cache
+  if (!canTranscode()) return null;
+  const key = contentKey(data);
   const hit = pngCache.get(key);
   if (hit !== undefined) return hit;
   let out: Uint8Array | null = null;
   try {
-    const { im, meta } = await openScaled(data, TRANSCODE_MAX, "long");
-    if (meta.format === "png") return data; // pass through, skip the cache
-    out = new Uint8Array(await im.png().toBuffer());
+    out = await transcoder!(data, TRANSCODE_MAX);
   } catch {
     out = null;
   }
@@ -148,29 +168,70 @@ export async function toPng(data: Uint8Array): Promise<Uint8Array | null> {
   return out;
 }
 
-// Minimal decoder for the one PNG shape Bun.Image emits: 8-bit RGB/RGBA,
-// non-interlaced. IDAT is inflated with node:zlib, then spec filters 0–4
-// are undone per row.
-function unfilterPng(png: Uint8Array): Pixels {
-  const dv = new DataView(png.buffer, png.byteOffset);
+// Box-filter downscale by an integer factor so width ≤ maxW. Integer factors
+// keep it a plain average — good enough for sextant cell art.
+export function downscale(px: Pixels, maxW: number): Pixels {
+  const f = Math.ceil(px.w / maxW);
+  if (f <= 1) return px;
+  const w = Math.floor(px.w / f), h = Math.floor(px.h / f);
+  const rgba = new Uint8Array(w * h * 4);
+  const n = f * f;
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      let r = 0, g = 0, b = 0, a = 0;
+      for (let dy = 0; dy < f; dy++) {
+        let i = ((y * f + dy) * px.w + x * f) * 4;
+        for (let dx = 0; dx < f; dx++, i += 4) {
+          r += px.rgba[i]!;
+          g += px.rgba[i + 1]!;
+          b += px.rgba[i + 2]!;
+          a += px.rgba[i + 3]!;
+        }
+      }
+      const o = (y * w + x) * 4;
+      rgba[o] = Math.round(r / n);
+      rgba[o + 1] = Math.round(g / n);
+      rgba[o + 2] = Math.round(b / n);
+      rgba[o + 3] = Math.round(a / n);
+    }
+  }
+  return { rgba, w, h };
+}
+
+// PNG decoder: every color type (gray, RGB, palette, gray+alpha, RGBA) at
+// bit depths 1–16, tRNS transparency, non-interlaced only (Adam7 throws →
+// placeholder). IDAT is inflated with node:zlib, then spec filters 0–4 are
+// undone per row and samples normalized to 8-bit RGBA.
+export function decodePng(png: Uint8Array): Pixels {
+  const dv = new DataView(png.buffer, png.byteOffset, png.byteLength);
   let off = 8;
-  let w = 0, h = 0, channels = 4;
+  let w = 0, h = 0, depth = 8, color = 6, interlace = 0;
+  let palette: Uint8Array | null = null;
+  let trns: Uint8Array | null = null;
   const idat: Buffer[] = [];
-  while (off < png.length) {
+  while (off + 8 <= png.length) {
     const len = dv.getUint32(off);
-    const type = String.fromCharCode(...png.slice(off + 4, off + 8));
+    const type = String.fromCharCode(png[off + 4]!, png[off + 5]!, png[off + 6]!, png[off + 7]!);
+    const body = png.subarray(off + 8, off + 8 + len);
     if (type === "IHDR") {
       w = dv.getUint32(off + 8);
       h = dv.getUint32(off + 12);
-      const depth = png[off + 16], color = png[off + 17];
-      if (depth !== 8 || (color !== 6 && color !== 2)) throw new Error(`unexpected PNG shape: depth ${depth} color ${color}`);
-      channels = color === 6 ? 4 : 3;
-    }
-    if (type === "IDAT") idat.push(Buffer.from(png.slice(off + 8, off + 8 + len)));
+      depth = png[off + 16]!;
+      color = png[off + 17]!;
+      interlace = png[off + 20]!;
+    } else if (type === "PLTE") palette = body;
+    else if (type === "tRNS") trns = body;
+    else if (type === "IDAT") idat.push(Buffer.from(body));
+    else if (type === "IEND") break;
     off += 12 + len;
   }
+  if (!w || !h) throw new Error("PNG without IHDR");
+  if (interlace) throw new Error("interlaced PNG not supported");
+  const channels = color === 0 ? 1 : color === 2 ? 3 : color === 3 ? 1 : color === 4 ? 2 : 4;
+  const bpp = Math.max(1, (channels * depth) >> 3); // filter byte distance
+  const stride = Math.ceil((w * channels * depth) / 8);
   const raw = inflateSync(Buffer.concat(idat));
-  const stride = w * channels;
+  if (raw.length < h * (stride + 1)) throw new Error("truncated PNG data");
   const flat = new Uint8Array(h * stride);
   for (let y = 0; y < h; y++) {
     const filter = raw[y * (stride + 1)]!;
@@ -178,9 +239,9 @@ function unfilterPng(png: Uint8Array): Pixels {
     const out = flat.subarray(y * stride);
     const prev = y > 0 ? flat.subarray((y - 1) * stride) : null;
     for (let i = 0; i < stride; i++) {
-      const a = i >= channels ? out[i - channels]! : 0; // left
+      const a = i >= bpp ? out[i - bpp]! : 0; // left
       const b = prev ? prev[i]! : 0; // up
-      const c = i >= channels && prev ? prev[i - channels]! : 0; // up-left
+      const c = i >= bpp && prev ? prev[i - bpp]! : 0; // up-left
       let v = row[i]!;
       if (filter === 1) v += a;
       else if (filter === 2) v += b;
@@ -192,15 +253,59 @@ function unfilterPng(png: Uint8Array): Pixels {
       out[i] = v & 0xff;
     }
   }
-  // normalize to RGBA
+  // sample reader: 8-bit as-is, 16-bit high byte, sub-byte scaled to 0–255
+  // (palette indices are left raw)
+  const maxv = (1 << depth) - 1;
+  const sample = (row: Uint8Array, idx: number, scale: boolean): number => {
+    if (depth === 8) return row[idx]!;
+    if (depth === 16) return row[idx * 2]!;
+    const bit = idx * depth;
+    const v = (row[bit >> 3]! >> (8 - depth - (bit & 7))) & maxv;
+    return scale ? Math.round((v * 255) / maxv) : v;
+  };
+  // tRNS: single transparent color for gray/RGB, per-index alpha for palette
+  const trKey = trns && color === 0 ? [dv16(trns, 0)] : trns && color === 2 ? [dv16(trns, 0), dv16(trns, 2), dv16(trns, 4)] : null;
   const rgba = new Uint8Array(w * h * 4);
-  for (let p = 0; p < w * h; p++) {
-    rgba[p * 4] = flat[p * channels]!;
-    rgba[p * 4 + 1] = flat[p * channels + 1]!;
-    rgba[p * 4 + 2] = flat[p * channels + 2]!;
-    rgba[p * 4 + 3] = channels === 4 ? flat[p * channels + 3]! : 255;
+  for (let y = 0; y < h; y++) {
+    const row = flat.subarray(y * stride, (y + 1) * stride);
+    for (let x = 0; x < w; x++) {
+      const o = (y * w + x) * 4;
+      if (color === 3) {
+        const i = sample(row, x, false);
+        rgba[o] = palette?.[i * 3] ?? 0;
+        rgba[o + 1] = palette?.[i * 3 + 1] ?? 0;
+        rgba[o + 2] = palette?.[i * 3 + 2] ?? 0;
+        rgba[o + 3] = trns && i < trns.length ? trns[i]! : 255;
+      } else if (color === 0 || color === 4) {
+        const g = sample(row, x * channels, true);
+        rgba[o] = rgba[o + 1] = rgba[o + 2] = g;
+        rgba[o + 3] = color === 4 ? sample(row, x * channels + 1, true) : trKey && rawSample(row, x, depth) === trKey[0] ? 0 : 255;
+      } else {
+        rgba[o] = sample(row, x * channels, true);
+        rgba[o + 1] = sample(row, x * channels + 1, true);
+        rgba[o + 2] = sample(row, x * channels + 2, true);
+        rgba[o + 3] =
+          color === 6
+            ? sample(row, x * channels + 3, true)
+            : trKey &&
+                rawSample(row, x * 3, depth) === trKey[0] &&
+                rawSample(row, x * 3 + 1, depth) === trKey[1] &&
+                rawSample(row, x * 3 + 2, depth) === trKey[2]
+              ? 0
+              : 255;
+      }
+    }
   }
   return { rgba, w, h };
+}
+
+const dv16 = (b: Uint8Array, o: number) => (b[o]! << 8) | b[o + 1]!;
+// unscaled sample value, for comparing against a tRNS color key
+function rawSample(row: Uint8Array, idx: number, depth: number): number {
+  if (depth === 8) return row[idx]!;
+  if (depth === 16) return (row[idx * 2]! << 8) | row[idx * 2 + 1]!;
+  const bit = idx * depth;
+  return (row[bit >> 3]! >> (8 - depth - (bit & 7))) & ((1 << depth) - 1);
 }
 
 // Per-mode async preparation: "ascii" needs decoded pixels, "kitty" accepts
