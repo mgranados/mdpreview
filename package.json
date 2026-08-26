@@ -1,7 +1,7 @@
 {
   "name": "@marttinn/mdpreview",
-  "version": "0.1.1",
-  "description": "Markdown preview in your terminal \u2014 big headings, real images, drawn mermaid diagrams. Zero runtime dependencies, runs on Node.",
+  "version": "0.2.0",
+  "description": "Markdown preview in your terminal — big headings, real images, drawn mermaid diagrams. Zero runtime dependencies, runs on Node.",
   "type": "module",
   "license": "MIT",
   "bin": {
