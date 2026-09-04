@@ -74,6 +74,37 @@ describe("mermaid flowcharts", () => {
     expect(wide).toContain("▲"); // LR feedback returns through a lane below the ranks
   });
 
+  test("bidirectional edges draw arrowheads at both ends", () => {
+    for (const edge of ["<-->", "<-.->", "<==>"]) {
+      const out = flat(`flowchart LR\nA[Alpha Probe] ${edge} B[Beta Archive]`)!;
+      expect(out).not.toBeNull();
+      expect(out).toContain("◀");
+      expect(out).toContain("▶");
+    }
+    const vertical = flat("flowchart TD\nA[Alpha Probe] <--> B[Beta Archive]")!;
+    expect(vertical).toContain("▲");
+    expect(vertical).toContain("▼");
+  });
+
+  test("dense flowcharts wrap long annotations and simplify inline HTML", () => {
+    const body = [
+      "flowchart LR",
+      'Console["<b>Research Console</b><br/>Synthetic caller"]',
+      'Gateway["<strong>Signal Gateway</strong><br/>Validate generated observations"]',
+      'Archive[("<i>Sample Archive</i><br/>Synthetic records")]',
+      "Gateway <--> Archive",
+      'Console -->|"OBSERVATION REQUEST with generated sensor context, correlation metadata, and a deliberately long synthetic annotation"| Gateway',
+      'Gateway -->|"SYNTHETIC RESULT with generated handles, a safe summary, and another deliberately long annotation"| Console',
+    ].join("\n");
+    const out = flat(body, 80)!;
+    expect(out).not.toBeNull();
+    expect(out).toContain("Research Console");
+    expect(out).toContain("Sample Archive");
+    expect(out).not.toMatch(/<\/?(?:b|strong|i)>/);
+    expect(out.replace(/[^\p{L}]/gu, "")).toContain("deliberatelylongsyntheticannotation");
+    expect(Math.max(...out.split("\n").map((line) => line.length))).toBeLessThanOrEqual(80);
+  });
+
   test("LR self-loop uses an outside feedback lane", () => {
     const out = flat("flowchart LR\nA[Asteroid Buffer] --> A", 80)!;
     expect(out).not.toBeNull();
@@ -184,6 +215,35 @@ describe("mermaid sequence diagrams", () => {
     expect(out).toContain("QUARANTIN"); // long tokens split instead of widening the canvas
     expect(out).toContain("╌");
     expect(Math.max(...out.split("\n").map((line) => line.length))).toBeLessThanOrEqual(160);
+  });
+
+  test("seven participants and nested branches fit the default terminal width", () => {
+    const body = [
+      "sequenceDiagram",
+      "participant A as Aurora Sensor",
+      "participant B as Borealis Queue",
+      "participant C as Comet Router",
+      "participant D as Deep Space Worker",
+      "participant E as Eclipse Archive",
+      "participant F as Flight Operator",
+      "participant G as Ground Console",
+      "B->>B: Classify generated signal",
+      "alt Sample accepted",
+      "F->>G: Review synthetic result",
+      "else Sample needs changes",
+      "F->>G: Update generated fixture",
+      "alt Validation passed",
+      "G-->>F: Show accepted result",
+      "else Validation unavailable",
+      "G-->>F: Show retry option",
+      "end",
+      "end",
+    ].join("\n");
+    const out = flat(body, 76)!;
+    expect(out).not.toBeNull();
+    expect(out).toContain(" alt Sample accepted ");
+    expect(out).toContain(" else Validation unavailable ");
+    expect(Math.max(...out.split("\n").map((line) => line.length))).toBeLessThanOrEqual(76);
   });
 
   test("frames and long self-messages stay inside a compact canvas", () => {

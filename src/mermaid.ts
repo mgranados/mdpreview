@@ -106,6 +106,7 @@ interface FlowNode {
   id: string;
   label: string[]; // wrapped lines
   rounded: boolean;
+  labelOnly: boolean;
   // filled in by layout
   w: number;
   h: number;
@@ -118,7 +119,8 @@ interface FlowEdge {
   from: string;
   to: string;
   label: string;
-  arrow: boolean;
+  arrowStart: boolean;
+  arrowEnd: boolean;
   feedback: boolean;
 }
 
@@ -132,15 +134,16 @@ interface Flow {
 const NODE_RE = /^([A-Za-z0-9_][A-Za-z0-9_.-]*)\s*(\(\([^)]*\)\)|\[\[[^\]]*\]\]|\[[^\]]*\]|\([^)]*\)|\{[^}]*\}|>[^\]]*\])?/;
 
 // Edge forms: `-- text -->`, `-. text .->`, `-->`, `---`, `-.->`, `==>`, `===`,
-// each optionally followed by a `|text|` label. Named groups: positional
-// indices here caused a real bug once (labels silently read the wrong group).
+// and their bidirectional `<...>` forms, each optionally followed by a
+// `|text|` label. Named groups: positional indices here caused a real bug once
+// (labels silently read the wrong group).
 const EDGE_RE =
-  /^\s*(?:--\s+(?<midLabel>[^->][^-]*?)\s+--(?<midArrow>>?)|-\.\s+(?<dotLabel>.+?)\s+\.-(?<dotArrow>>?)|(?<plain>-{2,3}>?|={2,3}>?|-\.+->?|-\.+-))\s*(?:\|(?<pipeLabel>[^|]*)\|)?\s*/;
+  /^\s*(?<startArrow><)?(?:--\s+(?<midLabel>[^->][^-]*?)\s+--(?<midArrow>>?)|-\.\s+(?<dotLabel>.+?)\s+\.-(?<dotArrow>>?)|(?<plain>-{2,3}>?|={2,3}>?|-\.+->?|-\.+-))\s*(?:\|(?<pipeLabel>[^|]*)\|)?\s*/;
 
 function cleanLabel(raw: string): string {
   let t = raw.trim();
   if ((t.startsWith('"') && t.endsWith('"')) || (t.startsWith("'") && t.endsWith("'"))) t = t.slice(1, -1);
-  return t.replace(/<br\s*\/?>/gi, " ").trim();
+  return t.replace(/<br\s*\/?>/gi, " ").replace(/<\/?(?:b|strong|i|em)>/gi, "").trim();
 }
 
 function wrapLabel(label: string, max = 18): string[] {
@@ -204,13 +207,15 @@ function parseFlow(src: string[], dir: "TD" | "LR"): Flow | null {
   const ensure = (id: string, shape?: string): void => {
     let n = nodes.get(id);
     if (!n) {
-      n = { id, label: [id], rounded: false, w: 0, h: 0, x: 0, y: 0, rank: 0 };
+      n = { id, label: [id], rounded: false, labelOnly: false, w: 0, h: 0, x: 0, y: 0, rank: 0 };
       nodes.set(id, n);
     }
     if (shape) {
-      const inner = shape.replace(/^(\(\(|\[\[|[[({>])/, "").replace(/(\)\)|\]\]|[\])}])$/, "");
+      const inner = shape.startsWith("[(") && shape.endsWith(")]")
+        ? shape.slice(2, -2)
+        : shape.replace(/^(\(\(|\[\[|[[({>])/, "").replace(/(\)\)|\]\]|[\])}])$/, "");
       n.label = wrapLabel(cleanLabel(inner) || id);
-      n.rounded = !shape.startsWith("["); // [rect] is square; (), (()), {}, >] render rounded
+      n.rounded = !shape.startsWith("[") || shape.startsWith("[("); // database and non-rect shapes render rounded
     }
   };
 
@@ -258,11 +263,12 @@ function parseFlow(src: string[], dir: "TD" | "LR"): Flow | null {
       rest = rest.slice(em[0].length);
       const gr = em.groups!;
       const label = cleanLabel(gr.midLabel ?? gr.dotLabel ?? gr.pipeLabel ?? "");
-      const arrow = gr.midArrow === ">" || gr.dotArrow === ">" || (gr.plain ?? "").endsWith(">");
+      const arrowStart = gr.startArrow === "<";
+      const arrowEnd = gr.midArrow === ">" || gr.dotArrow === ">" || (gr.plain ?? "").endsWith(">");
       const next = readGroup();
       if (!next) return null;
       for (const a of group) {
-        for (const b of next) edges.push({ from: a, to: b, label, arrow, feedback: false });
+        for (const b of next) edges.push({ from: a, to: b, label, arrowStart, arrowEnd, feedback: false });
       }
       group = next;
     }
@@ -272,6 +278,41 @@ function parseFlow(src: string[], dir: "TD" | "LR"): Flow | null {
   // rather than invent a node named after the group.
   for (const id of groupIds) if (nodes.has(id)) return null;
   return { dir, nodes, edges };
+}
+
+const MAX_INLINE_EDGE_LABEL = 60;
+
+// Very long edge annotations do not have enough horizontal room in a terminal
+// and can collide with neighbouring lanes. Promote them to unboxed label rows
+// in the graph so they wrap without changing or dropping their text.
+function expandLongEdgeLabels(f: Flow): void {
+  const expanded: FlowEdge[] = [];
+  let serial = 0;
+  for (const e of f.edges) {
+    if (stringWidth(e.label) <= MAX_INLINE_EDGE_LABEL) {
+      expanded.push(e);
+      continue;
+    }
+    let id: string;
+    do id = `__edge_label_${serial++}`;
+    while (f.nodes.has(id));
+    f.nodes.set(id, {
+      id,
+      label: wrapLabel(e.label),
+      rounded: false,
+      labelOnly: true,
+      w: 0,
+      h: 0,
+      x: 0,
+      y: 0,
+      rank: 0,
+    });
+    expanded.push(
+      { from: e.from, to: id, label: "", arrowStart: e.arrowStart, arrowEnd: false, feedback: false },
+      { from: id, to: e.to, label: "", arrowStart: false, arrowEnd: e.arrowEnd, feedback: false },
+    );
+  }
+  f.edges = expanded;
 }
 
 // ---- flowchart layout ----
@@ -364,8 +405,8 @@ function sizeNodes(f: Flow) {
 
 function drawNodes(g: Grid, f: Flow) {
   for (const n of f.nodes.values()) {
-    g.box(n.x, n.y, n.w, n.h, n.rounded, DIAGRAM);
-    n.label.forEach((ln, i) => g.text(n.x + 2 + Math.floor((n.w - 4 - stringWidth(ln)) / 2), n.y + 1 + i, ln, {}));
+    if (!n.labelOnly) g.box(n.x, n.y, n.w, n.h, n.rounded, DIAGRAM);
+    n.label.forEach((ln, i) => g.text(n.x + 2 + Math.floor((n.w - 4 - stringWidth(ln)) / 2), n.y + 1 + i, ln, n.labelOnly ? LABEL : {}));
   }
 }
 
@@ -418,7 +459,8 @@ function renderFlowTD(f: Flow, ranks: string[][], width: number): Line[] | null 
     // is simply longer, and no line has to cross a taller neighbour's box.
     const busY = rankTop[s.rank]! + rankH[s.rank]! + 1;
     const arrowY = t.y - 1;
-    g.vline(s.y + s.h, busY - 1, exitX, DIAGRAM);
+    g.vline(s.y + s.h + (e.arrowStart ? 1 : 0), busY - 1, exitX, DIAGRAM);
+    if (e.arrowStart) g.put(exitX, s.y + s.h, "▲", DIAGRAM);
 
     if (e.feedback) {
       const laneX = nextLaneX;
@@ -432,14 +474,14 @@ function renderFlowTD(f: Flow, ranks: string[][], width: number): Line[] | null 
         g.line(laneX, tBusY, "┐", DIAGRAM);
         g.hline(entryX + 1, laneX - 1, tBusY, DIAGRAM);
         g.line(entryX, tBusY, "┌", DIAGRAM);
-        g.put(entryX, arrowY, e.arrow ? "▼" : "│", DIAGRAM);
+        g.put(entryX, arrowY, e.arrowEnd ? "▼" : "│", DIAGRAM);
       } else {
         const targetY = t.y + Math.floor(t.h / 2);
         const targetRight = t.x + t.w - 1;
         g.vline(targetY + 1, busY - 1, laneX, DIAGRAM);
         g.line(laneX, targetY, "┐", DIAGRAM);
         g.hline(targetRight + 2, laneX - 1, targetY, DIAGRAM);
-        g.put(targetRight + 1, targetY, e.arrow ? "◀" : "─", DIAGRAM);
+        g.put(targetRight + 1, targetY, e.arrowEnd ? "◀" : "─", DIAGRAM);
       }
       laneLabel(e, exitX, laneX, busY);
       continue;
@@ -478,7 +520,7 @@ function renderFlowTD(f: Flow, ranks: string[][], width: number): Line[] | null 
       g.line(entryX, tBusY, "┌", DIAGRAM);
       laneLabel(e, exitX, laneX, busY);
     }
-    g.put(entryX, arrowY, e.arrow ? "▼" : "│", DIAGRAM);
+    g.put(entryX, arrowY, e.arrowEnd ? "▼" : "│", DIAGRAM);
   }
 
   return g.w > width ? null : g.toLines();
@@ -665,21 +707,23 @@ function renderFlowLR(f: Flow, ranks: string[][], width: number): Line[] | null 
 
     if (y0 === y1) {
       g.hline(x0 + 1, x1 - 2, y0, DIAGRAM);
-      g.put(x1 - 1, y0, e.arrow ? "▶" : "─", DIAGRAM);
+      if (e.arrowStart) g.put(x0 + 1, y0, "◀", DIAGRAM);
+      g.put(x1 - 1, y0, e.arrowEnd ? "▶" : "─", DIAGRAM);
       if (e.label) {
-        const seg = x1 - x0 - 3;
+        const seg = x1 - x0 - 3 - (e.arrowStart ? 1 : 0);
         const lbl = ` ${e.label} `;
-        if (stringWidth(lbl) <= seg) g.text(x0 + 1 + Math.floor((seg - stringWidth(lbl)) / 2), y0, lbl, LABEL);
+        if (stringWidth(lbl) <= seg) g.text(x0 + 1 + (e.arrowStart ? 1 : 0) + Math.floor((seg - stringWidth(lbl)) / 2), y0, lbl, LABEL);
         else g.text(x0 + 2, y0 - 1, e.label, LABEL);
       }
     } else {
       const xm = x0 + 2 + (bend++ % Math.max(1, x1 - x0 - 3));
       g.hline(x0 + 1, xm - 1, y0, DIAGRAM);
+      if (e.arrowStart) g.put(x0 + 1, y0, "◀", DIAGRAM);
       g.line(xm, y0, y0 < y1 ? "┐" : "┘", DIAGRAM);
       g.vline(Math.min(y0, y1) + 1, Math.max(y0, y1) - 1, xm, DIAGRAM);
       g.line(xm, y1, y0 < y1 ? "└" : "┌", DIAGRAM);
       g.hline(xm + 1, x1 - 2, y1, DIAGRAM);
-      g.put(x1 - 1, y1, e.arrow ? "▶" : "─", DIAGRAM);
+      g.put(x1 - 1, y1, e.arrowEnd ? "▶" : "─", DIAGRAM);
       if (e.label) g.text(xm + 2, y1 > y0 ? y1 - 1 : y1 + 1, e.label, LABEL);
     }
   }
@@ -690,18 +734,20 @@ function renderFlowLR(f: Flow, ranks: string[][], width: number): Line[] | null 
     const rx = Math.max(px, qx);
     if (above) {
       g.vline(y + 1, s.y - 1, px, DIAGRAM);
+      if (e.arrowStart) g.put(px, s.y - 1, "▼", DIAGRAM);
       g.line(px, y, px < qx ? "┌" : "┐", DIAGRAM);
       g.hline(lx + 1, rx - 1, y, DIAGRAM);
       g.line(qx, y, px < qx ? "┐" : "┌", DIAGRAM);
       g.vline(y + 1, t.y - 2, qx, DIAGRAM);
-      g.put(qx, t.y - 1, e.arrow ? "▼" : "│", DIAGRAM);
+      g.put(qx, t.y - 1, e.arrowEnd ? "▼" : "│", DIAGRAM);
     } else {
       g.vline(s.y + s.h, y - 1, px, DIAGRAM);
+      if (e.arrowStart) g.put(px, s.y + s.h, "▲", DIAGRAM);
       g.line(px, y, px < qx ? "└" : "┘", DIAGRAM);
       g.hline(lx + 1, rx - 1, y, DIAGRAM);
       g.line(qx, y, px < qx ? "┘" : "└", DIAGRAM);
       g.vline(t.y + t.h + 1, y - 1, qx, DIAGRAM);
-      g.put(qx, t.y + t.h, e.arrow ? "▲" : "│", DIAGRAM);
+      g.put(qx, t.y + t.h, e.arrowEnd ? "▲" : "│", DIAGRAM);
     }
     if (!e.label) continue;
     if (lane.place === "line") g.text(lane.at, y, ` ${e.label} `, LABEL);
@@ -1015,7 +1061,7 @@ function renderSeq(seq: Seq, width: number): Line[] | null {
       const label = labels.get(m)!;
       const rightRoom = (a < count - 1 ? cx[a + 1]! - 2 : width - 1 - inset) - (c + 4);
       const leftRoom = c - 5 - (a > 0 ? cx[a - 1]! + 2 : inset);
-      if (Math.max(rightRoom, leftRoom) < 4) return null;
+      if (Math.max(rightRoom, leftRoom) < 3) return null;
       const onRight = stringWidth(label) <= rightRoom || rightRoom >= leftRoom;
       const lines = wrapLabelStrict(label, onRight ? rightRoom : leftRoom);
       if (onRight) right = Math.max(right, c + 3, c + 4 + Math.max(...lines.map(stringWidth)));
@@ -1166,7 +1212,7 @@ function renderSeq(seq: Seq, width: number): Line[] | null {
     if (!seen.has(key)) headers.push(lines);
     seen.add(key);
   };
-  for (let lw = Math.min(maxLabel - 1, budget); lw >= 4; lw--) {
+  for (let lw = Math.min(maxLabel - 1, budget); lw >= 2; lw--) {
     const soft = seq.actors.map((a) => wrapLabel(a.label, lw));
     consider(soft);
     if (soft.some((ls) => ls.some((l) => stringWidth(l) > lw))) consider(seq.actors.map((a) => wrapLabelStrict(a.label, lw)));
@@ -1435,6 +1481,7 @@ export function mermaidToLines(text: string, width: number): Line[] | null {
   if (flowHead) {
     const f = parseFlow(rest, flowHead[1] === "LR" ? "LR" : "TD");
     if (!f) return null;
+    expandLongEdgeLabels(f);
     const rank = rankNodes(f);
     for (const n of f.nodes.values()) n.rank = rank.get(n.id)!;
     const ranks = orderRanks(f, rank);
